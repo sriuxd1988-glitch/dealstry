@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { DEALS, STORES } from '@/data/mock-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://dealstry.com';
+  const baseUrl = 'https://dealstry.in';
 
   // Static core routes
   const staticRoutes: MetadataRoute.Sitemap = [
