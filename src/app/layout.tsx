@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { DemoNoticeBanner } from '@/components/common/DemoNoticeBanner';
 
 export const metadata: Metadata = {
   title: 'Dealstry — The Trendiest Indian Deals & Coupon Discovery Platform',
@@ -28,6 +29,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-dealstry-neutral-50 text-dealstry-neutral-900 font-sans antialiased overflow-x-hidden">
         {children}
+        <DemoNoticeBanner />
       </body>
     </html>
   );
