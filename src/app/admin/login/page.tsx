@@ -33,7 +33,8 @@ export default function AdminLoginPage() {
         setLoading(false);
         return;
       }
-      router.push('/admin');
+      const target = typeof window !== 'undefined' && window.location.hostname.startsWith('admin.') ? '/' : '/admin';
+      router.push(target);
       router.refresh();
     } catch {
       setError('Unable to reach server. Please try again.');

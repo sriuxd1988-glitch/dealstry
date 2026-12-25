@@ -6148,7 +6148,7 @@ export default function AdminDashboardPage() {
         fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
         showToast('Signed out of Dealstry Admin. Returning to storefront...', 'info');
         setTimeout(() => {
-          window.location.href = '/';
+          window.location.href = window.location.hostname.startsWith('admin.') ? '/login' : '/';
         }, 400);
         return;
       }

@@ -11,7 +11,8 @@ export function DemoNoticeBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (pathname?.startsWith('/admin')) {
+    const isAdminHost = typeof window !== 'undefined' && window.location.hostname.startsWith('admin.');
+    if (pathname?.startsWith('/admin') || isAdminHost) {
       setVisible(false);
       return;
     }
