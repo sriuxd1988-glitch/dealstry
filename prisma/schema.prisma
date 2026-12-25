@@ -1,0 +1,212 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String       @id @default(uuid())
+  name         String
+  username     String       @unique
+  email        String       @unique
+  passwordHash String
+  role         String       @default("user") // user, admin, moderator
+  avatar       String?
+  karma        Int          @default(50)
+  status       String       @default("active") // active, inactive, banned
+  sessions     Session[]
+  submissions  Submission[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Store {
+  id           String   @id @default(uuid())
+  name         String
+  slug         String   @unique
+  logo         String
+  cashbackText String?
+  dealCount    Int      @default(0)
+  featured     Boolean  @default(false)
+  status       String   @default("active") // active, draft, inactive
+  category     String
+  websiteUrl   String
+  description  String?
+  healthScore  Int      @default(95)
+  deals        Deal[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Brand {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  logo      String
+  category  String
+  verified  Boolean  @default(false)
+  status    String   @default("active") // active, draft, inactive
+  deals     Deal[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id           String @id @default(uuid())
+  name         String
+  slug         String @unique
+  iconName     String
+  dealCount    Int    @default(0)
+  trending     Boolean @default(false)
+  status       String @default("active") // active, draft, inactive
+  displayOrder Int    @default(0)
+  deals        Deal[]
+}
+
+model Deal {
+  id                 String       @id @default(uuid())
+  title              String
+  slug               String       @unique
+  storeId            String
+  store              Store        @relation(fields: [storeId], references: [id])
+  brandId            String?
+  brand              Brand?       @relation(fields: [brandId], references: [id])
+  categoryId         String
+  category           Category     @relation(fields: [categoryId], references: [id])
+  image              String
+  currentPrice       Float
+  mrp                Float
+  discountPercentage Int
+  couponCode         String?
+  dealType           String       @default("deal") // deal, coupon, loot, glitch, price_drop
+  status             String       @default("published") // published, draft, expired, inactive
+  verified           Boolean      @default(true)
+  featured           Boolean      @default(false)
+  trustScore         Int          @default(90)
+  claimedPercent     Int?
+  expiryDate         String?
+  stealVotes         Int          @default(0)
+  mehVotes           Int          @default(0)
+  savesCount         Int          @default(0)
+  clicksCount        Int          @default(0)
+  isLoot             Boolean      @default(false)
+  allTimeLow         Boolean      @default(false)
+  outboundUrl        String
+  description        String
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  votes              DealVote[]
+  clicks             ClickEvent[]
+}
+
+model DealVote {
+  id        String   @id @default(uuid())
+  dealId    String
+  deal      Deal     @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  voteType  String // steal, meh
+  ipHash    String?
+  createdAt DateTime @default(now())
+}
+
+model ClickEvent {
+  id        String   @id @default(uuid())
+  dealId    String
+  deal      Deal     @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  subId     String
+  ipHash    String?
+  userAgent String?
+  createdAt DateTime @default(now())
+}
+
+model Submission {
+  id             String   @id @default(uuid())
+  type           String   @default("deal") // deal, coupon
+  title          String
+  storeName      String
+  brandName      String?
+  category       String
+  url            String
+  description    String?
+  coverImage     String?
+  mrp            Float?
+  salePrice      Float?
+  discount       Int?
+  couponCode     String?
+  couponHeadline String?
+  status         String   @default("pending") // pending, approved, rejected
+  submitterName  String   @default("community")
+  userId         String?
+  user           User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  source    String   @default("website") // footer, banner, admin
+  segment   String   @default("all")
+  status    String   @default("subscribed") // subscribed, unsubscribed
+  createdAt DateTime @default(now())
+}
+
+model PriceDropAlert {
+  id          String   @id @default(uuid())
+  dealId      String
+  targetPrice Float
+  channel     String // whatsapp, telegram, email
+  contact     String
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+}
+
+model SiteSetting {
+  key       String   @id
+  valueJson String
+  updatedAt DateTime @updatedAt
+}
+
+model SupportTicket {
+  id        String   @id @default(uuid())
+  type      String   @default("contact") // contact, report-deal, advertise
+  name      String
+  email     String
+  subject   String?
+  message   String
+  metaJson  String?
+  status    String   @default("open") // open, resolved
+  createdAt DateTime @default(now())
+}
+
+model ImportJob {
+  id         String     @id @default(uuid())
+  sourceUrl  String
+  retailer   String
+  status     String     @default("QUEUED")
+  errorCode  String?
+  rawPayload String?
+  dealDraft  DealDraft?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
+
+model DealDraft {
+  id             String    @id @default(uuid())
+  importJobId    String    @unique
+  importJob      ImportJob @relation(fields: [importJobId], references: [id])
+  normalizedJson String
+  isReviewed     Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+}

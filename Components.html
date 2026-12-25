@@ -1,0 +1,4790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+  <style>
+    /* Design System Global Tokens */
+    :root {
+      --primary: #ff4800;
+      --secondary: #ff0079;
+      --accent: #f4c744;
+      --purple: linear-gradient(135deg, #ff0079, #ff4800);
+      --ink: #0d1b2a;
+      --muted: #657180;
+      --line: #eceef2;
+      --soft: #fff6f1;
+      --soft-pink: #fff1f7;
+      --soft-yellow: #fff9e7;
+      --lavender: #f8f3ff;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --footer-bg: #0d1b2a;
+      --footer-muted: #a9b4c3;
+      --footer-line: rgba(255, 255, 255, 0.12);
+      --gradient: linear-gradient(135deg, #ff0079 0%, #ff4800 100%);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow: 0 12px 35px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f0f2f5;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input { font: inherit; }
+
+    /* Design System Sticky Navigation Bar */
+    .ds-system-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(13, 27, 42, 0.95);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ds-toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .ds-toolbar-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gradient);
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .ds-toolbar-nav {
+      display: flex;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+    .ds-toolbar-nav a {
+      color: #b2c0cf;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .ds-toolbar-nav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .ds-component-section {
+      margin: 36px auto;
+      max-width: 1480px;
+      padding: 0 20px;
+    }
+    .ds-component-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #d5dbe2;
+    }
+    .ds-component-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1a2736;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ds-component-tag {
+      font-size: 11px;
+      font-weight: 600;
+      background: #e1e7ee;
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: #435160;
+    }
+    .ds-component-desc {
+      font-size: 12px;
+      color: #657180;
+    }
+
+    /* Common Card Shell */
+    .ds-card-shell {
+      background: #ffffff;
+      border: 1px solid #e7eaf0;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    /* ---------------------------------------------------- */
+    /* 1. HEADER COMPONENT                                  */
+    /* ---------------------------------------------------- */
+    .ds-header {
+      background: #fff;
+      border: 1px solid #e8ebef;
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(13, 27, 42, 0.07);
+      overflow: hidden;
+    }
+    .ds-utility {
+      min-height: 42px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 650;
+      color: #52606e;
+    }
+    .ds-utility-left, .ds-utility-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ds-social-dropdown { position: relative; }
+    .ds-social-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .ds-social-arrow { font-size: 12px; transition: transform 0.2s ease; }
+    .ds-social-dropdown:hover .ds-social-arrow,
+    .ds-social-dropdown:focus-within .ds-social-arrow {
+      transform: rotate(180deg);
+    }
+    .ds-social-panel {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 14px 32px rgba(13, 27, 42, 0.14);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      z-index: 100;
+    }
+    .ds-social-dropdown:hover .ds-social-panel,
+    .ds-social-dropdown:focus-within .ds-social-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .ds-social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #e9edf1;
+      border-radius: 9px;
+      background: #f7f8fa;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 850;
+    }
+    .ds-social-icon:hover {
+      background: #fff1eb;
+      color: var(--primary);
+      border-color: rgba(255, 72, 0, 0.28);
+      transform: translateY(-2px);
+      box-shadow: 0 3px 10px rgba(255, 72, 0, 0.08);
+    }
+    .ds-social-icon svg { width: 17px; height: 17px; fill: currentColor; }
+    .ds-utility a:hover { color: var(--secondary); }
+    .ds-separator { width: 1px; height: 14px; background: #dfe3e8; }
+    .ds-main {
+      padding: 22px 28px;
+      display: grid;
+      grid-template-columns: 255px minmax(300px, 1fr) auto;
+      align-items: center;
+      gap: 52px;
+    }
+    .ds-brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: max-content;
+    }
+    .ds-real-logo {
+      display: block;
+      width: 255px;
+      max-width: 100%;
+      height: auto;
+      max-height: 78px;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .ds-search-wrap { position: relative; }
+    .ds-search {
+      display: flex;
+      align-items: center;
+      height: 52px;
+      border: 1.5px solid #c8e8d5;
+      border-radius: 10px;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .ds-search:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(255, 72, 0, 0.09);
+    }
+    .ds-search-icon {
+      width: 19px;
+      height: 19px;
+      margin-left: 17px;
+      border: 2px solid #64717e;
+      border-radius: 50%;
+      position: relative;
+      flex: none;
+    }
+    .ds-search-icon:after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 2px;
+      right: -6px;
+      bottom: -3px;
+      background: #64717e;
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+    .ds-search input {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      padding: 0 12px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .ds-search input::placeholder { color: #7d8792; }
+    .ds-search button {
+      height: 40px;
+      width: 46px;
+      margin: 5px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--secondary);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .ds-search button:hover {
+      background: var(--primary);
+      transform: translateY(-1px);
+    }
+    .ds-search-button-icon {
+      width: 15px;
+      height: 15px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      position: relative;
+    }
+    .ds-search-button-icon:after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 2px;
+      right: -6px;
+      bottom: -3px;
+      background: #fff;
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+    .ds-suggestions {
+      display: none;
+      position: absolute;
+      z-index: 20;
+      top: 61px;
+      left: 0;
+      right: 0;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #e6e9ee;
+      border-radius: 12px;
+      box-shadow: 0 18px 45px rgba(13, 27, 42, 0.14);
+    }
+    .ds-suggestions.is-open { display: block; }
+    .ds-suggestion-heading {
+      padding: 5px 8px 8px;
+      color: #8a94a0;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+    .ds-suggestion {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .ds-suggestion:hover { background: var(--soft); }
+    .ds-suggestion-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #fff1e9;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .ds-actions { display: flex; align-items: center; gap: 22px; }
+    .ds-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(255, 72, 0, 0.16);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .ds-submit:hover {
+      background: linear-gradient(135deg, #ff4800, #ff0079);
+      transform: translateY(-1px);
+    }
+    .ds-arrow { font-size: 19px; line-height: 1; }
+    .ds-account {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .ds-account:hover { color: var(--secondary); }
+    .ds-user-icon {
+      position: relative;
+      width: 23px;
+      height: 26px;
+      display: inline-block;
+    }
+    .ds-user-icon:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 6px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid #263c4d;
+      border-radius: 50%;
+    }
+    .ds-user-icon:after {
+      content: "";
+      position: absolute;
+      left: 1px;
+      bottom: 0;
+      width: 21px;
+      height: 12px;
+      border: 2px solid #263c4d;
+      border-bottom: 0;
+      border-radius: 13px 13px 0 0;
+    }
+    .ds-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 28px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ds-nav::-webkit-scrollbar { display: none; }
+    .ds-nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      padding: 0 15px;
+      white-space: nowrap;
+      color: #27313b;
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .ds-nav-link:after {
+      content: "";
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: transparent;
+    }
+    .ds-nav-link:hover, .ds-nav-link.is-active { color: var(--primary); }
+    .ds-nav-link.is-active:after {
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+    }
+    .ds-subnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 28px;
+      background: var(--lavender);
+      overflow: hidden;
+    }
+    .ds-subnav-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ds-subnav-group::-webkit-scrollbar { display: none; }
+    .ds-subnav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 12px;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 750;
+      color: #343241;
+    }
+    .ds-subnav-link:hover { color: var(--secondary); }
+    .ds-subnav-icon { font-size: 15px; }
+    .ds-status {
+      padding: 15px 28px;
+      background: #fffaf5;
+      border-top: 1px solid #f6e8dd;
+      color: #8b5b3b;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ds-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* ---------------------------------------------------- */
+    /* 2. TRENDING NOW STRIP (SCREENSHOT COMPONENT)         */
+    /* ---------------------------------------------------- */
+    .trending-component-wrap {
+      background: transparent;
+    }
+    .trending-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .trending-sec-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.3px;
+    }
+    .trending-sec-title i {
+      color: #f04f23;
+      font-size: 20px;
+    }
+    .trending-sec-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f04f23;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .trending-sec-link:hover {
+      color: #c73c18;
+    }
+    .trending-scroll-row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .trending-scroll-row::-webkit-scrollbar {
+      height: 5px;
+    }
+    .trending-scroll-row::-webkit-scrollbar-thumb {
+      background: #d4d1c7;
+      border-radius: 99px;
+    }
+    .tcard-item {
+      background: #ffffff;
+      border: 1px solid #e7eaf0;
+      border-radius: 16px;
+      min-width: 200px;
+      max-width: 200px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .tcard-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border-color: #d1d5db;
+    }
+    .tcard-item-img {
+      position: relative;
+      height: 96px;
+      overflow: hidden;
+      background: #f3f4f6;
+      flex-shrink: 0;
+    }
+    .tcard-item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .tcard-item:hover .tcard-item-img img {
+      transform: scale(1.08);
+    }
+    .tcard-item-rank {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 22px;
+      height: 22px;
+      background: #f04f23;
+      color: #ffffff;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .tcard-item-rank.gold { background: #f59e0b; }
+    .tcard-item-rank.silver { background: #94a3b8; }
+    .tcard-item-rank.bronze { background: #cd7f32; }
+    .tcard-item-body {
+      padding: 11px 12px 13px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .tcard-store-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .tcard-store-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .tcard-store-name {
+      font-size: 11.5px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+    .tcard-deal-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      flex: 1;
+    }
+    .tcard-pct-label {
+      font-size: 21px;
+      font-weight: 900;
+      color: #f04f23;
+      letter-spacing: -0.8px;
+      line-height: 1;
+    }
+    .tcard-saved-meta {
+      font-size: 11.5px;
+      color: #9aa5b5;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ---------------------------------------------------- */
+    /* 3. RECENTLY VIEWED STRIP (SCREENSHOT COMPONENT)      */
+    /* ---------------------------------------------------- */
+    .rv-section-wrap {
+      background: transparent;
+    }
+    .rv-head-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .rv-head-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rv-head-title i {
+      color: #f04f23;
+      font-size: 20px;
+    }
+    .rv-head-clear {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f04f23;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .rv-head-clear:hover {
+      color: #c73c18;
+    }
+    .rv-card-carousel {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+    }
+    .rv-card-carousel::-webkit-scrollbar {
+      height: 5px;
+    }
+    .rv-card-carousel::-webkit-scrollbar-thumb {
+      background: #d4d1c7;
+      border-radius: 99px;
+    }
+    .rv-single-card {
+      background: #ffffff;
+      border: 1px solid #e7eaf0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      min-width: 190px;
+      max-width: 190px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rv-single-card:hover {
+      transform: translateY(-3px);
+      border-color: #d1d5db;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .rv-single-store {
+      font-size: 12px;
+      color: #9aa5b5;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .rv-single-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rv-single-pct {
+      font-size: 20px;
+      font-weight: 900;
+      color: #f04f23;
+      letter-spacing: -0.8px;
+    }
+
+    /* ---------------------------------------------------- */
+    /* 4. NEWSLETTER BANNER (SCREENSHOT COMPONENT)          */
+    /* ---------------------------------------------------- */
+    .newsletter-banner-box {
+      background: #ffffff;
+      border: 1px solid #e7eaf0;
+      border-radius: 20px;
+      padding: 30px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter-banner-box::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(240,79,35,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .newsletter-copy-side h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.4px;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .newsletter-copy-side p {
+      font-size: 14px;
+      color: #4b5563;
+      max-width: 480px;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .newsletter-form-side {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .newsletter-email-input {
+      width: 280px;
+      padding: 12px 18px;
+      border: 1.5px solid #e5e8ed;
+      border-radius: 12px;
+      font-size: 14px;
+      background: #f9fafb;
+      color: #111827;
+      transition: all 0.2s;
+    }
+    .newsletter-email-input:focus {
+      border-color: #f04f23;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(240, 79, 35, 0.1);
+    }
+    .newsletter-email-input::placeholder {
+      color: #9aa5b5;
+    }
+    .newsletter-submit-btn {
+      padding: 12px 22px;
+      background: #f04f23;
+      color: #ffffff;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 14px rgba(240, 79, 35, 0.25);
+    }
+    .newsletter-submit-btn:hover {
+      background: #d83d12;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(240, 79, 35, 0.35);
+    }
+
+    /* ---------------------------------------------------- */
+    /* 5. TOP STORES WIDGET (SCREENSHOT COMPONENT)          */
+    /* ---------------------------------------------------- */
+    .top-stores-card {
+      width: 100%;
+      max-width: 330px;
+      background: #ffffff;
+      border: 1px solid #e7eaf0;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(17, 24, 39, 0.06);
+      padding: 24px 22px 22px;
+      position: relative;
+    }
+    .top-stores-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .top-stores-heading {
+      font-size: 12px;
+      font-weight: 800;
+      color: #8c97a8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .top-stores-all-link {
+      font-size: 13px;
+      font-weight: 750;
+      color: #f04f23;
+      transition: color 0.15s;
+    }
+    .top-stores-all-link:hover {
+      color: #c73c18;
+      text-decoration: underline;
+    }
+    .top-stores-grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .top-store-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #f8f9fa;
+      border: 1px solid #e7eaf0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 13px;
+      color: #374151;
+      font-weight: 600;
+    }
+    .top-store-pill:hover {
+      border-color: #d1d5db;
+      background: #f0f2f5;
+      color: #111827;
+      transform: translateY(-1px);
+    }
+    .top-store-icon-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    /* ---------------------------------------------------- */
+    /* 6. SIDEBAR WIDGETS CANVAS & CARDS                    */
+    /* ---------------------------------------------------- */
+    .sidebar-widgets-canvas {
+      background: #f2f1ed; /* Exact warm neutral page surface from DealHive & attached screenshot */
+      border: 1px solid #e2ded5;
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+    .sidebar-components-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .ds-sidebar-card {
+      background: #ffffff !important; /* Pure white card background */
+      border: 1px solid #e6e4dc;
+      border-radius: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+      padding: 24px 22px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cat-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 4px;
+    }
+    .cat-card-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #8c97a8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .cat-card-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f04f23;
+      transition: color .15s;
+    }
+    .cat-card-link:hover {
+      color: #c73c18;
+      text-decoration: underline;
+    }
+    .cat-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cat-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+      color: #374151;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .cat-item-row:hover {
+      background: #f8f9fa;
+      color: #111827;
+    }
+    .cat-item-row.active {
+      background: #fff4f1;
+      color: #f04f23;
+      font-weight: 750;
+    }
+    .cat-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cat-item-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #f2f4f7;
+      color: #718096;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      transition: all 0.18s;
+    }
+    .cat-item-row:hover .cat-item-icon {
+      background: #e7ebf2;
+      color: #111827;
+    }
+    .cat-item-row.active .cat-item-icon {
+      background: #fde3db;
+      color: #f04f23;
+    }
+    .cat-item-cnt {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #eef2f6;
+      color: #718096;
+      transition: all 0.18s;
+    }
+    .cat-item-row.active .cat-item-cnt {
+      background: #fde3db;
+      color: #f04f23;
+    }
+
+    .live-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .live-card-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse-green 2s infinite;
+    }
+    .activity-feed-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .activity-feed-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f2f5;
+      font-size: 13px;
+      color: #4b5563;
+      transition: background 0.2s;
+    }
+    .activity-feed-item:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+    .activity-feed-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .activity-feed-text {
+      line-height: 1.45;
+      flex: 1;
+    }
+    .activity-feed-text strong {
+      color: #111827;
+      font-weight: 750;
+    }
+    .activity-feed-time {
+      font-size: 11.5px;
+      color: #9aa5b5;
+      white-space: nowrap;
+      margin-left: auto;
+      padding-top: 1px;
+    }
+
+    .alert-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+    .alert-card-head i {
+      color: #f04f23;
+      font-size: 18px;
+    }
+    .alert-card-desc {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .alert-card-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .alert-card-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e5e8ed;
+      border-radius: 12px;
+      font-size: 13.5px;
+      background: #f9fafb;
+      color: #111827;
+      transition: all 0.2s;
+    }
+    .alert-card-input:focus {
+      border-color: #f04f23;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(240, 79, 35, 0.1);
+    }
+    .alert-card-input::placeholder {
+      color: #9aa5b5;
+    }
+    .alert-card-btn {
+      width: 100%;
+      padding: 12px;
+      background: #f04f23;
+      color: #ffffff;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 4px 14px rgba(240, 79, 35, 0.25);
+    }
+    .alert-card-btn:hover {
+      background: #d83d12;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(240, 79, 35, 0.35);
+    }
+
+    /* ---------------------------------------------------- */
+    /* 7. DEAL OF THE DAY - SPOTIFY CARD & SPOTLIGHT BANNER */
+    /* ---------------------------------------------------- */
+    .dotd-widget-card {
+      width: 100%;
+      max-width: 330px;
+      background: #ffffff;
+      border: 1px solid #e7eaf0;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(17, 24, 39, 0.06);
+      padding: 24px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .dotd-widget-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #8c97a8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .dotd-widget-eyebrow i {
+      color: #f59e0b;
+      font-size: 15px;
+    }
+    .dotd-widget-store {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .dotd-widget-store-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #1db954;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .dotd-widget-store-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #374151;
+    }
+    .dotd-widget-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #111827;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .dotd-widget-pct {
+      font-size: 38px;
+      font-weight: 900;
+      color: #f04f23;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .dotd-widget-sub {
+      font-size: 14px;
+      color: #6b7280;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .dotd-widget-timer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #fff4f2;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      color: #dc2626;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .dotd-widget-timer i {
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .dotd-widget-timer strong {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .dotd-widget-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 13px 18px;
+      background: #f04f23;
+      color: #ffffff;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(240, 79, 35, 0.28);
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      text-align: center;
+    }
+    .dotd-widget-btn:hover {
+      background: #d83d12;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(240, 79, 35, 0.38);
+    }
+
+    .dotd-banner {
+      background: #ffffff;
+      border: 1px solid #e8ebef;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 240px auto;
+      position: relative;
+    }
+    .dotd-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      z-index: 2;
+    }
+    .dotd-content {
+      padding: 26px 28px;
+    }
+    .dotd-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .dotd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 750;
+      letter-spacing: .04em;
+    }
+    .chip-dotd {
+      background: var(--soft);
+      color: var(--primary);
+      border: 1px solid rgba(255, 72, 0, 0.2);
+    }
+    .chip-hot {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+    .dotd-h {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      margin: 0 0 6px;
+      letter-spacing: -.3px;
+    }
+    .dotd-p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 520px;
+      margin: 0 0 14px;
+    }
+    .dotd-savings-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .dotd-big-pct {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .dotd-price-stack {
+      display: flex;
+      flex-direction: column;
+    }
+    .dotd-was {
+      font-size: 13px;
+      color: #9aa5b5;
+      text-decoration: line-through;
+    }
+    .dotd-now {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1.2;
+    }
+    .dotd-save {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dotd-code-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .code-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--soft);
+      border: 1.5px dashed rgba(255, 72, 0, 0.35);
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .code-box:hover {
+      border-color: var(--primary);
+      background: #ffede4;
+    }
+    .code-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: .08em;
+    }
+    .code-copy-btn {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .btn-get-deal {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 22px;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #fff;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      transition: .15s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255, 72, 0, 0.22);
+    }
+    .btn-get-deal:hover {
+      background: linear-gradient(135deg, #ff4800, #ff0079);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(255, 72, 0, 0.32);
+    }
+    .dotd-img-panel {
+      position: relative;
+      overflow: hidden;
+      border-left: 1px solid var(--line);
+      background: #f8f9fc;
+    }
+    .dotd-img-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .dotd-banner:hover .dotd-img-panel img {
+      transform: scale(1.05);
+    }
+    .dotd-img-pct-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 9px;
+      letter-spacing: .02em;
+      box-shadow: 0 3px 12px rgba(255, 72, 0, 0.4);
+    }
+    .dotd-right {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-left: 1px solid var(--line);
+      min-width: 200px;
+    }
+    .dotd-store-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dotd-store-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .dotd-store-info .store-n {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .dotd-store-info .store-c {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dotd-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-end;
+    }
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #4b5563;
+      background: #f8f9fa;
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+    .stat-pill.fire {
+      color: var(--red);
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+    .stat-pill.green {
+      color: var(--green);
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+    .viewing-live {
+      font-size: 11.5px;
+      color: var(--green);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot-sm {
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse-green 1.5s infinite;
+    }
+
+    /* ---------------------------------------------------- */
+    /* 8. CTA-LINKS COMPONENT                               */
+    /* ---------------------------------------------------- */
+    .cta-links-container {
+      background: #ffffff;
+      border: 1px solid #e8ebef;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 38px 32px 44px;
+      overflow: hidden;
+    }
+    .cta-hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .cta-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .cta-eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+    }
+    .cta-hero h1 {
+      margin: 0;
+      font-size: clamp(26px, 3.2vw, 42px);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      max-width: 720px;
+      color: #0d1b2a;
+    }
+    .cta-hero-copy {
+      margin: 12px 0 0;
+      max-width: 610px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .cta-browse-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border: 1px solid #dce3f2;
+      border-radius: 999px;
+      background: #f8faff;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 750;
+      white-space: nowrap;
+      transition: 180ms ease;
+    }
+    .cta-browse-button:hover {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: white;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255, 72, 0, 0.2);
+    }
+    .cta-sections {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .cta-section-card {
+      position: relative;
+      overflow: hidden;
+      padding: 25px;
+      border: 1px solid #e7ebf1;
+      border-radius: var(--radius-lg);
+      background: #fafbfe;
+      box-shadow: var(--shadow);
+    }
+    .cta-section-card::after {
+      content: "";
+      position: absolute;
+      top: -70px;
+      right: -70px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: var(--card-glow, rgba(255, 72, 0, 0.05));
+      pointer-events: none;
+    }
+    .cta-section-card.wide { grid-column: 1 / -1; }
+    .cta-section-heading {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 19px;
+    }
+    .cta-heading-left {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .cta-section-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 13px;
+      background: var(--icon-bg, #fff1e9);
+      color: var(--icon-color, var(--primary));
+      font-size: 19px;
+    }
+    .cta-section-heading h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .cta-section-description {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .cta-count {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #eef1f6;
+      color: #616e80;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .cta-tag-list {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .cta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 8px 12px;
+      border: 1px solid #e5e9f1;
+      border-radius: 10px;
+      background: #fff;
+      color: #30394a;
+      font-size: 13px;
+      font-weight: 650;
+      transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+    .cta-tag::after {
+      content: "↗";
+      color: #a0a8b7;
+      font-size: 12px;
+      font-weight: 800;
+      transition: color 180ms ease;
+    }
+    .cta-tag:hover {
+      border-color: var(--primary);
+      background: #fff4ed;
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .cta-tag:hover::after { color: var(--primary); }
+
+    .cta-section-card:nth-child(1) {
+      --card-glow: rgba(255, 72, 0, 0.08);
+      --icon-bg: #fff1eb;
+      --icon-color: #ff4800;
+    }
+    .cta-section-card:nth-child(2) {
+      --card-glow: rgba(255, 0, 121, 0.08);
+      --icon-bg: #fff0f6;
+      --icon-color: #ff0079;
+    }
+    .cta-section-card:nth-child(3) {
+      --card-glow: rgba(244, 199, 68, 0.12);
+      --icon-bg: #fff9e7;
+      --icon-color: #d69800;
+    }
+    .cta-section-card:nth-child(4) {
+      --card-glow: rgba(20, 184, 166, 0.09);
+      --icon-bg: #eafbf8;
+      --icon-color: #079b89;
+    }
+    .cta-footer-note {
+      margin-top: 24px;
+      color: #8a93a4;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* ---------------------------------------------------- */
+    /* 9. FOOTER COMPONENT                                  */
+    /* ---------------------------------------------------- */
+    .ds-footer-wrapper {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(13, 27, 42, 0.12);
+    }
+    .ds-footer {
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 5%, rgba(255, 0, 121, 0.15), transparent 24rem),
+        radial-gradient(circle at 5% 90%, rgba(255, 72, 0, 0.12), transparent 26rem),
+        var(--footer-bg);
+      color: #ffffff;
+    }
+    .ds-footer-container {
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+    .ds-footer-top {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding: 66px 0 48px;
+    }
+    .ds-footer-brand {
+      max-width: 330px;
+    }
+    .ds-footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -0.055em;
+    }
+    .ds-footer-logo-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--gradient);
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 8px 24px rgba(255, 72, 0, 0.25);
+    }
+    .ds-footer-brand p {
+      margin: 0;
+      color: var(--footer-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .ds-footer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 8px 11px;
+      border: 1px solid rgba(244, 199, 68, 0.3);
+      border-radius: 999px;
+      background: rgba(244, 199, 68, 0.08);
+      color: #f4c744;
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .ds-footer-badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(244, 199, 68, 0.12);
+    }
+    .ds-footer-column h3 {
+      margin: 5px 0 18px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .ds-footer-links {
+      display: grid;
+      gap: 11px;
+    }
+    .ds-footer-links a {
+      width: fit-content;
+      color: var(--footer-muted);
+      font-size: 13px;
+      line-height: 1.5;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+    .ds-footer-links a:hover {
+      color: #fff;
+      transform: translateX(3px);
+    }
+    .ds-footer-links a::before {
+      content: "↗";
+      display: inline-block;
+      width: 0;
+      overflow: hidden;
+      color: var(--primary);
+      transition: width 180ms ease;
+    }
+    .ds-footer-links a:hover::before { width: 17px; }
+    .ds-footer-newsletter {
+      padding: 25px 0 28px;
+      border-top: 1px solid var(--footer-line);
+      border-bottom: 1px solid var(--footer-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .ds-footer-newsletter-copy { max-width: 440px; }
+    .ds-footer-newsletter h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+    }
+    .ds-footer-newsletter p {
+      margin: 0;
+      color: var(--footer-muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .ds-footer-form {
+      display: flex;
+      width: min(100%, 440px);
+      padding: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .ds-footer-form input {
+      width: 100%;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+    }
+    .ds-footer-form input::placeholder { color: #8998aa; }
+    .ds-footer-form button {
+      flex: 0 0 auto;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--gradient);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .ds-footer-form button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 20px rgba(255, 72, 0, 0.25);
+    }
+    .ds-footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 23px 0;
+    }
+    .ds-footer-copyright {
+      color: #8998aa;
+      font-size: 12px;
+    }
+    .ds-footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .ds-footer-legal a {
+      color: #a9b4c3;
+      font-size: 12px;
+      transition: color 180ms ease;
+    }
+    .ds-footer-legal a:hover { color: #fff; }
+    .ds-footer-socials {
+      display: flex;
+      gap: 8px;
+      margin-top: 23px;
+    }
+    .ds-footer-socials a {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #dbe3ec;
+      font-size: 12px;
+      font-weight: 800;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+    .ds-footer-socials a:hover {
+      border-color: transparent;
+      background: var(--gradient);
+      transform: translateY(-2px);
+    }
+
+    /* Toast Notification */
+    .ds-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0d1b2a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 9999;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: .28s cubic-bezier(.4,0,.2,1);
+      pointer-events: none;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.22);
+    }
+    .ds-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1180px) {
+      .ds-main { grid-template-columns: 225px minmax(260px,1fr) auto; gap: 32px; padding: 20px; }
+      .ds-real-logo { width: 205px; }
+      .ds-actions { gap: 15px; }
+      .ds-submit { padding: 0 14px; }
+      .ds-utility, .ds-nav, .ds-subnav { padding-left: 20px; padding-right: 20px; }
+      .dotd-banner { grid-template-columns: 1fr 200px; }
+      .dotd-right { display: none; }
+    }
+    @media (max-width: 900px) {
+      .dotd-banner { grid-template-columns: 1fr; }
+      .dotd-img-panel { height: 200px; border-left: none; border-top: 1px solid var(--line); }
+      .newsletter-banner-box { flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px; }
+      .newsletter-form-side { width: 100%; flex-direction: column; align-items: stretch; }
+      .newsletter-email-input { width: 100%; }
+      .ds-footer-top { grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+      .ds-footer-brand { grid-column: 1 / -1; max-width: 550px; }
+      .ds-footer-newsletter { align-items: flex-start; flex-direction: column; }
+      .ds-footer-form { width: 100%; max-width: 520px; }
+    }
+    @media (max-width: 860px) {
+      .ds-utility { justify-content: center; padding: 10px 16px; min-height: auto; }
+      .ds-utility-left { display: none; }
+      .ds-main { grid-template-columns: 1fr auto; gap: 16px; padding: 18px 20px; }
+      .ds-search-wrap { grid-column: 1 / -1; grid-row: 2; }
+      .ds-brand { justify-self: start; }
+      .ds-actions { justify-self: end; }
+      .ds-submit { min-height: 40px; font-size: 12px; }
+      .ds-account { font-size: 0; gap: 0; }
+      .ds-account .ds-user-icon { width: 27px; height: 29px; }
+      .ds-nav { padding: 0 14px; }
+      .ds-nav-link { padding: 0 12px; font-size: 13px; }
+      .ds-subnav { padding: 0 14px; }
+      .ds-subnav-group { width: 100%; }
+      .ds-subnav-link { padding: 0 10px; }
+      .ds-subnav .ds-subnav-link:last-child { display: none; }
+    }
+    @media (max-width: 760px) {
+      .cta-hero { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .cta-browse-button { align-self: flex-start; }
+      .cta-sections { grid-template-columns: 1fr; }
+      .cta-section-card.wide { grid-column: auto; }
+      .cta-section-card { padding: 20px; border-radius: 20px; }
+      .cta-section-heading h2 { font-size: 17px; }
+      .cta-tag { font-size: 12px; }
+    }
+    @media (max-width: 600px) {
+      .dotd-savings-row { flex-wrap: wrap; }
+      .ds-footer-container { width: min(100% - 32px, 520px); }
+      .ds-footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; padding: 42px 0 34px; }
+      .ds-footer-brand { grid-column: 1 / -1; }
+      .ds-footer-column h3 { font-size: 13px; }
+      .ds-footer-links a { font-size: 12px; }
+      .ds-footer-newsletter { padding: 23px 0; }
+      .ds-footer-newsletter h2 { font-size: 19px; }
+      .ds-footer-form { flex-direction: column; gap: 6px; padding: 7px; }
+      .ds-footer-form button { min-height: 40px; }
+      .ds-footer-bottom { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .ds-footer-legal { gap: 12px 18px; }
+    }
+    @media (max-width: 560px) {
+      .ds-header { border-radius: 12px; }
+      .ds-main { padding: 16px; gap: 12px; }
+      .ds-real-logo { width: 185px; }
+      .ds-submit { padding: 0 11px; gap: 7px; }
+      .ds-arrow { font-size: 17px; }
+      .ds-search { height: 49px; }
+      .ds-search input { font-size: 13px; padding: 0 8px; }
+      .ds-search button { width: 42px; }
+      .ds-suggestions { top: 57px; }
+      .ds-nav-link { min-height: 51px; padding: 0 10px; font-size: 12px; }
+      .ds-nav-link:after { left: 10px; right: 10px; }
+      .ds-subnav-link { min-height: 45px; font-size: 11px; gap: 6px; }
+      .ds-status { padding: 11px 16px; font-size: 10px; }
+    }
+  
+    /* ---------------------------------------------------- */
+    /* DEAL & COUPON CARDS + CONTROLS BAR (SCREENSHOT SPEC) */
+    /* ---------------------------------------------------- */
+    .deal-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1px solid #e7eaf0;
+      border-radius: 16px;
+      padding: 10px 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    .deal-sort-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .deal-stab {
+      padding: 7px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #52525b;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: none;
+      background: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .deal-stab:hover {
+      color: #18181b;
+      background: #f4f4f5;
+    }
+    .deal-stab.active {
+      background: #f04f23;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .deal-stab.active i {
+      color: #ffffff;
+    }
+    .deal-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .deal-cnt-label {
+      font-size: 13px;
+      color: #71717a;
+    }
+    .deal-cnt-label strong {
+      color: #18181b;
+      font-weight: 750;
+    }
+    .deal-fselect {
+      padding: 7px 12px;
+      border: 1.5px solid #e4e4e7;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #3f3f46;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%2371717a' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      padding-right: 26px;
+      font-weight: 500;
+    }
+    .deal-fselect:hover {
+      border-color: #a1a1aa;
+    }
+    .deal-fselect:focus {
+      border-color: #f04f23;
+    }
+    .deal-view-tog {
+      display: flex;
+      border: 1.5px solid #e4e4e7;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .deal-vbtn {
+      padding: 6px 10px;
+      font-size: 15px;
+      color: #71717a;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: none;
+      border: none;
+      display: grid;
+      place-items: center;
+    }
+    .deal-vbtn:hover {
+      color: #18181b;
+      background: #f4f4f5;
+    }
+    .deal-vbtn.active {
+      background: #e4e4e7;
+      color: #18181b;
+    }
+
+    /* Cards Grid */
+    .deal-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .deal-showcase-grid.list-view {
+      grid-template-columns: 1fr;
+    }
+
+    /* Single Deal Card */
+    .deal-card {
+      background: #ffffff;
+      border: 1px solid #e7eaf0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .deal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      border-color: #d1d5db;
+    }
+
+    /* Card Top Line */
+    .deal-card-topline {
+      height: 3px;
+      background: #e4e4e7;
+    }
+    .deal-card.type-coupon .deal-card-topline {
+      background: linear-gradient(90deg, #16a34a, #34d399);
+    }
+    .deal-card.type-flash .deal-card-topline {
+      background: linear-gradient(90deg, #dc2626, #f87171);
+    }
+    .deal-card.type-deal .deal-card-topline {
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+    }
+
+    /* Image Wrapper */
+    .deal-card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 165px;
+      overflow: hidden;
+      background: #f4f4f5;
+    }
+    .deal-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .deal-card:hover .deal-card-img-wrap img {
+      transform: scale(1.06);
+    }
+    .deal-card-discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #f04f23;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 10px rgba(240,79,35,0.4);
+    }
+    .deal-card-save-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.08);
+      display: grid;
+      place-items: center;
+      color: #71717a;
+      font-size: 16px;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
+      z-index: 5;
+    }
+    .deal-card-save-btn:hover, .deal-card-save-btn.saved {
+      color: #f04f23;
+      border-color: #f04f23;
+      background: #fff4f1;
+    }
+
+    /* Card Body */
+    .deal-card-body {
+      padding: 16px 16px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .deal-card-store-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .deal-card-store-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .deal-card-store-title {
+      font-size: 13px;
+      font-weight: 750;
+      color: #18181b;
+      line-height: 1.2;
+    }
+    .deal-card-store-cat {
+      font-size: 11.5px;
+      color: #71717a;
+    }
+    .deal-card-type-tag {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .tag-coupon {
+      background: #f0fdf4;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+    }
+    .tag-flash {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+    .tag-deal {
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+    }
+    .deal-card-headline {
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.35;
+      color: #18181b;
+      margin: 0;
+    }
+    .deal-card-paragraph {
+      font-size: 12.5px;
+      color: #52525b;
+      line-height: 1.5;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Price / Discount Row */
+    .deal-card-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: #fff8f6;
+      border-radius: 12px;
+      border: 1px solid #fde3db;
+      margin-top: 2px;
+    }
+    .deal-card-pct-bold {
+      font-size: 28px;
+      font-weight: 900;
+      color: #f04f23;
+      letter-spacing: -1px;
+      line-height: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .deal-card-pct-bold span {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: normal;
+    }
+    .deal-card-price-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1px;
+    }
+    .deal-card-orig-price {
+      font-size: 12px;
+      color: #a1a1aa;
+      text-decoration: line-through;
+    }
+    .deal-card-new-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: #16a34a;
+      line-height: 1.2;
+    }
+    .deal-card-save-amount {
+      font-size: 11px;
+      color: #16a34a;
+      font-weight: 700;
+    }
+
+    /* Unified Button Section - Same Height (44px) */
+    .deal-action-box {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .deal-hint-line {
+      font-size: 12px;
+      color: #71717a;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .deal-hint-line i {
+      color: #16a34a;
+      font-size: 14px;
+    }
+
+    /* Deal Single Button - Height 44px */
+    .deal-btn-solid {
+      width: 100%;
+      height: 44px;
+      padding: 0 18px;
+      background: #f04f23;
+      color: #ffffff;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 4px 14px rgba(240, 79, 35, 0.25);
+    }
+    .deal-btn-solid:hover {
+      background: #d83d12;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(240, 79, 35, 0.35);
+    }
+
+    /* Split Coupon Button - Height 44px (Exact Screenshot 23 Specification, No Purple) */
+    .coupon-split-btn {
+      width: 100%;
+      height: 44px;
+      background: #fafaf9;
+      border: 1.5px dashed #d4d1c7;
+      border-radius: 12px;
+      display: flex;
+      align-items: stretch;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .coupon-split-btn:hover {
+      border-color: #f04f23;
+      box-shadow: 0 4px 14px rgba(240, 79, 35, 0.15);
+    }
+    .coupon-split-action {
+      flex: 1;
+      height: 100%;
+      background: #f04f23; /* Coral Brand Color - No Purple */
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 850;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 9px 0 0 9px;
+      transition: background 0.18s ease;
+      padding: 0 14px;
+    }
+    .coupon-split-btn:hover .coupon-split-action {
+      background: #d83d12;
+    }
+    .coupon-split-peek {
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 900;
+      color: #18181b;
+      letter-spacing: 0.08em;
+      background: #ffffff;
+      border-left: 1px dashed #d4d1c7;
+      user-select: all;
+    }
+
+    /* Social Proof Row */
+    .deal-card-social-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .deal-avatars-cluster {
+      display: flex;
+      margin-right: 2px;
+    }
+    .deal-avatar-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      margin-right: -5px;
+      font-size: 8px;
+      font-weight: 800;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .deal-soc-stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #71717a;
+    }
+    .deal-soc-stat.hot { color: #dc2626; font-weight: 600; }
+    .deal-soc-stat.saved { color: #2563eb; }
+    .deal-soc-stat.viewing {
+      color: #16a34a;
+      font-weight: 600;
+      margin-left: auto;
+    }
+    .deal-pulse-dot {
+      width: 5px;
+      height: 5px;
+      background: #16a34a;
+      border-radius: 50%;
+      animation: pulse-green 1.5s infinite;
+    }
+
+    /* Card Footer */
+    .deal-card-footer {
+      border-top: 1px solid #f0f2f5;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .deal-card-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .deal-card-icon-btn {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #52525b;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      background: none;
+      border: none;
+    }
+    .deal-card-icon-btn:hover {
+      background: #f4f4f5;
+      color: #18181b;
+    }
+    .deal-card-icon-btn.active {
+      color: #f04f23;
+    }
+    .deal-card-expiry-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+    }
+    .exp-badge-ok {
+      color: #16a34a;
+      background: #f0fdf4;
+    }
+    .exp-badge-urgent {
+      color: #dc2626;
+      background: #fef2f2;
+    }
+    .exp-badge-soon {
+      color: #d97706;
+      background: #fffbeb;
+    }
+
+    /* List View Modifications */
+    .deal-showcase-grid.list-view .deal-card {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .deal-showcase-grid.list-view .deal-card-topline {
+      width: 4px;
+      height: auto;
+    }
+    .deal-showcase-grid.list-view .deal-card-img-wrap {
+      width: 220px;
+      height: auto;
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .deal-showcase-grid.list-view .deal-card {
+        flex-direction: column;
+      }
+      .deal-showcase-grid.list-view .deal-card-img-wrap {
+        width: 100%;
+        height: 165px;
+      }
+    }
+
+
+    /* ══════════════════════════════════════════════════════ */
+    /* NOTIFICATION BAR COMPONENT — 8 STYLES & VARIATIONS     */
+    /* ══════════════════════════════════════════════════════ */
+    .notif-bars-canvas {
+      background: #e2e6ef;
+      border: 1px solid #cbd2e0;
+      border-radius: 24px;
+      padding: 34px 28px 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    .notif-bars-canvas-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .notif-bars-canvas-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1a2238;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .notif-reset-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      background: #ffffff;
+      border: 1.5px solid #cbd0db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all .17s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    .notif-reset-all-btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      color: #0f172a;
+      transform: translateY(-1px);
+    }
+
+    .nb-bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .nb-bar-group:last-child {
+      margin-bottom: 0;
+    }
+    .nb-bar-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding-left: 4px;
+    }
+    .nb-bar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: #94a3b8;
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 10.5px;
+      font-weight: 850;
+    }
+
+    .nb-bar-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,.14);
+      max-height: 300px;
+      opacity: 1;
+      transition: max-height .38s cubic-bezier(.4,0,.2,1), opacity .26s ease, margin-bottom .38s ease;
+      position: relative;
+    }
+    .nb-bar-wrap.is-dismissed {
+      max-height: 0 !important;
+      opacity: 0;
+      margin-bottom: 0;
+      pointer-events: none;
+    }
+    .nb-bar-wrap:hover {
+      box-shadow: 0 8px 26px rgba(0,0,0,.20);
+    }
+
+    .nb-restore-chip {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      background: rgba(255,255,255,.65);
+      border: 1.5px dashed #94a3b8;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      width: 100%;
+      justify-content: center;
+      transition: background .16s, color .16s;
+    }
+    .nb-restore-chip.visible {
+      display: flex;
+    }
+    .nb-restore-chip:hover {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    /* Shared Close Button */
+    .nb-close-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.24);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.9);
+      transition: background .16s, color .16s, transform .16s, border-color .16s;
+      flex-shrink: 0;
+      z-index: 20;
+      padding: 0;
+      line-height: 1;
+    }
+    .nb-close-btn:hover {
+      background: rgba(255,255,255,.32);
+      border-color: rgba(255,255,255,.5);
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.12);
+    }
+    .nb-close-btn:active {
+      transform: translateY(-50%) scale(.95);
+    }
+    .nb-close-btn.top-right {
+      top: 14px;
+      right: 14px;
+      transform: none;
+    }
+    .nb-close-btn.top-right:hover {
+      transform: scale(1.12);
+    }
+    .nb-close-btn.top-right:active {
+      transform: scale(.95);
+    }
+
+    /* Shared Buttons */
+    .nb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 750;
+      letter-spacing: .03em;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background .18s, transform .13s, box-shadow .18s;
+      flex-shrink: 0;
+    }
+    .nb-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0,0,0,.22);
+    }
+    .nb-btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+    .nb-btn-orange {
+      background: #f07c12;
+      color: #ffffff;
+    }
+    .nb-btn-orange:hover {
+      background: #d96b08;
+    }
+    .nb-btn-blue {
+      background: #3b82f6;
+      color: #ffffff;
+      border-radius: 99px;
+    }
+    .nb-btn-blue:hover {
+      background: #2563eb;
+    }
+
+    /* BAR 1: Simple Announcement */
+    .nb-bar-1 {
+      background: #1e5ef3;
+      padding: 13px 56px 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+    }
+    .nb-bar-1-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 550;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+    .nb-bar-1-arrows {
+      font-size: 18px;
+      font-weight: 900;
+      color: rgba(255,255,255,.7);
+      letter-spacing: -3px;
+      flex-shrink: 0;
+    }
+    .nb-bar-1-text .nb-highlight {
+      background: #ffd100;
+      color: #1a1a1a;
+      font-weight: 850;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 13.5px;
+    }
+
+    /* BAR 2: Masterclass Hero Banner */
+    .nb-bar-2 {
+      background: #1e5ef3;
+      padding: 18px 56px 18px 28px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 22px;
+      min-height: 106px;
+      position: relative;
+    }
+    .nb-bar-2-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      color: #f07c12;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .nb-bar-2-title {
+      font-size: 16.5px;
+      font-weight: 850;
+      color: #ffffff;
+      line-height: 1.32;
+      letter-spacing: -.3px;
+      max-width: 380px;
+    }
+    .nb-book-mockup {
+      position: relative;
+      width: 90px;
+      height: 110px;
+      flex-shrink: 0;
+    }
+    .nb-book-cover {
+      width: 76px;
+      height: 100px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      border-radius: 2px 6px 6px 2px;
+      position: absolute;
+      top: 5px; left: 8px;
+      box-shadow: -3px 3px 12px rgba(0,0,0,.5), inset -2px 0 6px rgba(0,0,0,.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      transform: perspective(300px) rotateY(-8deg);
+    }
+    .nb-book-spine {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 8px; background: #0a1628; border-radius: 2px 0 0 2px;
+    }
+    .nb-book-title {
+      font-size: 8px; font-weight: 800; color: #fff;
+      text-align: center; line-height: 1.3;
+      letter-spacing: .02em; text-transform: uppercase;
+    }
+    .nb-book-badge {
+      position: absolute; top: -6px; right: -6px;
+      width: 34px; height: 34px;
+      background: #ffd100; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7px; font-weight: 800; color: #1a1a1a;
+      text-align: center; line-height: 1.2;
+      box-shadow: 0 2px 6px rgba(0,0,0,.3); z-index: 2;
+    }
+    .nb-bar-2-right {
+      display: flex; flex-direction: column;
+      align-items: flex-end; gap: 10px;
+    }
+    .nb-bar-2-sub {
+      font-size: 13.5px; color: rgba(255,255,255,.92);
+      line-height: 1.5; max-width: 250px; text-align: right;
+    }
+
+    /* BAR 3: Countdown Timer */
+    .nb-bar-3 {
+      background: #1a2238;
+      padding: 14px 56px 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+    }
+    .nb-countdown-cluster { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .nb-cd-unit { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nb-cd-num {
+      background: #3b82f6; color: #fff;
+      font-size: 18px; font-weight: 800;
+      width: 46px; height: 42px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 6px; font-variant-numeric: tabular-nums; letter-spacing: -.5px;
+    }
+    .nb-cd-label { font-size: 9px; font-weight: 700; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .06em; }
+    .nb-cd-sep { font-size: 22px; font-weight: 800; color: rgba(255,255,255,.3); margin-bottom: 14px; align-self: center; }
+    .nb-bar-3-center { display: flex; align-items: center; gap: 14px; flex: 1; justify-content: center; }
+    .nb-bar-3-promo { font-size: 15px; font-weight: 650; color: #fff; white-space: nowrap; }
+    .nb-bar-3-phone { font-size: 14.5px; font-weight: 650; color: rgba(255,255,255,.85); white-space: nowrap; flex-shrink: 0; }
+
+    /* BAR 4: Centered Content Offer */
+    .nb-bar-4 {
+      background: #222c44;
+      padding: 22px 56px 22px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      position: relative;
+    }
+    .nb-bar-4-text {
+      font-size: 14.5px; color: rgba(255,255,255,.9);
+      line-height: 1.6; max-width: 700px;
+    }
+    .nb-bar-4-text strong { color: #fff; font-weight: 800; }
+
+    /* BAR 5: Product Image + Wide CTA */
+    .nb-bar-5 {
+      background: #1e5ef3;
+      padding: 12px 56px 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 74px;
+      position: relative;
+    }
+    .nb-bar-5-book { position: relative; width: 58px; height: 72px; flex-shrink: 0; }
+    .nb-bar-5-book .nb-book-cover {
+      width: 50px; height: 66px; top: 3px; left: 4px;
+      padding: 5px 4px; transform: perspective(200px) rotateY(-6deg);
+    }
+    .nb-bar-5-book .nb-book-cover .nb-book-title { font-size: 6.5px; }
+    .nb-bar-5-book .nb-book-badge { width: 26px; height: 26px; top: -4px; right: -4px; font-size: 5.5px; }
+    .nb-bar-5-text { flex: 1; font-size: 15px; font-weight: 550; color: #fff; line-height: 1.45; }
+
+    /* BAR 6: Founder / Personal Brand */
+    .nb-bar-6 {
+      background: #1a2238;
+      padding: 16px 56px 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+    .nb-bar-6-founder { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; min-width: 76px; }
+    .nb-founder-avatar {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: linear-gradient(145deg, #c97a5e 0%, #d4956f 60%, #b87050 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: #fff;
+      border: 2px solid rgba(255,255,255,.2);
+      position: relative; overflow: hidden;
+    }
+    .nb-founder-avatar::before {
+      content: ''; position: absolute; bottom: -2px; left: 50%;
+      transform: translateX(-50%);
+      width: 36px; height: 26px;
+      background: rgba(0,0,0,.18); border-radius: 50% 50% 0 0;
+    }
+    .nb-founder-avatar::after { content: 'SJ'; position: relative; z-index: 1; font-size: 15px; font-weight: 800; }
+    .nb-founder-name { font-size: 12px; font-weight: 750; color: #fff; text-align: center; line-height: 1.2; }
+    .nb-founder-role { font-size: 11px; color: rgba(255,255,255,.55); text-align: center; }
+    .nb-bar-6-content { flex: 1; }
+    .nb-bar-6-headline { font-family: 'Dancing Script', cursive; font-size: 26px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 4px; }
+    .nb-bar-6-sub { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.5; }
+
+    /* BAR 7: Multi-Promo Ticker */
+    .nb-bar-7 {
+      background: #2b3554;
+      padding: 13px 56px 13px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .nb-bar-7-inner {
+      display: flex; align-items: center; flex-wrap: wrap;
+      justify-content: center; gap: 0;
+      font-size: 13.5px; color: rgba(255,255,255,.82);
+    }
+    .nb-bar-7-inner strong { color: #fff; font-weight: 750; }
+    .nb-bar-7-inner .nb-sep { margin: 0 14px; color: rgba(255,255,255,.3); font-size: 16px; }
+    .nb-bar-7-inner .nb-detail-link { color: #f07c12; font-weight: 650; margin-left: 4px; cursor: pointer; }
+    .nb-bar-7-inner .nb-detail-link:hover { text-decoration: underline; color: #d96b08; }
+
+    /* BAR 8: Newsletter Subscribe */
+    .nb-bar-8 {
+      background: #1e5ef3;
+      padding: 13px 56px 13px 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      justify-content: center;
+      position: relative;
+    }
+    .nb-bar-8-logo {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,.16);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      color: #ffffff;
+    }
+    .nb-bar-8-logo svg { width: 22px; height: 22px; }
+    .nb-bar-8-label { font-size: 15px; font-weight: 550; color: #fff; white-space: nowrap; }
+    .nb-bar-8-form { display: flex; align-items: center; gap: 8px; }
+    .nb-bar-8-input {
+      width: 220px; height: 40px; padding: 0 14px;
+      border: none; border-radius: 6px;
+      font-family: inherit; font-size: 13.5px; color: #333;
+      background: #fff; outline: none; transition: box-shadow .18s;
+    }
+    .nb-bar-8-input::placeholder { color: #aaa; }
+    .nb-bar-8-input:focus { box-shadow: 0 0 0 3px rgba(255,255,255,.4); }
+    .nb-bar-8 .nb-btn-orange { height: 40px; padding: 0 22px; border-radius: 6px; font-size: 13.5px; }
+
+    @media (max-width: 900px) {
+      .nb-bar-2 { grid-template-columns: 1fr; gap: 16px; text-align: left; }
+      .nb-bar-2-right { align-items: flex-start; }
+      .nb-bar-2-sub { text-align: left; }
+      .nb-bar-3 { flex-direction: column; align-items: flex-start; }
+      .nb-bar-3-center { justify-content: flex-start; }
+      .nb-bar-8 { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .notif-bars-canvas { padding: 20px 14px; }
+      .nb-bar-1 { flex-direction: column; align-items: flex-start; }
+      .nb-bar-4 .nb-btn-blue { min-width: 100%; width: 100%; }
+      .nb-bar-5 { flex-direction: column; align-items: flex-start; }
+      .nb-bar-6 { flex-direction: column; align-items: flex-start; }
+      .nb-bar-8-form { flex-direction: column; width: 100%; }
+      .nb-bar-8-input { width: 100%; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Design System Sticky Header Nav -->
+  <aside class="ds-system-toolbar">
+    <div class="ds-toolbar-title">
+      <span>Component Design System</span>
+      <span class="ds-toolbar-badge">Preview</span>
+    </div>
+    <nav class="ds-toolbar-nav">
+      <a href="#notification-bars-component">Notification Bars (8)</a>
+      <a href="#header-component">1. Header</a>
+      <a href="#deal-cards-component">Cards &amp; Filters</a>
+      <a href="#trending-now-component">2. Trending Now</a>
+      <a href="#recently-viewed-component">3. Recently Viewed</a>
+      <a href="#newsletter-banner-component">4. Newsletter Banner</a>
+      <a href="#top-stores-component">5. Top Stores</a>
+      <a href="#sidebar-widgets-section">6. Sidebar Cards</a>
+      <a href="#dotd-widget-component">7. DOTD Widget</a>
+      <a href="#dotd-hero-component">8. DOTD Banner</a>
+      <a href="#cta-links-component">9. CTA-Links</a>
+      <a href="#footer-component">10. Footer</a>
+    </nav>
+  </aside>
+
+
+  <!-- Component: Notification Bar Component (8 Styles / Variations) -->
+  <section class="ds-component-section" id="notification-bars-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>Notification Bar Component (8 Styles &amp; Variations)</span>
+        <span class="ds-component-tag">&lt;div.notif-bars-canvas&gt;</span>
+      </div>
+      <div class="ds-component-desc">Comprehensive suite of 8 top-bar notification styles: announcements, masterclass hero banners, live countdowns, lead magnets, book previews, personal brand offers, ticker bars, and inline newsletter capture. Click ✕ to test dismiss animations, or restore anytime.</div>
+    </div>
+
+    <div class="notif-bars-canvas">
+      <!-- Toolbar controls for preview -->
+      <div class="notif-bars-canvas-header">
+        <div class="notif-bars-canvas-title">
+          <i class="ti ti-bell" style="color:var(--primary);font-size:18px;"></i>
+          <span>Interactive Preview — 8 Notification Bar Variations</span>
+        </div>
+        <button class="notif-reset-all-btn" onclick="restoreAllNotifBars()">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/>
+          </svg>
+          Restore All Bars
+        </button>
+      </div>
+
+      <!-- Style 1: Simple Announcement -->
+      <div class="nb-bar-group" id="nb-group-1">
+        <div class="nb-bar-label"><span class="nb-bar-num">1</span> Simple Announcement Bar</div>
+        <div class="nb-bar-wrap" id="nb-wrap-1">
+          <div class="nb-bar-1">
+            <div class="nb-bar-1-text">
+              <span class="nb-bar-1-arrows">&raquo;</span>
+              Black Friday Sale! Use code&nbsp;<span class="nb-highlight">20% OFF</span>&nbsp;at checkout to get a killer deal.
+            </div>
+            <a href="#shop" class="nb-btn nb-btn-orange">SHOP NOW</a>
+            <button class="nb-close-btn" onclick="dismissNotifBar(1)" aria-label="Close bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="nb-restore-chip" id="nb-restore-1" onclick="restoreNotifBar(1)">
+          <i class="ti ti-rotate"></i> Restore Style 1 — Simple Announcement Bar
+        </button>
+      </div>
+
+      <!-- Style 2: Masterclass / Hero Banner -->
+      <div class="nb-bar-group" id="nb-group-2">
+        <div class="nb-bar-label"><span class="nb-bar-num">2</span> Masterclass / Hero Banner</div>
+        <div class="nb-bar-wrap" id="nb-wrap-2">
+          <div class="nb-bar-2">
+            <div>
+              <div class="nb-bar-2-eyebrow">Free Masterclass</div>
+              <div class="nb-bar-2-title">3 STRATEGIES TO EXPAND YOUR INSTAGRAM AUDIENCE &amp; SECURE A BRAND PARTNERSHIP</div>
+            </div>
+            <div class="nb-book-mockup">
+              <div class="nb-book-cover">
+                <div class="nb-book-spine"></div>
+                <div class="nb-book-title">Expert<br>Blueprint</div>
+              </div>
+              <div class="nb-book-badge">30+<br>Page<br>Preview</div>
+            </div>
+            <div class="nb-bar-2-right">
+              <div class="nb-bar-2-sub">You don't need thousands of followers and attractive pictures to succeed!</div>
+              <a href="#seat" class="nb-btn nb-btn-orange">SAVE YOUR SEAT!</a>
+            </div>
+            <button class="nb-close-btn top-right" onclick="dismissNotifBar(2)" aria-label="Close bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="nb-restore-chip" id="nb-restore-2" onclick="restoreNotifBar(2)">
+          <i class="ti ti-rotate"></i> Restore Style 2 — Masterclass / Hero Banner
+        </button>
+      </div>
+
+      <!-- Style 3: Countdown Timer + Promo + Contact -->
+      <div class="nb-bar-group" id="nb-group-3">
+        <div class="nb-bar-label"><span class="nb-bar-num">3</span> Countdown Timer + Promo + Contact</div>
+        <div class="nb-bar-wrap" id="nb-wrap-3">
+          <div class="nb-bar-3">
+            <div class="nb-countdown-cluster">
+              <div class="nb-cd-unit"><div class="nb-cd-num" id="nb-cd-days">03</div><div class="nb-cd-label">Days</div></div>
+              <div class="nb-cd-sep">:</div>
+              <div class="nb-cd-unit"><div class="nb-cd-num" id="nb-cd-hours">03</div><div class="nb-cd-label">Hours</div></div>
+              <div class="nb-cd-sep">:</div>
+              <div class="nb-cd-unit"><div class="nb-cd-num" id="nb-cd-mins">30</div><div class="nb-cd-label">Minutes</div></div>
+              <div class="nb-cd-sep">:</div>
+              <div class="nb-cd-unit"><div class="nb-cd-num" id="nb-cd-secs">27</div><div class="nb-cd-label">Seconds</div></div>
+            </div>
+            <div class="nb-bar-3-center">
+              <div class="nb-bar-3-promo">Up to 40% off certification courses!</div>
+              <a href="#deals" class="nb-btn nb-btn-blue">See Deals</a>
+            </div>
+            <div class="nb-bar-3-phone">(123) 456-7890</div>
+            <button class="nb-close-btn" onclick="dismissNotifBar(3)" aria-label="Close bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="nb-restore-chip" id="nb-restore-3" onclick="restoreNotifBar(3)">
+          <i class="ti ti-rotate"></i> Restore Style 3 — Countdown Timer
+        </button>
+      </div>
+
+      <!-- Style 4: Centered Lead Magnet / Content Offer -->
+      <div class="nb-bar-group" id="nb-group-4">
+        <div class="nb-bar-label"><span class="nb-bar-num">4</span> Centered Lead Magnet / Content Offer</div>
+        <div class="nb-bar-wrap" id="nb-wrap-4">
+          <div class="nb-bar-4">
+            <div class="nb-bar-4-text">
+              Ready to monetize your blog? Join 5000+ subscribers to access my FREE 25-page
+              <strong>Affiliate Marketing Quick Start Guide</strong> and start earning NOW!
+            </div>
+            <a href="#guide" class="nb-btn nb-btn-blue" style="border-radius:6px;min-width:340px;">Get my FREE Affiliate Marketing Guide</a>
+            <button class="nb-close-btn top-right" onclick="dismissNotifBar(4)" aria-label="Close bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="nb-restore-chip" id="nb-restore-4" onclick="restoreNotifBar(4)">
+          <i class="ti ti-rotate"></i> Restore Style 4 — Centered Lead Magnet
+        </button>
+      </div>
+
+      <!-- Style 5: Product Image + Wide CTA -->
+      <div class="nb-bar-group" id="nb-group-5">
+        <div class="nb-bar-label"><span class="nb-bar-num">5</span> Product Image + Wide CTA</div>
+        <div class="nb-bar-wrap" id="nb-wrap-5">
+          <div class="nb-bar-5">
+            <div class="nb-bar-5-book">
+              <div class="nb-book-cover">
+                <div class="nb-book-spine"></div>
+                <div class="nb-book-title">Expert<br>Blueprint</div>
+              </div>
+              <div class="nb-book-badge">30+<br>Page</div>
+            </div>
+            <div class="nb-bar-5-text">
+              Free PDF: Replace your 9-5 job with this proven blueprint for building an online business
+            </div>
+            <a href="#pdf" class="nb-btn nb-btn-orange">Get Instant Access</a>
+            <button class="nb-close-btn" onclick="dismissNotifBar(5)" aria-label="Close bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="nb-restore-chip" id="nb-restore-5" onclick="restoreNotifBar(5)">
+          <i class="ti ti-rotate"></i> Restore Style 5 — Product Image + Wide CTA
+        </button>
+      </div>
+
+      <!-- Style 6: Founder / Personal Brand -->
+      <div class="nb-bar-group" id="nb-group-6">
+        <div class="nb-bar-label"><span class="nb-bar-num">6</span> Founder / Personal Brand Offer</div>
+        <div class="nb-bar-wrap" id="nb-wrap-6">
+          <div class="nb-bar-6">
+            <div class="nb-bar-6-founder">
+              <div class="nb-founder-avatar"></div>
+              <div class="nb-founder-name">Sarah Jones</div>
+              <div class="nb-founder-role">Founder</div>
+            </div>
+            <div class="nb-bar-6-content">
+              <div class="nb-bar-6-headline">Special Offer: Free Account</div>
+              <div class="nb-bar-6-sub">Full access, no time limit. First client free. No card required.</div>
+            </div>
+            <a href="#deal" class="nb-btn nb-btn-blue">Get This Deal Now</a>
+            <button class="nb-close-btn" onclick="dismissNotifBar(6)" aria-label="Close bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="nb-restore-chip" id="nb-restore-6" onclick="restoreNotifBar(6)">
+          <i class="ti ti-rotate"></i> Restore Style 6 — Founder / Personal Brand Offer
+        </button>
+      </div>
+
+      <!-- Style 7: Multi-Promo Ticker Bar -->
+      <div class="nb-bar-group" id="nb-group-7">
+        <div class="nb-bar-label"><span class="nb-bar-num">7</span> Multi-Promo Ticker Bar</div>
+        <div class="nb-bar-wrap" id="nb-wrap-7">
+          <div class="nb-bar-7">
+            <div class="nb-bar-7-inner">
+              <span><strong>FREE SHIPPING</strong> with $35 purchase.</span>
+              <a href="#details1" class="nb-detail-link">details</a>
+              <span class="nb-sep">•</span>
+              <span><strong>FAST &amp; FREE</strong> store pickup!</span>
+              <a href="#details2" class="nb-detail-link">details</a>
+              <span class="nb-sep">•</span>
+              <span><strong>SPEND</strong> your OptimizePress Bonus* now.</span>
+              <a href="#details3" class="nb-detail-link">details</a>
+            </div>
+            <button class="nb-close-btn" onclick="dismissNotifBar(7)" aria-label="Close bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="nb-restore-chip" id="nb-restore-7" onclick="restoreNotifBar(7)">
+          <i class="ti ti-rotate"></i> Restore Style 7 — Multi-Promo Ticker Bar
+        </button>
+      </div>
+
+      <!-- Style 8: Newsletter / Email Subscribe -->
+      <div class="nb-bar-group" id="nb-group-8">
+        <div class="nb-bar-label"><span class="nb-bar-num">8</span> Newsletter / Email Subscribe</div>
+        <div class="nb-bar-wrap" id="nb-wrap-8">
+          <div class="nb-bar-8">
+            <div class="nb-bar-8-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <div class="nb-bar-8-label">Join our newsletter today for free</div>
+            <form class="nb-bar-8-form" onsubmit="event.preventDefault(); submitBar8Newsletter(this);">
+              <input type="email" class="nb-bar-8-input" placeholder="Enter your e-mail" required>
+              <button type="submit" class="nb-btn nb-btn-orange nb-bar-8-btn">Subscribe Now</button>
+            </form>
+            <button class="nb-close-btn" onclick="dismissNotifBar(8)" aria-label="Close bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="nb-restore-chip" id="nb-restore-8" onclick="restoreNotifBar(8)">
+          <i class="ti ti-rotate"></i> Restore Style 8 — Newsletter / Email Subscribe
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Component 1: Header Component -->
+  <section class="ds-component-section" id="header-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>1. Header Component</span>
+        <span class="ds-component-tag">&lt;header.ds-header&gt;</span>
+      </div>
+      <div class="ds-component-desc">Top utility bar, brand identity, live search bar with dropdown preview, actions & dual-tier navigation.</div>
+    </div>
+
+    <header class="ds-header" aria-label="Dealstars site header">
+      <div class="ds-utility">
+        <div class="ds-utility-left">
+          <a href="#about">About Us</a><span class="ds-separator"></span>
+          <a href="#blog">Blog</a><span class="ds-separator"></span>
+          <a href="#privacy">Privacy Policy</a><span class="ds-separator"></span>
+          <a href="#contact">Contact Us</a>
+        </div>
+        <div class="ds-utility-right">
+          <div class="ds-social-dropdown">
+            <a class="ds-social-trigger" href="#groups" aria-haspopup="true">
+              Join Our Social Media Groups
+              <span class="ds-social-arrow" aria-hidden="true">⌄</span>
+            </a>
+            <div class="ds-social-panel" role="menu" aria-label="Social media links">
+              <a class="ds-social-icon" href="#whatsapp" aria-label="WhatsApp" title="WhatsApp" role="menuitem">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6.1-3.5-8.3ZM12.1 21.5c-1.7 0-3.4-.5-4.9-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.7 9.7 0 1 1 8.3 4.7Zm5.3-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2c-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.9.6.8.3 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
+              </a>
+              <a class="ds-social-icon" href="#telegram" aria-label="Telegram" title="Telegram" role="menuitem">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 2.8 2.7 10.2c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.8.8.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.5.3 1.7-.8l3.2-15.2c.3-1.4-.5-2-1.6-1.5ZM8.2 13l10.9-6.9c.5-.3 1-.1.6.2l-8.9 8-.3 3.1-2.3-4.4Z"/></svg>
+              </a>
+              <a class="ds-social-icon" href="#facebook" aria-label="Facebook" title="Facebook" role="menuitem">f</a>
+              <a class="ds-social-icon" href="#twitter" aria-label="Twitter" title="Twitter" role="menuitem">𝕏</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-main">
+        <a class="ds-brand" href="#home" aria-label="Dealstars home">
+          <img class="ds-real-logo" src="https://dealstars.in/wp-content/uploads/2026/09/Dealstars_logo.svg" alt="Dealstars" />
+        </a>
+
+        <div class="ds-search-wrap">
+          <form class="ds-search" id="ds-search-form" role="search">
+            <span class="ds-search-icon" aria-hidden="true"></span>
+            <input id="ds-search-input" type="search" placeholder="Search deals, brands, stores or products..." autocomplete="off" aria-label="Search deals" />
+            <button type="submit" aria-label="Search"><span class="ds-search-button-icon" aria-hidden="true"></span></button>
+          </form>
+          <div class="ds-suggestions" id="ds-suggestions" aria-label="Search suggestions">
+            <div class="ds-suggestion-heading">Popular searches</div>
+            <button class="ds-suggestion" type="button" data-search="Wireless earbuds"><span class="ds-suggestion-icon">⌕</span>Wireless earbuds</button>
+            <button class="ds-suggestion" type="button" data-search="Amazon deals"><span class="ds-suggestion-icon">%</span>Amazon deals</button>
+            <button class="ds-suggestion" type="button" data-search="Fashion offers"><span class="ds-suggestion-icon">✦</span>Fashion offers</button>
+          </div>
+        </div>
+
+        <div class="ds-actions">
+          <a class="ds-submit" href="#submit-deal">Submit Deal <span class="ds-arrow">→</span></a>
+          <a class="ds-account" href="#account" aria-label="Account"><span class="ds-user-icon" aria-hidden="true"></span><span>Account</span></a>
+        </div>
+      </div>
+
+      <nav class="ds-nav" aria-label="Primary navigation">
+        <a class="ds-nav-link is-active" href="#daily-deals">Daily Deals</a>
+        <a class="ds-nav-link" href="#crazy-deals">Crazy Deals</a>
+        <a class="ds-nav-link" href="#amazon">Amazon Store</a>
+        <a class="ds-nav-link" href="#flipkart">Flipkart Store</a>
+        <a class="ds-nav-link" href="#myntra">Myntra Store</a>
+        <a class="ds-nav-link" href="#all-stores">All Stores</a>
+      </nav>
+
+      <div class="ds-subnav">
+        <div class="ds-subnav-group" aria-label="Deal types">
+          <a class="ds-subnav-link" href="#deals"><span class="ds-subnav-icon">✿</span>Deals</a>
+          <a class="ds-subnav-link" href="#coupons"><span class="ds-subnav-icon">◈</span>Coupons</a>
+          <a class="ds-subnav-link" href="#freebies"><span class="ds-subnav-icon">▰</span>Freebies</a>
+          <a class="ds-subnav-link" href="#hot-deals"><span class="ds-subnav-icon">ϟ</span>Hot Deals</a>
+        </div>
+        <div class="ds-subnav-group" aria-label="Quick store links">
+          <a class="ds-subnav-link" href="#daily-deals">Daily Deals</a>
+          <a class="ds-subnav-link" href="#crazy-deals">Crazy Deals</a>
+          <a class="ds-subnav-link" href="#amazon">Amazon Store</a>
+          <a class="ds-subnav-link" href="#flipkart">Flipkart Store</a>
+          <a class="ds-subnav-link" href="#myntra">Myntra Store</a>
+          <a class="ds-subnav-link" href="#all-stores">All Stores</a>
+        </div>
+      </div>
+
+      <div class="ds-status"><span class="ds-status-dot"></span>Smart shopping starts here — discover offers before they expire.</div>
+    </header>
+  </section>
+
+  <!-- Component 2: Trending Now (From Screenshot) -->
+  <section class="ds-component-section" id="trending-now-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>2. Trending Now Component</span>
+        <span class="ds-component-tag">&lt;section.trending-component-wrap&gt;</span>
+      </div>
+      <div class="ds-component-desc">Horizontal carousel of ranked trending products with store badge, rank tag, discount rate & save count.</div>
+    </div>
+
+    <div class="trending-component-wrap">
+      <div class="trending-sec-head">
+        <div class="trending-sec-title">
+          <i class="ti ti-trending-up"></i>
+          <span>Trending Now</span>
+        </div>
+        <a href="#view-all-trending" class="trending-sec-link">
+          View all <i class="ti ti-arrow-right" style="font-size:14px"></i>
+        </a>
+      </div>
+
+      <div class="trending-scroll-row">
+        <!-- Item 1 -->
+        <article class="tcard-item">
+          <div class="tcard-item-img">
+            <img src="https://picsum.photos/seed/swiggy-food/300/180" alt="Swiggy" loading="lazy">
+            <div class="tcard-item-rank gold">1</div>
+          </div>
+          <div class="tcard-item-body">
+            <div class="tcard-store-line">
+              <span class="tcard-store-badge" style="background:#f97316">Sw</span>
+              <span class="tcard-store-name">Swiggy</span>
+            </div>
+            <div class="tcard-deal-title">Swiggy One Free Month</div>
+            <div class="tcard-pct-label">FREE</div>
+            <div class="tcard-saved-meta">
+              <i class="ti ti-bookmark"></i> 6,710 saved
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="tcard-item">
+          <div class="tcard-item-img">
+            <img src="https://picsum.photos/seed/udemy-study/300/180" alt="Udemy" loading="lazy">
+            <div class="tcard-item-rank silver">2</div>
+          </div>
+          <div class="tcard-item-body">
+            <div class="tcard-store-line">
+              <span class="tcard-store-badge" style="background:#4f46e5">Ud</span>
+              <span class="tcard-store-name">Udemy</span>
+            </div>
+            <div class="tcard-deal-title">Udemy Courses Sale</div>
+            <div class="tcard-pct-label">90% OFF</div>
+            <div class="tcard-saved-meta">
+              <i class="ti ti-bookmark"></i> 5,431 saved
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="tcard-item">
+          <div class="tcard-item-img">
+            <img src="https://picsum.photos/seed/spotify-music/300/180" alt="Spotify" loading="lazy">
+            <div class="tcard-item-rank bronze">3</div>
+          </div>
+          <div class="tcard-item-body">
+            <div class="tcard-store-line">
+              <span class="tcard-store-badge" style="background:#1db954">Sp</span>
+              <span class="tcard-store-name">Spotify</span>
+            </div>
+            <div class="tcard-deal-title">Spotify 3 Months Deal</div>
+            <div class="tcard-pct-label">97% OFF</div>
+            <div class="tcard-saved-meta">
+              <i class="ti ti-bookmark"></i> 4,320 saved
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 4 -->
+        <article class="tcard-item">
+          <div class="tcard-item-img">
+            <img src="https://picsum.photos/seed/zomato-food/300/180" alt="Zomato" loading="lazy">
+            <div class="tcard-item-rank" style="background:#94a3b8">4</div>
+          </div>
+          <div class="tcard-item-body">
+            <div class="tcard-store-line">
+              <span class="tcard-store-badge" style="background:#e23744">Z</span>
+              <span class="tcard-store-name">Zomato</span>
+            </div>
+            <div class="tcard-deal-title">Zomato Free Delivery</div>
+            <div class="tcard-pct-label">100% OFF</div>
+            <div class="tcard-saved-meta">
+              <i class="ti ti-bookmark"></i> 3,102 saved
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 5 -->
+        <article class="tcard-item">
+          <div class="tcard-item-img">
+            <img src="https://picsum.photos/seed/amazon-echo/300/180" alt="Amazon" loading="lazy">
+            <div class="tcard-item-rank" style="background:#94a3b8">5</div>
+          </div>
+          <div class="tcard-item-body">
+            <div class="tcard-store-line">
+              <span class="tcard-store-badge" style="background:#ff9900">A</span>
+              <span class="tcard-store-name">Amazon</span>
+            </div>
+            <div class="tcard-deal-title">Amazon Echo Dot Drop</div>
+            <div class="tcard-pct-label">60% OFF</div>
+            <div class="tcard-saved-meta">
+              <i class="ti ti-bookmark"></i> 1,247 saved
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 6 -->
+        <article class="tcard-item">
+          <div class="tcard-item-img">
+            <img src="https://picsum.photos/seed/nike-shoes/300/180" alt="Nike" loading="lazy">
+            <div class="tcard-item-rank" style="background:#94a3b8">6</div>
+          </div>
+          <div class="tcard-item-body">
+            <div class="tcard-store-line">
+              <span class="tcard-store-badge" style="background:#0070f3">Nk</span>
+              <span class="tcard-store-name">Nike</span>
+            </div>
+            <div class="tcard-deal-title">Nike End of Season Sale</div>
+            <div class="tcard-pct-label">50% OFF</div>
+            <div class="tcard-saved-meta">
+              <i class="ti ti-bookmark"></i> 1,891 saved
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Component: Deal & Coupon Cards with Filter & Tabs (Screenshot Component) -->
+  <section class="ds-component-section" id="deal-cards-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>Deal &amp; Coupon Cards (With Top Filters &amp; Tabs)</span>
+        <span class="ds-component-tag">&lt;section.deal-cards-showcase&gt;</span>
+      </div>
+      <div class="ds-component-desc">Full coupon/deal feed system: top controls bar (sort tabs, discount &amp; category filters, view toggles) and cards featuring identical 44px button heights with a split-code peek button (no purple).</div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="deal-controls-bar">
+      <div class="deal-sort-tabs">
+        <button class="deal-stab active" onclick="setDealCardsSort(event,'Recent')">Recent</button>
+        <button class="deal-stab" onclick="setDealCardsSort(event,'Hot')"><i class="ti ti-flame"></i> Hot!</button>
+        <button class="deal-stab" onclick="setDealCardsSort(event,'Saved')"><i class="ti ti-bookmark"></i> Most Saved</button>
+        <button class="deal-stab" onclick="setDealCardsSort(event,'Expiring')"><i class="ti ti-clock"></i> Expiring</button>
+      </div>
+
+      <div class="deal-controls-right">
+        <span class="deal-cnt-label">Showing <strong id="deal-showcase-cnt">3</strong> deals</span>
+        <select class="deal-fselect" onchange="filterDealCardsDiscount(this.value)">
+          <option value="">All Discounts</option>
+          <option value="10">10%+ Off</option>
+          <option value="25">25%+ Off</option>
+          <option value="50">50%+ Off</option>
+          <option value="70">70%+ Off</option>
+        </select>
+        <select class="deal-fselect" onchange="filterDealCardsType(this.value)">
+          <option value="">All Types</option>
+          <option value="Coupon">Coupon</option>
+          <option value="Flash">Flash Sale</option>
+          <option value="Deal">Price Drop</option>
+        </select>
+        <div class="deal-view-tog">
+          <button class="deal-vbtn active" onclick="setDealCardsView('grid',this)" title="Grid View"><i class="ti ti-layout-grid"></i></button>
+          <button class="deal-vbtn" onclick="setDealCardsView('list',this)" title="List View"><i class="ti ti-list"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deal Cards Grid Container -->
+    <div class="deal-showcase-grid" id="deal-showcase-grid">
+
+      <!-- Card 1: Myntra (Coupon Card with Split Button) -->
+      <article class="deal-card type-coupon">
+        <div class="deal-card-topline"></div>
+        <div class="deal-card-img-wrap">
+          <img src="https://picsum.photos/seed/myntra-fashion/400/240" alt="Myntra fashion deal" loading="lazy">
+          <span class="deal-card-discount-badge">25% OFF</span>
+          <button class="deal-card-save-btn" onclick="toggleCardBookmark(event,this)" title="Save deal"><i class="ti ti-bookmark"></i></button>
+        </div>
+
+        <div class="deal-card-body">
+          <div class="deal-card-store-header">
+            <span class="deal-card-store-ico" style="background:#e91e8c">M</span>
+            <div>
+              <div class="deal-card-store-title">Myntra</div>
+              <div class="deal-card-store-cat">Fashion</div>
+            </div>
+            <span class="deal-card-type-tag tag-coupon">COUPON</span>
+          </div>
+
+          <h3 class="deal-card-headline">Flat ₹500 Off on Fashion Orders ₹1999+</h3>
+          <p class="deal-card-paragraph">Shop top brands: Levis, Zara, H&amp;M, Puma, Adidas &amp; 3000+ more. Min order ₹1,999. Limited time.</p>
+
+          <div class="deal-card-price-row">
+            <div class="deal-card-pct-bold">25% <span>off</span></div>
+            <div class="deal-card-price-stack">
+              <span class="deal-card-orig-price">₹1,999</span>
+              <span class="deal-card-new-price">₹1,499</span>
+              <span class="deal-card-save-amount">Save ₹500</span>
+            </div>
+          </div>
+
+          <!-- Same-height (44px) Split Coupon Button -->
+          <div class="deal-action-box">
+            <div class="coupon-split-btn" onclick="copyCouponCode('SAVE500')" title="Click to copy SAVE500">
+              <div class="coupon-split-action">
+                <i class="ti ti-ticket"></i>
+                <span>Get Coupon</span>
+              </div>
+              <div class="coupon-split-peek">
+                <span>500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="deal-card-social-row">
+            <div class="deal-avatars-cluster">
+              <span class="deal-avatar-dot" style="background:#f59e0b">R</span>
+              <span class="deal-avatar-dot" style="background:#2563eb">P</span>
+              <span class="deal-avatar-dot" style="background:#16a34a">A</span>
+            </div>
+            <span class="deal-soc-stat hot"><i class="ti ti-flame"></i> 712 hot</span>
+            <span class="deal-soc-stat saved"><i class="ti ti-bookmark"></i> 3,241 saved</span>
+            <span class="deal-soc-stat viewing"><span class="deal-pulse-dot"></span> 18 viewing</span>
+          </div>
+        </div>
+
+        <div class="deal-card-footer">
+          <div class="deal-card-actions-left">
+            <button class="deal-card-icon-btn" onclick="upvoteCard(this)"><i class="ti ti-flame"></i> <span>712</span></button>
+            <button class="deal-card-icon-btn"><i class="ti ti-message-circle"></i> <span>94</span></button>
+            <button class="deal-card-icon-btn" onclick="shareCard()"><i class="ti ti-share"></i></button>
+          </div>
+          <span class="deal-card-expiry-badge exp-badge-soon"><i class="ti ti-clock"></i> 2 days left</span>
+        </div>
+      </article>
+
+      <!-- Card 2: Amazon (Deal / Flash Sale Card with Solid Button) -->
+      <article class="deal-card type-flash">
+        <div class="deal-card-topline"></div>
+        <div class="deal-card-img-wrap">
+          <img src="https://picsum.photos/seed/amazon-electronics/400/240" alt="Amazon electronics sale" loading="lazy">
+          <span class="deal-card-discount-badge">70% OFF</span>
+          <button class="deal-card-save-btn" onclick="toggleCardBookmark(event,this)" title="Save deal"><i class="ti ti-bookmark"></i></button>
+        </div>
+
+        <div class="deal-card-body">
+          <div class="deal-card-store-header">
+            <span class="deal-card-store-ico" style="background:#ff9900">A</span>
+            <div>
+              <div class="deal-card-store-title">Amazon</div>
+              <div class="deal-card-store-cat">Electronics</div>
+            </div>
+            <span class="deal-card-type-tag tag-flash">FLASH SALE</span>
+          </div>
+
+          <h3 class="deal-card-headline">Prime Day Early Access — Up to 70% Off Electronics</h3>
+          <p class="deal-card-paragraph">Laptops, smartphones, tablets, headphones &amp; accessories. Limited stock at flash prices.</p>
+
+          <div class="deal-card-price-row">
+            <div class="deal-card-pct-bold">70% <span>off</span></div>
+            <div class="deal-card-price-stack">
+              <span class="deal-card-orig-price">₹49,999</span>
+              <span class="deal-card-new-price">₹14,999</span>
+              <span class="deal-card-save-amount">Save ₹35,000</span>
+            </div>
+          </div>
+
+          <!-- Same-height (44px) Deal Button -->
+          <div class="deal-action-box">
+            <div class="deal-hint-line"><i class="ti ti-circle-check"></i> No code needed — auto applied at checkout</div>
+            <button class="deal-btn-solid" onclick="showToast('Activating Amazon Flash Deal…')">
+              <span>Activate Deal →</span>
+            </button>
+          </div>
+
+          <div class="deal-card-social-row">
+            <div class="deal-avatars-cluster">
+              <span class="deal-avatar-dot" style="background:#dc2626">K</span>
+              <span class="deal-avatar-dot" style="background:#2563eb">P</span>
+              <span class="deal-avatar-dot" style="background:#16a34a">A</span>
+            </div>
+            <span class="deal-soc-stat hot"><i class="ti ti-flame"></i> 1,203 hot</span>
+            <span class="deal-soc-stat saved"><i class="ti ti-bookmark"></i> 5,102 saved</span>
+            <span class="deal-soc-stat viewing"><span class="deal-pulse-dot"></span> 62 viewing</span>
+          </div>
+        </div>
+
+        <div class="deal-card-footer">
+          <div class="deal-card-actions-left">
+            <button class="deal-card-icon-btn" onclick="upvoteCard(this)"><i class="ti ti-flame"></i> <span>1203</span></button>
+            <button class="deal-card-icon-btn"><i class="ti ti-message-circle"></i> <span>267</span></button>
+            <button class="deal-card-icon-btn" onclick="shareCard()"><i class="ti ti-share"></i></button>
+          </div>
+          <span class="deal-card-expiry-badge exp-badge-urgent"><i class="ti ti-alert-triangle"></i> 8 hours left</span>
+        </div>
+      </article>
+
+      <!-- Card 3: Flipkart (Coupon Card with Split Button) -->
+      <article class="deal-card type-coupon">
+        <div class="deal-card-topline"></div>
+        <div class="deal-card-img-wrap">
+          <img src="https://picsum.photos/seed/flipkart-fashion/400/240" alt="Flipkart fashion festival" loading="lazy">
+          <span class="deal-card-discount-badge">40% OFF</span>
+          <button class="deal-card-save-btn" onclick="toggleCardBookmark(event,this)" title="Save deal"><i class="ti ti-bookmark"></i></button>
+        </div>
+
+        <div class="deal-card-body">
+          <div class="deal-card-store-header">
+            <span class="deal-card-store-ico" style="background:#047857">F</span>
+            <div>
+              <div class="deal-card-store-title">Flipkart</div>
+              <div class="deal-card-store-cat">Fashion</div>
+            </div>
+            <span class="deal-card-type-tag tag-coupon">COUPON</span>
+          </div>
+
+          <h3 class="deal-card-headline">Flat 40% Off — Big Fashion Festival</h3>
+          <p class="deal-card-paragraph">Kurtas, sarees, western wear &amp; footwear from 500+ brands. Extra 10% on HDFC cards.</p>
+
+          <div class="deal-card-price-row">
+            <div class="deal-card-pct-bold">40% <span>off</span></div>
+            <div class="deal-card-price-stack">
+              <span class="deal-card-orig-price">₹2,499</span>
+              <span class="deal-card-new-price">₹1,499</span>
+              <span class="deal-card-save-amount">Save ₹1,000</span>
+            </div>
+          </div>
+
+          <!-- Same-height (44px) Split Coupon Button -->
+          <div class="deal-action-box">
+            <div class="coupon-split-btn" onclick="copyCouponCode('FKFASH40')" title="Click to copy FKFASH40">
+              <div class="coupon-split-action">
+                <i class="ti ti-ticket"></i>
+                <span>Get Coupon</span>
+              </div>
+              <div class="coupon-split-peek">
+                <span>H40</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="deal-card-social-row">
+            <div class="deal-avatars-cluster">
+              <span class="deal-avatar-dot" style="background:#f59e0b">R</span>
+              <span class="deal-avatar-dot" style="background:#0891b2">V</span>
+              <span class="deal-avatar-dot" style="background:#16a34a">M</span>
+            </div>
+            <span class="deal-soc-stat hot"><i class="ti ti-flame"></i> 534 hot</span>
+            <span class="deal-soc-stat saved"><i class="ti ti-bookmark"></i> 2,187 saved</span>
+            <span class="deal-soc-stat viewing"><span class="deal-pulse-dot"></span> 24 viewing</span>
+          </div>
+        </div>
+
+        <div class="deal-card-footer">
+          <div class="deal-card-actions-left">
+            <button class="deal-card-icon-btn" onclick="upvoteCard(this)"><i class="ti ti-flame"></i> <span>534</span></button>
+            <button class="deal-card-icon-btn"><i class="ti ti-message-circle"></i> <span>78</span></button>
+            <button class="deal-card-icon-btn" onclick="shareCard()"><i class="ti ti-share"></i></button>
+          </div>
+          <span class="deal-card-expiry-badge exp-badge-ok"><i class="ti ti-circle-check"></i> 4 days left</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Component 3: Recently Viewed (From Screenshot) -->
+  <section class="ds-component-section" id="recently-viewed-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>3. Recently Viewed Component</span>
+        <span class="ds-component-tag">&lt;section.rv-section-wrap&gt;</span>
+      </div>
+      <div class="ds-component-desc">Compact history strip displaying recently browsed stores, offer titles, and high-impact discount tags with a clear-all action.</div>
+    </div>
+
+    <div class="rv-section-wrap">
+      <div class="rv-head-bar">
+        <div class="rv-head-title">
+          <i class="ti ti-history"></i>
+          <span>Recently Viewed</span>
+        </div>
+        <span class="rv-head-clear" onclick="showToast('Cleared recently viewed history')">
+          Clear all <i class="ti ti-arrow-right" style="font-size:14px"></i>
+        </span>
+      </div>
+
+      <div class="rv-card-carousel" id="rv-card-carousel">
+        <div class="rv-single-card">
+          <div>
+            <div class="rv-single-store">Udemy</div>
+            <div class="rv-single-title">Top courses from ₹449 only</div>
+          </div>
+          <div class="rv-single-pct">90% OFF</div>
+        </div>
+
+        <div class="rv-single-card">
+          <div>
+            <div class="rv-single-store">Swiggy</div>
+            <div class="rv-single-title">Free Swiggy One Membership 30 Days</div>
+          </div>
+          <div class="rv-single-pct" style="color:#f04f23">FREE</div>
+        </div>
+
+        <div class="rv-single-card">
+          <div>
+            <div class="rv-single-store">Netflix</div>
+            <div class="rv-single-title">3 Months Mobile Plan ₹149/mo</div>
+          </div>
+          <div class="rv-single-pct">40% OFF</div>
+        </div>
+
+        <div class="rv-single-card">
+          <div>
+            <div class="rv-single-store">Amazon</div>
+            <div class="rv-single-title">Echo Dot 5th Gen Limited Price</div>
+          </div>
+          <div class="rv-single-pct">60% OFF</div>
+        </div>
+
+        <div class="rv-single-card">
+          <div>
+            <div class="rv-single-store">Myntra</div>
+            <div class="rv-single-title">Flat ₹500 off on ₹1999+ orders</div>
+          </div>
+          <div class="rv-single-pct">25% OFF</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Component 4: Newsletter Banner (From Screenshot) -->
+  <section class="ds-component-section" id="newsletter-banner-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>4. Newsletter Banner Component</span>
+        <span class="ds-component-tag">&lt;div.newsletter-banner-box&gt;</span>
+      </div>
+      <div class="ds-component-desc">High-conversion lead capture banner with gift iconography, community proof text, inline input and coral subscribe button.</div>
+    </div>
+
+    <div class="newsletter-banner-box">
+      <div class="newsletter-copy-side">
+        <h3>🎁 Never Miss a Deal Again</h3>
+        <p>
+          Join 42,000+ smart shoppers who get our daily deal digest every morning. Free forever, unsubscribe anytime.
+        </p>
+      </div>
+
+      <form class="newsletter-form-side" onsubmit="event.preventDefault(); showToast('Subscribed to daily deal digest!'); this.reset();">
+        <input type="email" class="newsletter-email-input" placeholder="Enter your email address" required />
+        <button type="submit" class="newsletter-submit-btn">
+          Subscribe Free →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Component 5: Top Stores Widget (From Screenshot) -->
+  <section class="ds-component-section" id="top-stores-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>5. Top Stores Widget Component</span>
+        <span class="ds-component-tag">&lt;div.top-stores-card&gt;</span>
+      </div>
+      <div class="ds-component-desc">Compact sidebar widget featuring quick-navigation tiles for the top 10 retail e-commerce stores with brand monogram badges.</div>
+    </div>
+
+    <div class="top-stores-card">
+      <div class="top-stores-header">
+        <span class="top-stores-heading">Top Stores</span>
+        <a href="#all-stores" class="top-stores-all-link">All stores</a>
+      </div>
+
+      <div class="top-stores-grid-layout">
+        <a class="top-store-pill" href="#amazon">
+          <span class="top-store-icon-badge" style="background:#ff9900">A</span>
+          <span>Amazon</span>
+        </a>
+        <a class="top-store-pill" href="#myntra">
+          <span class="top-store-icon-badge" style="background:#e91e8c">M</span>
+          <span>Myntra</span>
+        </a>
+        <a class="top-store-pill" href="#zomato">
+          <span class="top-store-icon-badge" style="background:#e23744">Z</span>
+          <span>Zomato</span>
+        </a>
+        <a class="top-store-pill" href="#flipkart">
+          <span class="top-store-icon-badge" style="background:#047857">F</span>
+          <span>Flipkart</span>
+        </a>
+        <a class="top-store-pill" href="#makemytrip">
+          <span class="top-store-icon-badge" style="background:#0891b2">Mk</span>
+          <span>MakeMyTrip</span>
+        </a>
+        <a class="top-store-pill" href="#spotify">
+          <span class="top-store-icon-badge" style="background:#1db954">Sp</span>
+          <span>Spotify</span>
+        </a>
+        <a class="top-store-pill" href="#swiggy">
+          <span class="top-store-icon-badge" style="background:#f97316">Sw</span>
+          <span>Swiggy</span>
+        </a>
+        <a class="top-store-pill" href="#udemy">
+          <span class="top-store-icon-badge" style="background:#4f46e5">Ud</span>
+          <span>Udemy</span>
+        </a>
+        <a class="top-store-pill" href="#boat">
+          <span class="top-store-icon-badge" style="background:#7c3aed">B</span>
+          <span>boAt</span>
+        </a>
+        <a class="top-store-pill" href="#nike">
+          <span class="top-store-icon-badge" style="background:#0070f3">Nk</span>
+          <span>Nike</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Component 6: Sidebar Widgets (Categories, Live Activity & Deal Alerts) -->
+  <section class="ds-component-section" id="sidebar-widgets-section">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>6. Sidebar Widgets (Categories, Live Activity &amp; Deal Alerts)</span>
+        <span class="ds-component-tag">3 Sidebar Cards</span>
+      </div>
+      <div class="ds-component-desc">Category list with real-time deal counters, live user activity simulation, and deal alert subscription box.</div>
+    </div>
+
+    <div class="sidebar-widgets-canvas">
+      <div class="sidebar-components-grid">
+
+        <!-- Categories Card -->
+      <aside class="ds-sidebar-card" id="categories-component">
+        <div class="cat-card-head">
+          <span class="cat-card-title">Categories</span>
+          <a href="#all-categories" class="cat-card-link">See all</a>
+        </div>
+        <nav class="cat-card-list" aria-label="Deals categories">
+          <div class="cat-item-row active">
+            <div class="cat-item-left">
+              <span class="cat-item-icon"><i class="ti ti-layout-grid"></i></span>
+              <span>All Deals</span>
+            </div>
+            <span class="cat-item-cnt">248</span>
+          </div>
+
+          <div class="cat-item-row">
+            <div class="cat-item-left">
+              <span class="cat-item-icon"><i class="ti ti-device-laptop"></i></span>
+              <span>Electronics</span>
+            </div>
+            <span class="cat-item-cnt">52</span>
+          </div>
+
+          <div class="cat-item-row">
+            <div class="cat-item-left">
+              <span class="cat-item-icon"><i class="ti ti-shirt"></i></span>
+              <span>Fashion</span>
+            </div>
+            <span class="cat-item-cnt">38</span>
+          </div>
+
+          <div class="cat-item-row">
+            <div class="cat-item-left">
+              <span class="cat-item-icon"><i class="ti ti-pizza"></i></span>
+              <span>Food &amp; Dining</span>
+            </div>
+            <span class="cat-item-cnt">41</span>
+          </div>
+
+          <div class="cat-item-row">
+            <div class="cat-item-left">
+              <span class="cat-item-icon"><i class="ti ti-plane"></i></span>
+              <span>Travel</span>
+            </div>
+            <span class="cat-item-cnt">29</span>
+          </div>
+
+          <div class="cat-item-row">
+            <div class="cat-item-left">
+              <span class="cat-item-icon"><i class="ti ti-sparkles"></i></span>
+              <span>Beauty</span>
+            </div>
+            <span class="cat-item-cnt">22</span>
+          </div>
+
+          <div class="cat-item-row">
+            <div class="cat-item-left">
+              <span class="cat-item-icon"><i class="ti ti-device-gamepad-2"></i></span>
+              <span>Gaming</span>
+            </div>
+            <span class="cat-item-cnt">17</span>
+          </div>
+
+          <div class="cat-item-row">
+            <div class="cat-item-left">
+              <span class="cat-item-icon"><i class="ti ti-home"></i></span>
+              <span>Home &amp; Garden</span>
+            </div>
+            <span class="cat-item-cnt">24</span>
+          </div>
+
+          <div class="cat-item-row">
+            <div class="cat-item-left">
+              <span class="cat-item-icon"><i class="ti ti-heart"></i></span>
+              <span>Health</span>
+            </div>
+            <span class="cat-item-cnt">19</span>
+          </div>
+
+          <div class="cat-item-row">
+            <div class="cat-item-left">
+              <span class="cat-item-icon"><i class="ti ti-trophy"></i></span>
+              <span>Sports</span>
+            </div>
+            <span class="cat-item-cnt">11</span>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Live Activity Card -->
+      <aside class="ds-sidebar-card" id="live-activity-component">
+        <div class="live-card-head">
+          <span class="live-card-dot"></span>
+          <span>Live Activity</span>
+        </div>
+        <div class="activity-feed-list" id="activity-feed-container">
+          <div class="activity-feed-item">
+            <div class="activity-feed-avatar" style="background: #dc2626;">D</div>
+            <div class="activity-feed-text">
+              <strong>Divya</strong> posted a new Flash deal
+            </div>
+            <span class="activity-feed-time">just now</span>
+          </div>
+
+          <div class="activity-feed-item">
+            <div class="activity-feed-avatar" style="background: #7c3aed;">A</div>
+            <div class="activity-feed-text">
+              <strong>Arjun</strong> upvoted the Zomato coupon
+            </div>
+            <span class="activity-feed-time">just now</span>
+          </div>
+
+          <div class="activity-feed-item">
+            <div class="activity-feed-avatar" style="background: #16a34a;">M</div>
+            <div class="activity-feed-text">
+              <strong>Meena</strong> grabbed the Swiggy One deal
+            </div>
+            <span class="activity-feed-time">3m ago</span>
+          </div>
+
+          <div class="activity-feed-item">
+            <div class="activity-feed-avatar" style="background: #0891b2;">V</div>
+            <div class="activity-feed-text">
+              <strong>Vikram</strong> used SPOTRIAL and saved ₹348
+            </div>
+            <span class="activity-feed-time">6m ago</span>
+          </div>
+
+          <div class="activity-feed-item">
+            <div class="activity-feed-avatar" style="background: #f59e0b;">D</div>
+            <div class="activity-feed-text">
+              <strong>Deepa</strong> just saved ₹3,050 on Udemy
+            </div>
+            <span class="activity-feed-time">9m ago</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Deal Alerts Card -->
+      <aside class="ds-sidebar-card" id="deal-alerts-component">
+        <div class="alert-card-head">
+          <i class="ti ti-bell-ringing"></i>
+          <span>Deal Alerts</span>
+        </div>
+        <p class="alert-card-desc">
+          Get instant notifications when your favourite stores drop new deals.
+        </p>
+        <form class="alert-card-form" onsubmit="event.preventDefault(); showToast('Subscribed to deal alerts!'); this.reset();">
+          <input type="email" class="alert-card-input" placeholder="your@email.com" required />
+          <input type="text" class="alert-card-input" placeholder="Favourite store (optional)" />
+          <button type="submit" class="alert-card-btn">
+            <span>🔔</span> Notify Me
+          </button>
+        </form>
+      </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Component 7: Deal of the Day - Sidebar Widget Card -->
+  <section class="ds-component-section" id="dotd-widget-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>7. Deal of the Day (Sidebar Widget Card)</span>
+        <span class="ds-component-tag">&lt;div.dotd-widget-card&gt;</span>
+      </div>
+      <div class="ds-component-desc">Compact sidebar widget matching Spotify deal: store branding, big percentage, subtitle, live countdown & solid action CTA.</div>
+    </div>
+
+    <div class="dotd-widget-card">
+      <div class="dotd-widget-eyebrow">
+        <i class="ti ti-bolt"></i>
+        <span>Deal of the Day</span>
+      </div>
+
+      <div class="dotd-widget-store">
+        <div class="dotd-widget-store-icon">S</div>
+        <span class="dotd-widget-store-name">Spotify</span>
+      </div>
+
+      <h3 class="dotd-widget-title">3 Months Premium — Introductory Offer</h3>
+
+      <div class="dotd-widget-pct">97% OFF</div>
+      <div class="dotd-widget-sub">₹3/month instead of ₹119</div>
+
+      <div class="dotd-widget-timer">
+        <i class="ti ti-clock"></i>
+        <span>Ends in <strong id="dotd-widget-clock">06:14:14</strong></span>
+      </div>
+
+      <button class="dotd-widget-btn" onclick="showToast('Spotify deal link activated!')">
+        Get This Deal →
+      </button>
+    </div>
+  </section>
+
+  <!-- Component 8: Deal of the Day - Hero Spotlight Banner -->
+  <section class="ds-component-section" id="dotd-hero-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>8. Deal of the Day (Spotlight Banner)</span>
+        <span class="ds-component-tag">&lt;div.dotd-banner&gt;</span>
+      </div>
+      <div class="ds-component-desc">Wide hero spotlight layout with savings calculator, coupon voucher copy, product media panel & live metrics.</div>
+    </div>
+
+    <div class="dotd-banner">
+      <div class="dotd-content">
+        <div class="dotd-eyebrow">
+          <span class="dotd-chip chip-dotd"><i class="ti ti-crown"></i> DEAL OF THE DAY</span>
+          <span class="dotd-chip chip-hot"><i class="ti ti-flame"></i> 5.4K saved</span>
+        </div>
+        <h2 class="dotd-h">Udemy — Every Course from ₹449 Only</h2>
+        <p class="dotd-p">Learn anything from Python, Design, AI/ML, Finance to 100,000+ skills. Includes certificate. Instructor projects included.</p>
+        <div class="dotd-savings-row">
+          <div class="dotd-big-pct">90%</div>
+          <div class="dotd-price-stack">
+            <div class="dotd-was">₹4,499</div>
+            <div class="dotd-now">₹449</div>
+            <div class="dotd-save"><i class="ti ti-pig-money"></i> You save ₹4,050</div>
+          </div>
+        </div>
+        <div class="dotd-code-row">
+          <div class="code-box" onclick="copyDealCode('UDEMY449')">
+            <span class="code-text">UDEMY449</span>
+            <span class="code-copy-btn"><i class="ti ti-copy"></i> Copy</span>
+          </div>
+          <button class="btn-get-deal" onclick="copyDealCode('UDEMY449')">
+            <i class="ti ti-external-link"></i> Get Deal
+          </button>
+        </div>
+      </div>
+
+      <div class="dotd-img-panel">
+        <img src="https://picsum.photos/seed/udemy-courses/400/300" alt="Udemy Courses Deal" loading="lazy">
+        <div class="dotd-img-pct-badge">90% OFF</div>
+      </div>
+
+      <div class="dotd-right">
+        <div class="dotd-store-badge">
+          <div class="dotd-store-ico" style="background:#4f46e5">Ud</div>
+          <div class="dotd-store-info">
+            <div class="store-n">Udemy</div>
+            <div class="store-c">Online Learning</div>
+          </div>
+        </div>
+        <div class="dotd-stats">
+          <div class="stat-pill fire"><i class="ti ti-flame"></i>1,021 upvotes</div>
+          <div class="stat-pill green"><i class="ti ti-bookmark"></i>5,431 saved</div>
+          <div class="stat-pill"><i class="ti ti-message-circle"></i>203 comments</div>
+          <div class="viewing-live"><span class="live-dot-sm"></span>34 viewing now</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Component 9: CTA-Links Component -->
+  <section class="ds-component-section" id="cta-links-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>9. CTA-Links Component</span>
+        <span class="ds-component-tag">&lt;section.cta-links-container&gt;</span>
+      </div>
+      <div class="ds-component-desc">High-density deal discovery tags: Epic Stores, Brand Offers, Special Occasions, and Categories.</div>
+    </div>
+
+    <div class="cta-links-container">
+      <header class="cta-hero">
+        <div>
+          <div class="cta-eyebrow">Discover more. Save more.</div>
+          <h1>Explore deals across your favorite places.</h1>
+          <p class="cta-hero-copy">
+            Browse popular stores, trending brands, seasonal sale events, and categories.
+            Select any tag to explore related offers.
+          </p>
+        </div>
+        <a class="cta-browse-button" href="#cta-deal-categories">Browse categories <span>↓</span></a>
+      </header>
+
+      <section class="cta-sections" aria-label="Deal discovery links">
+        <article class="cta-section-card">
+          <div class="cta-section-heading">
+            <div class="cta-heading-left">
+              <div class="cta-section-icon" aria-hidden="true">▦</div>
+              <div>
+                <h2>Epic Stores</h2>
+                <p class="cta-section-description">Shop deals from leading platforms</p>
+              </div>
+            </div>
+            <span class="cta-count">20 stores</span>
+          </div>
+          <nav class="cta-tag-list" aria-label="Epic Stores">
+            <a class="cta-tag" href="https://www.amazon.in/" target="_blank" rel="noopener">Amazon</a>
+            <a class="cta-tag" href="https://www.myntra.com/" target="_blank" rel="noopener">Myntra</a>
+            <a class="cta-tag" href="https://paytm.com/" target="_blank" rel="noopener">Paytm</a>
+            <a class="cta-tag" href="https://www.flipkart.com/" target="_blank" rel="noopener">Flipkart</a>
+            <a class="cta-tag" href="https://www.ajio.com/" target="_blank" rel="noopener">Ajio</a>
+            <a class="cta-tag" href="https://www.tatacliq.com/" target="_blank" rel="noopener">Tata Cliq</a>
+            <a class="cta-tag" href="https://www.nykaa.com/" target="_blank" rel="noopener">Nykaa</a>
+            <a class="cta-tag" href="https://www.jiomart.com/" target="_blank" rel="noopener">JioMart</a>
+            <a class="cta-tag" href="https://www.mamaearth.in/" target="_blank" rel="noopener">Mamaearth</a>
+            <a class="cta-tag" href="https://www.meesho.com/" target="_blank" rel="noopener">Meesho</a>
+            <a class="cta-tag" href="https://www.shopsy.in/" target="_blank" rel="noopener">Shopsy</a>
+            <a class="cta-tag" href="https://www.foxtale.in/" target="_blank" rel="noopener">Foxtale</a>
+            <a class="cta-tag" href="https://www.dotandkey.com/" target="_blank" rel="noopener">Dot &amp; Key</a>
+            <a class="cta-tag" href="https://thedermaco.com/" target="_blank" rel="noopener">The Derma Co.</a>
+            <a class="cta-tag" href="https://minimalist.co/" target="_blank" rel="noopener">Minimalist</a>
+            <a class="cta-tag" href="https://www.drsheths.com/" target="_blank" rel="noopener">Dr. Sheth’s</a>
+            <a class="cta-tag" href="https://www.tirabeauty.com/" target="_blank" rel="noopener">Tira</a>
+            <a class="cta-tag" href="https://www.firstcry.com/" target="_blank" rel="noopener">FirstCry</a>
+            <a class="cta-tag" href="https://www.pepperfry.com/" target="_blank" rel="noopener">Pepperfry</a>
+            <a class="cta-tag" href="https://www.croma.com/" target="_blank" rel="noopener">Croma</a>
+            <a class="cta-tag" href="https://in.bookmyshow.com/" target="_blank" rel="noopener">BookMyShow</a>
+          </nav>
+        </article>
+
+        <article class="cta-section-card">
+          <div class="cta-section-heading">
+            <div class="cta-heading-left">
+              <div class="cta-section-icon" aria-hidden="true">✦</div>
+              <div>
+                <h2>Online Deals On Brands</h2>
+                <p class="cta-section-description">Find offers from popular brands</p>
+              </div>
+            </div>
+            <span class="cta-count">26 brands</span>
+          </div>
+          <nav class="cta-tag-list" aria-label="Online Deals On Brands">
+            <a class="cta-tag" href="/brand/berrylush">BerryLush</a>
+            <a class="cta-tag" href="/brand/trendyol">Trendyol</a>
+            <a class="cta-tag" href="/brand/uptownie">Uptownie</a>
+            <a class="cta-tag" href="/brand/street9-flipkart">Street9Flipkart</a>
+            <a class="cta-tag" href="/brand/anouk">Anouk</a>
+            <a class="cta-tag" href="/brand/aurelia">Aurelia</a>
+            <a class="cta-tag" href="/brand/hrx">HRX</a>
+            <a class="cta-tag" href="/brand/dell">Dell</a>
+            <a class="cta-tag" href="/brand/apple">Apple</a>
+            <a class="cta-tag" href="/brand/samsung">Samsung</a>
+            <a class="cta-tag" href="/brand/redmi">Redmi</a>
+            <a class="cta-tag" href="/brand/nike">Nike</a>
+            <a class="cta-tag" href="/brand/puma">Puma</a>
+            <a class="cta-tag" href="/brand/lenovo">Lenovo</a>
+            <a class="cta-tag" href="/brand/minimalist">Minimalist</a>
+            <a class="cta-tag" href="/brand/biba">Biba</a>
+            <a class="cta-tag" href="/brand/marq">MarQ</a>
+            <a class="cta-tag" href="/brand/bose">Bose</a>
+            <a class="cta-tag" href="/brand/pepperfry">Pepperfry</a>
+            <a class="cta-tag" href="/brand/realme">Realme</a>
+            <a class="cta-tag" href="/brand/oneplus">OnePlus</a>
+            <a class="cta-tag" href="/brand/jbl">JBL</a>
+            <a class="cta-tag" href="/brand/sennheiser">Sennheiser</a>
+            <a class="cta-tag" href="/brand/skullcandy">Skullcandy</a>
+            <a class="cta-tag" href="/brand/sony">Sony</a>
+            <a class="cta-tag" href="/brand/pepe-jeans">Pepe Jeans</a>
+          </nav>
+        </article>
+
+        <article class="cta-section-card wide">
+          <div class="cta-section-heading">
+            <div class="cta-heading-left">
+              <div class="cta-section-icon" aria-hidden="true">◈</div>
+              <div>
+                <h2>Special Occasions</h2>
+                <p class="cta-section-description">Seasonal sales and major shopping events</p>
+              </div>
+            </div>
+            <span class="cta-count">9 events</span>
+          </div>
+          <nav class="cta-tag-list" aria-label="Special Occasions">
+            <a class="cta-tag" href="/sale/myntra-big-fashion-festival-sale">Myntra Big Fashion Festival Sale</a>
+            <a class="cta-tag" href="/sale/amazon-great-indian-festival-sale">Amazon Great Indian Festival Sale</a>
+            <a class="cta-tag" href="/sale/flipkart-big-billion-days">Flipkart Big Billion Days</a>
+            <a class="cta-tag" href="/sale/ajio-all-stars-sale">AJIO All Stars Sale</a>
+            <a class="cta-tag" href="/sale/flipkart-diwali-sale">Flipkart Diwali Sale</a>
+            <a class="cta-tag" href="/sale/flipkart-goat-sale">Flipkart GOAT Sale</a>
+            <a class="cta-tag" href="/sale/black-friday-sale">Black Friday Sale</a>
+            <a class="cta-tag" href="/sale/tata-cliq-end-of-season-sale">Tata Cliq End of Season Sale</a>
+            <a class="cta-tag" href="/sale/amazon-super-value-days">Amazon Super Value Days</a>
+          </nav>
+        </article>
+
+        <article class="cta-section-card wide" id="cta-deal-categories">
+          <div class="cta-section-heading">
+            <div class="cta-heading-left">
+              <div class="cta-section-icon" aria-hidden="true">⌘</div>
+              <div>
+                <h2>Deals Categories</h2>
+                <p class="cta-section-description">Explore offers by product category</p>
+              </div>
+            </div>
+            <span class="cta-count">6 categories</span>
+          </div>
+          <nav class="cta-tag-list" aria-label="Deals Categories">
+            <a class="cta-tag" href="/category/action-figures">Action Figures Deals</a>
+            <a class="cta-tag" href="/category/air-conditioners">Air Conditioners Deals</a>
+            <a class="cta-tag" href="/category/audio-devices">Audio Devices Deals</a>
+            <a class="cta-tag" href="/category/automotive">Automotive Deals</a>
+            <a class="cta-tag" href="/category/baby-care">Baby Care Deals</a>
+            <a class="cta-tag" href="/category/personal-care">Personal Care Deals</a>
+          </nav>
+        </article>
+      </section>
+
+      <p class="cta-footer-note">Replace the internal paths with your production URLs when integrating this layout.</p>
+    </div>
+  </section>
+
+  <!-- Component 10: Footer Component -->
+  <section class="ds-component-section" id="footer-component">
+    <div class="ds-component-header">
+      <div class="ds-component-title">
+        <span>10. Footer Component</span>
+        <span class="ds-component-tag">&lt;footer.ds-footer&gt;</span>
+      </div>
+      <div class="ds-component-desc">Multi-column layout, branding statement, category links, newsletter capture, social links & legal credits.</div>
+    </div>
+
+    <div class="ds-footer-wrapper">
+      <footer class="ds-footer">
+        <div class="ds-footer-container">
+
+          <div class="ds-footer-top">
+            <div class="ds-footer-brand">
+              <a class="ds-footer-logo" href="/">
+                <span class="ds-footer-logo-mark">✦</span>
+                dealstars
+              </a>
+
+              <p>
+                Discover amazing deals, offers, and discounts from your favorite
+                stores and brands. Shop smarter, save more, and never miss a deal.
+              </p>
+
+              <div class="ds-footer-badge">
+                <span></span>
+                Smart shopping starts here
+              </div>
+
+              <div class="ds-footer-socials" aria-label="Social media links">
+                <a href="/social/instagram" aria-label="Instagram">ig</a>
+                <a href="/social/facebook" aria-label="Facebook">f</a>
+                <a href="/social/x" aria-label="X">𝕏</a>
+                <a href="/social/youtube" aria-label="YouTube">▶</a>
+              </div>
+            </div>
+
+            <div class="ds-footer-column">
+              <h3>Explore</h3>
+              <nav class="ds-footer-links" aria-label="Explore links">
+                <a href="/deals">Today's Deals</a>
+                <a href="/stores">All Stores</a>
+                <a href="/brands">Popular Brands</a>
+                <a href="/categories">Deal Categories</a>
+                <a href="/sales">Special Offers</a>
+              </nav>
+            </div>
+
+            <div class="ds-footer-column">
+              <h3>Dealstars</h3>
+              <nav class="ds-footer-links" aria-label="Dealstars links">
+                <a href="/about-us">About Us</a>
+                <a href="/contact-us">Contact Us</a>
+                <a href="/submit-deal">Submit a Deal</a>
+                <a href="/advertise">Advertise With Us</a>
+                <a href="/blog">Our Blog</a>
+              </nav>
+            </div>
+
+            <div class="ds-footer-column">
+              <h3>Support</h3>
+              <nav class="ds-footer-links" aria-label="Support links">
+                <a href="/help-center">Help Center</a>
+                <a href="/how-it-works">How It Works</a>
+                <a href="/report-deal">Report an Issue</a>
+                <a href="/affiliate-disclosure">Affiliate Disclosure</a>
+                <a href="/faq">FAQs</a>
+              </nav>
+            </div>
+          </div>
+
+          <div class="ds-footer-newsletter">
+            <div class="ds-footer-newsletter-copy">
+              <h2>Get the best deals in your inbox.</h2>
+              <p>
+                Join our newsletter for handpicked offers, trending discounts,
+                and shopping updates.
+              </p>
+            </div>
+
+            <form class="ds-footer-form" onsubmit="event.preventDefault(); alert('Demo only: connect this form to your email platform.');">
+              <input
+                type="email"
+                placeholder="Enter your email address"
+                aria-label="Email address"
+                required
+              />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+
+          <div class="ds-footer-bottom">
+            <div class="ds-footer-copyright">
+              © 2026 Dealstars. All rights reserved.
+            </div>
+
+            <nav class="ds-footer-legal" aria-label="Legal links">
+              <a href="/privacy-policy">Privacy Policy</a>
+              <a href="/terms-conditions">Terms &amp; Conditions</a>
+              <a href="/cookie-policy">Cookie Policy</a>
+              <a href="/disclaimer">Disclaimer</a>
+            </nav>
+          </div>
+
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Global Toast -->
+  <div class="ds-toast" id="ds-toast"><i class="ti ti-check" style="color:var(--green)"></i> <span id="ds-toast-msg"></span></div>
+
+  <script>
+    (function(){
+      // Search Suggestions logic
+      const input = document.getElementById('ds-search-input');
+      const suggestions = document.getElementById('ds-suggestions');
+      const form = document.getElementById('ds-search-form');
+      const items = document.querySelectorAll('.ds-suggestion');
+
+      function openSuggestions(){ if(suggestions) suggestions.classList.add('is-open'); }
+      function closeSuggestions(){ if(suggestions) suggestions.classList.remove('is-open'); }
+
+      if (input && suggestions) {
+        input.addEventListener('focus', openSuggestions);
+        items.forEach(item => item.addEventListener('click', () => {
+          input.value = item.dataset.search;
+          closeSuggestions();
+          input.focus();
+        }));
+        document.addEventListener('click', e => {
+          if (!e.target.closest('.ds-search-wrap')) closeSuggestions();
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const term = input.value.trim();
+          if (term) alert('Search query: ' + term);
+        });
+      }
+
+      // Live Countdown Timer for the Widget Card
+      let widgetSeconds = 6 * 3600 + 14 * 60 + 14;
+      const clockEl = document.getElementById('dotd-widget-clock');
+      if (clockEl) {
+        setInterval(() => {
+          if (widgetSeconds > 0) {
+            widgetSeconds--;
+            const h = String(Math.floor(widgetSeconds / 3600)).padStart(2, '0');
+            const m = String(Math.floor((widgetSeconds % 3600) / 60)).padStart(2, '0');
+            const s = String(widgetSeconds % 60).padStart(2, '0');
+            clockEl.textContent = `${h}:${m}:${s}`;
+          }
+        }, 1000);
+      }
+
+      // Live Activity Cycling Simulation
+      const activities = [
+        { name: 'Kiran', color: '#dc2626', msg: 'posted a new Amazon deal' },
+        { name: 'Sneha', color: '#7c3aed', msg: 'bookmarked 3 Fashion deals' },
+        { name: 'Rahul', color: '#f59e0b', msg: 'just saved ₹1,200 on boAt earbuds' },
+        { name: 'Priya', color: '#2563eb', msg: 'used ZOMFREE5 and saved ₹45' },
+        { name: 'Arun', color: '#16a34a', msg: 'grabbed the Udemy deal — ₹449' }
+      ];
+      let actIdx = 0;
+      setInterval(() => {
+        const feed = document.getElementById('activity-feed-container');
+        if (!feed) return;
+        const currentItems = feed.querySelectorAll('.activity-feed-item');
+        if (currentItems.length > 0) {
+          const act = activities[actIdx % activities.length];
+          actIdx++;
+          const newItem = document.createElement('div');
+          newItem.className = 'activity-feed-item';
+          newItem.innerHTML = `
+            <div class="activity-feed-avatar" style="background: ${act.color};">${act.name[0]}</div>
+            <div class="activity-feed-text">
+              <strong>${act.name}</strong> ${act.msg}
+            </div>
+            <span class="activity-feed-time">just now</span>
+          `;
+          newItem.style.cssText = 'opacity:0;transform:translateY(-8px);transition:.35s';
+          feed.insertBefore(newItem, currentItems[0]);
+          requestAnimationFrame(() => {
+            newItem.style.opacity = '1';
+            newItem.style.transform = 'translateY(0)';
+          });
+          if (currentItems.length >= 5) {
+            const last = feed.querySelector('.activity-feed-item:last-child');
+            if (last) last.remove();
+          }
+        }
+      }, 7000);
+    })();
+
+
+
+    // Notification Bars (8 Variations) Dismiss & Restore Handlers
+    function dismissNotifBar(n) {
+      var wrap = document.getElementById('nb-wrap-' + n);
+      var restore = document.getElementById('nb-restore-' + n);
+      if (!wrap) return;
+      wrap.style.maxHeight = wrap.scrollHeight + 'px';
+      wrap.offsetHeight; // force reflow
+      wrap.classList.add('is-dismissed');
+      setTimeout(function() {
+        if (restore) restore.classList.add('visible');
+      }, 300);
+      showToast('Dismissed notification bar #' + n);
+    }
+
+    function restoreNotifBar(n) {
+      var wrap = document.getElementById('nb-wrap-' + n);
+      var restore = document.getElementById('nb-restore-' + n);
+      if (!wrap) return;
+      if (restore) restore.classList.remove('visible');
+      wrap.classList.remove('is-dismissed');
+      wrap.style.maxHeight = '';
+    }
+
+    function restoreAllNotifBars() {
+      for (var i = 1; i <= 8; i++) {
+        restoreNotifBar(i);
+      }
+      showToast('Restored all 8 notification bars');
+    }
+
+    // Live countdown timer for Bar 3
+    (function () {
+      var duration = (3 * 86400) + (3 * 3600) + (30 * 60) + 27;
+      var end = Date.now() + duration * 1000;
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function tick() {
+        var rem = Math.max(0, Math.round((end - Date.now()) / 1000));
+        var dEl = document.getElementById('nb-cd-days');
+        var hEl = document.getElementById('nb-cd-hours');
+        var mEl = document.getElementById('nb-cd-mins');
+        var sEl = document.getElementById('nb-cd-secs');
+        if (dEl && hEl && mEl && sEl) {
+          dEl.textContent = pad(Math.floor(rem / 86400));
+          hEl.textContent = pad(Math.floor((rem % 86400) / 3600));
+          mEl.textContent = pad(Math.floor((rem % 3600) / 60));
+          sEl.textContent = pad(rem % 60);
+        }
+        if (rem > 0) setTimeout(tick, 1000);
+      }
+      tick();
+    })();
+
+    // Newsletter submit for Bar 8
+    function submitBar8Newsletter(form) {
+      var inp = form.querySelector('.nb-bar-8-input');
+      var btn = form.querySelector('.nb-bar-8-btn');
+      if (inp && btn && inp.value.trim()) {
+        var orig = btn.textContent;
+        btn.textContent = '✓ Subscribed!';
+        btn.style.background = '#16a34a';
+        showToast('Subscribed ' + inp.value.trim() + ' to newsletter!');
+        inp.value = '';
+        setTimeout(function () {
+          btn.textContent = orig;
+          btn.style.background = '';
+        }, 3000);
+      }
+    }
+
+    // Deal Cards controls and copy functions
+    function copyCouponCode(code) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(()=>{});
+      }
+      showToast('<i class="ti ti-check" style="color:var(--green)"></i> Coupon code <strong>' + code + '</strong> copied to clipboard!');
+    }
+
+    function toggleCardBookmark(e, btn) {
+      e.stopPropagation();
+      btn.classList.toggle('saved');
+      const isSaved = btn.classList.contains('saved');
+      btn.innerHTML = isSaved ? '<i class="ti ti-bookmark-filled" style="color:#f04f23"></i>' : '<i class="ti ti-bookmark"></i>';
+      showToast(isSaved ? 'Deal bookmarked!' : 'Removed from bookmarks');
+    }
+
+    function upvoteCard(btn) {
+      btn.classList.toggle('active');
+      const span = btn.querySelector('span');
+      if (span) {
+        let val = parseInt(span.textContent) || 0;
+        span.textContent = btn.classList.contains('active') ? val + 1 : val - 1;
+      }
+    }
+
+    function shareCard() {
+      showToast('<i class="ti ti-share" style="color:#2563eb"></i> Deal link copied to clipboard!');
+    }
+
+    function setDealCardsView(mode, btn) {
+      const grid = document.getElementById('deal-showcase-grid');
+      if (!grid) return;
+      document.querySelectorAll('.deal-vbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (mode === 'list') {
+        grid.classList.add('list-view');
+      } else {
+        grid.classList.remove('list-view');
+      }
+    }
+
+    function setDealCardsSort(e, sortType) {
+      document.querySelectorAll('.deal-stab').forEach(t => t.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      showToast('Sorted by: ' + sortType);
+    }
+
+    function filterDealCardsDiscount(val) {
+      showToast(val ? 'Filtering: ' + val + '%+ discount' : 'Showing all discounts');
+    }
+
+    function filterDealCardsType(val) {
+      const grid = document.getElementById('deal-showcase-grid');
+      if (!grid) return;
+      const cards = grid.querySelectorAll('.deal-card');
+      let count = 0;
+      cards.forEach(card => {
+        if (!val || card.classList.contains('type-' + val.toLowerCase())) {
+          card.style.display = '';
+          count++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      const cntEl = document.getElementById('deal-showcase-cnt');
+      if (cntEl) cntEl.textContent = count;
+      showToast(val ? 'Showing ' + val + ' deals' : 'Showing all deal types');
+    }
+
+    // Copy deal voucher code & toast handler
+    function copyDealCode(code) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(()=>{});
+      }
+      showToast('<strong>' + code + '</strong> copied to clipboard!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('ds-toast');
+      const toastMsg = document.getElementById('ds-toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.innerHTML = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>

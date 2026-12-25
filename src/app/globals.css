@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #FF5F2E;
+  --color-primary-50: #fff4f0;
+  --color-primary-100: #ffe4dc;
+  --color-primary-400: #ff7d57;
+  --color-primary-500: #ff5f2e;
+  --color-primary-600: #e64a19;
+  --color-secondary: #3800FF;
+  --color-secondary-50: #f4f0ff;
+  --color-secondary-500: #3800ff;
+  --color-success: #17F989;
+  --color-success-50: #e8fdf3;
+  --color-success-600: #12d970;
+  --color-error: #ef4444;
+  --color-warning: #C83201;
+  --color-cta: #FDD221;
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #020617;
+}
+
+[data-theme="dark"] {
+  --color-neutral-0: #0f172a;
+  --color-neutral-50: #090d16;
+  --color-neutral-100: #1e293b;
+  --color-neutral-200: #334155;
+  --color-neutral-700: #cbd5e1;
+  --color-neutral-800: #e2e8f0;
+  --color-neutral-900: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-neutral-50);
+  color: var(--color-neutral-900);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Pulsating Live Dot */
+@keyframes pulseGlow {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(23, 249, 137, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(23, 249, 137, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(23, 249, 137, 0); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Scissor Dashed Border for Coupons */
+.dashed-coupon-border {
+  border: 2px dashed #cbd5e1;
+  position: relative;
+}
+.dashed-coupon-border::before,
+.dashed-coupon-border::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-neutral-50);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+.dashed-coupon-border::before {
+  left: -9px;
+}
+.dashed-coupon-border::after {
+  right: -9px;
+}
+
+/* WCAG AA compliant Dealstry success text token */
+.text-dealstry-success-800 {
+  color: #047857;
+}

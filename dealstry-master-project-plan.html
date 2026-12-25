@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dealstry — Master Product & Engineering Project Plan (v2.0 Trendy UX Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #FF5F2E;
+      --color-primary-50: #fff4f0;
+      --color-primary-100: #ffe4dc;
+      --color-primary-400: #ff7d57;
+      --color-primary-500: #ff5f2e;
+      --color-primary-600: #e64a19;
+      --color-secondary: #3800FF;
+      --color-secondary-50: #f4f0ff;
+      --color-secondary-500: #3800ff;
+      --color-success: #17F989;
+      --color-success-50: #e8fdf3;
+      --color-success-600: #12d970;
+      --color-error: #ef4444;
+      --color-warning: #C83201;
+      --color-cta: #FDD221;
+      --color-neutral-0: #ffffff;
+      --color-neutral-50: #f8fafc;
+      --color-neutral-100: #f1f5f9;
+      --color-neutral-200: #e2e8f0;
+      --color-neutral-300: #cbd5e1;
+      --color-neutral-400: #94a3b8;
+      --color-neutral-500: #64748b;
+      --color-neutral-600: #475569;
+      --color-neutral-700: #334155;
+      --color-neutral-800: #1e293b;
+      --color-neutral-900: #0f172a;
+      --color-neutral-950: #020617;
+      
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Monaco', monospace;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-full: 9999px;
+      
+      --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 8px 16px -2px rgba(15, 23, 42, 0.06), 0 4px 6px -2px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 16px 32px -4px rgba(15, 23, 42, 0.08), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
+      --shadow-glow: 0 0 24px rgba(255, 95, 46, 0.25);
+      --shadow-glow-mint: 0 0 20px rgba(23, 249, 137, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: #f8fafc;
+      color: var(--color-neutral-800);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP NOTIFICATION / LIVE PULSE TICKER */
+    .pulse-ticker {
+      background: #090d16;
+      color: #cbd5e1;
+      padding: 10px 40px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      overflow-x: auto;
+    }
+    .pulse-ticker .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(23, 249, 137, 0.12);
+      border: 1px solid rgba(23, 249, 137, 0.3);
+      color: var(--color-success);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .pulse-ticker .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-success);
+      box-shadow: 0 0 10px var(--color-success);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(23, 249, 137, 0.7); }
+      70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(23, 249, 137, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(23, 249, 137, 0); }
+    }
+
+    /* HERO BANNER */
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(56, 0, 255, 0.28) 0%, transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(255, 95, 46, 0.22) 0%, transparent 40%),
+                  linear-gradient(145deg, #0b0f19 0%, #111827 50%, #0d1322 100%);
+      color: #fff;
+      padding: 70px 40px 80px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid var(--color-primary);
+    }
+    .hero-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 0.04em;
+      margin-bottom: 22px;
+    }
+    .hero-pill-badge span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      box-shadow: 0 0 8px var(--color-primary);
+    }
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      max-width: 980px;
+    }
+    .hero h1 .highlight-text {
+      background: linear-gradient(90deg, #FF5F2E 0%, #FF8D6A 40%, #17F989 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      font-size: 18px;
+      color: #94a3b8;
+      max-width: 880px;
+      margin-bottom: 36px;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    /* HERO BENTO STATS */
+    .bento-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1100px;
+    }
+    .bento-hero-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .bento-hero-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 95, 46, 0.4);
+    }
+    .bento-hero-card .val {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bento-hero-card .val span.tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      background: var(--color-primary);
+      color: #fff;
+    }
+    .bento-hero-card .val span.tag-mint {
+      background: rgba(23, 249, 137, 0.15);
+      color: var(--color-success);
+      border: 1px solid rgba(23, 249, 137, 0.3);
+    }
+    .bento-hero-card .label {
+      font-size: 12px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* STICKY NAV */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-neutral-200);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      padding: 0 20px;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .nav-container::-webkit-scrollbar { display: none; }
+    .nav-link {
+      padding: 18px 16px;
+      color: var(--color-neutral-600);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+      background: var(--color-primary-50);
+    }
+
+    /* LAYOUT WRAPPER */
+    .main-wrap {
+      max-width: 1280px;
+      margin: 40px auto 100px;
+      padding: 0 24px;
+    }
+
+    /* SECTIONS */
+    .section-block {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-neutral-200);
+      padding: 38px 42px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--color-neutral-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-header .eyebrow {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+    .section-header h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--color-neutral-900);
+      letter-spacing: -0.015em;
+    }
+    .section-header p.subtitle {
+      color: var(--color-neutral-500);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* TRENDY BENTO GRID */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .bento-span-2 { grid-column: span 2; }
+    .bento-card {
+      background: #ffffff;
+      border: 1px solid var(--color-neutral-200);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+    .bento-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-neutral-300);
+      transform: translateY(-2px);
+    }
+    .bento-card.dark-bento {
+      background: #0f172a;
+      color: #fff;
+      border-color: #1e293b;
+    }
+    .bento-card.dark-bento p { color: #94a3b8; }
+    .bento-card.dark-bento h3 { color: #fff; }
+    .bento-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--color-neutral-900);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bento-card p {
+      font-size: 14px;
+      color: var(--color-neutral-600);
+      line-height: 1.6;
+    }
+
+    /* TRENDY MOCK COMPONENT PREVIEWS */
+    .mock-preview-box {
+      margin-top: 18px;
+      background: var(--color-neutral-50);
+      border: 1px dashed var(--color-neutral-300);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-size: 13px;
+    }
+    .poll-bar {
+      display: flex;
+      height: 38px;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      font-weight: 800;
+      font-size: 12px;
+      margin: 12px 0 6px;
+    }
+    .poll-steal {
+      background: linear-gradient(90deg, #ff5f2e, #ff8d6a);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding-left: 14px;
+      width: 86%;
+    }
+    .poll-meh {
+      background: #e2e8f0;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 14px;
+      width: 14%;
+    }
+
+    /* STORY CHIP ROW */
+    .stories-row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 12px 0 6px;
+    }
+    .story-bubble {
+      flex: 0 0 74px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .story-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #FF5F2E, #3800FF, #17F989);
+      margin: 0 auto 6px;
+    }
+    .story-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border: 2px solid #fff;
+    }
+    .story-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-neutral-700);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .badge-primary { background: var(--color-primary-50); color: var(--color-primary-600); border: 1px solid var(--color-primary-100); }
+    .badge-secondary { background: var(--color-secondary-50); color: var(--color-secondary); border: 1px solid #e4dcff; }
+    .badge-success { background: var(--color-success-50); color: #0b7a42; border: 1px solid #a3f5d0; }
+    .badge-neutral { background: var(--color-neutral-100); color: var(--color-neutral-700); }
+    .badge-dark { background: var(--color-neutral-900); color: #fff; }
+
+    /* TABLES */
+    .table-container {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-neutral-200);
+      margin-top: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    thead th {
+      background: var(--color-neutral-100);
+      color: var(--color-neutral-700);
+      font-weight: 800;
+      padding: 13px 18px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--color-neutral-200);
+    }
+    tbody td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--color-neutral-200);
+      color: var(--color-neutral-700);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--color-neutral-50); }
+
+    /* CODE BLOCKS */
+    code, pre { font-family: var(--font-mono); }
+    code {
+      background: var(--color-neutral-100);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--color-primary-600);
+      font-weight: 600;
+    }
+    pre {
+      background: #090d16;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin: 14px 0;
+      border: 1px solid #1e293b;
+    }
+
+    /* PHASE ROADMAP CARDS */
+    .stage-section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 34px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .phase-card {
+      border: 1px solid var(--color-neutral-200);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .phase-card:hover {
+      border-color: var(--color-neutral-300);
+      box-shadow: var(--shadow-sm);
+    }
+    .phase-card.highlight-final {
+      border: 2px solid var(--color-secondary);
+      background: #fafaff;
+    }
+    .phase-header {
+      background: var(--color-neutral-50);
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--color-neutral-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .phase-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .phase-number {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      background: var(--color-neutral-900);
+      color: #fff;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .phase-number.stage-1 { background: var(--color-secondary); }
+    .phase-number.stage-2 { background: var(--color-primary); }
+    .phase-number.stage-3 { background: #059669; }
+    .phase-number.stage-4 { background: #0284c7; }
+    .phase-number.stage-5 { background: #7c3aed; }
+    .phase-number.stage-6 { background: #e11d48; }
+
+    .phase-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-neutral-900);
+    }
+    .phase-body {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+    .phase-checklist { list-style: none; }
+    .phase-checklist li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 9px;
+      font-size: 13.5px;
+      color: var(--color-neutral-700);
+      line-height: 1.5;
+    }
+    .phase-checklist li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--color-success-600);
+      font-weight: 800;
+    }
+    .phase-dod {
+      background: var(--color-neutral-50);
+      border: 1px solid var(--color-neutral-200);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-size: 12.5px;
+    }
+    .phase-dod h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-neutral-500);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    /* CALLOUTS */
+    .callout {
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      margin: 22px 0;
+      font-size: 14px;
+      border-left: 4px solid;
+      line-height: 1.6;
+    }
+    .callout-info { background: #eff6ff; border-left-color: #3b82f6; color: #1e40af; }
+    .callout-warning { background: #fff7ed; border-left-color: var(--color-primary); color: #9a3412; }
+    .callout-success { background: #ecfdf5; border-left-color: #10b981; color: #065f46; }
+
+    /* FOOTER */
+    footer {
+      background: #090d16;
+      color: #94a3b8;
+      padding: 60px 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 13.5px;
+    }
+    .footer-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero h1 { font-size: 36px; }
+      .bento-hero-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-grid { grid-template-columns: 1fr; }
+      .bento-span-2 { grid-column: span 1; }
+      .phase-body { grid-template-columns: 1fr; }
+      .hero { padding: 50px 24px 60px; }
+      .section-block { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Pulse Ticker (Retention & Urgency Hook) -->
+  <div class="pulse-ticker">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="live-badge"><span class="pulse-dot"></span> LIVE LOOT RADAR</span>
+      <span style="color:#f1f5f9; font-weight:600;">🔥 Srikanth from Bengaluru saved ₹4,200 on Myntra 4 mins ago!</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span style="color:#94a3b8;">Active Shoppers Online: <strong style="color:var(--color-success);">2,842</strong></span>
+      <span style="color:#475569;">|</span>
+      <span style="color:#f8fafc; font-weight:700;">Daily Check-in Streak: +50 Karma</span>
+    </div>
+  </div>
+
+  <!-- Hero Banner -->
+  <header class="hero">
+    <div class="hero-container">
+      <div class="hero-pill-badge">
+        <span class="dot"></span>
+        DEALSTRY MASTER BLUEPRINT · TRENDY UX & HIGH-RETENTION EDITION
+      </div>
+      <h1>
+        Build <span class="highlight-text">Dealstry</span> — The Trendiest, High-Retention Deals Discovery Platform in India
+      </h1>
+      <p class="lead">
+        Engineered with addictive consumer engagement hooks (Deal Stories, Live Loot Radar, Steal-or-Deal community polls, and Karma streaks), powered by the <strong>Dealstry Enterprise Design System</strong>, and sequenced with the <strong>Smart Deal Importer running as the final automation expansion</strong>.
+      </p>
+
+      <div class="bento-hero-grid">
+        <div class="bento-hero-card">
+          <div class="val">14 <span class="tag">DealHive</span></div>
+          <div class="label">Core Modules Mapped</div>
+        </div>
+        <div class="bento-hero-card">
+          <div class="val">20 <span class="tag tag-mint">Phased</span></div>
+          <div class="label">Strict Build Gates</div>
+        </div>
+        <div class="bento-hero-card">
+          <div class="val">42 <span class="tag">Tokens Ready</span></div>
+          <div class="label">Design System Components</div>
+        </div>
+        <div class="bento-hero-card">
+          <div class="val">Phase 18 <span class="tag">Last Stage</span></div>
+          <div class="label">Smart Deal Importer</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Quick Nav -->
+  <nav class="sticky-nav">
+    <div class="nav-container">
+      <a href="#vision" class="nav-link active">1. Vision & Core Loop</a>
+      <a href="#trendy-ux" class="nav-link">2. Trendy UX & Retention Architecture</a>
+      <a href="#design-system" class="nav-link">3. Dealstry Design System</a>
+      <a href="#modules" class="nav-link">4. 14 Feature Modules</a>
+      <a href="#roadmap" class="nav-link">5. 20-Phase Roadmap (Importer at End)</a>
+      <a href="#importer" class="nav-link">6. Smart Importer & Scrapingdog (Phase 18)</a>
+      <a href="#schema" class="nav-link">7. Database Schema</a>
+      <a href="#rules" class="nav-link">8. Non-Negotiable Rules</a>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+
+    <!-- SECTION 1: VISION & VALUE LOOP -->
+    <section id="vision" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Strategic Directive</div>
+          <h2>1. Product Vision: From Boring Coupon Blog to Trendy Consumer Obsession</h2>
+          <p class="subtitle">Creating high dwell time, viral sharing, and daily active shopping habits</p>
+        </div>
+        <span class="badge badge-primary">Consumer-First Priority</span>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>The Problem with Existing Deals Sites:</strong> Traditional Indian coupon aggregators look like 2012 WordPress blogs. They are filled with dead banners, clutter, broken codes, and zero interactivity. Users visit once, get frustrated by fake 80% discounts, and leave immediately (bounce rate > 75%).
+        <br><br>
+        <strong>The Dealstry Solution:</strong> A trendy, TikTok/Reels-level engaging shopping web app that feels like an interactive consumer product. Users visit not just to find a coupon, but to <em>explore what's trending, vote on loot deals, check their daily streak, watch Deal Stories, and hunt for price glitches</em>.
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <h3>⚡ High-Velocity Visuals</h3>
+          <p>Bento grids, micro-interactions, dark mode with neon mint & coral accents, glassmorphic floating elements, and 0 layout shifts (CLS < 0.05).</p>
+        </div>
+        <div class="bento-card">
+          <h3>🔥 Addictive Gamification</h3>
+          <p>Daily Deal Karma check-ins, "Deal Hunter" badges, community Steal-or-Deal polls, and unlocking secret exclusive vouchers.</p>
+        </div>
+        <div class="bento-card">
+          <h3>🛡 100% Verified Trust</h3>
+          <p>Interactive 90-day price history graphs, verified merchant badges, real-time claimed percentage bars, and zero fake discounts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TRENDY UX & RETENTION ARCHITECTURE -->
+    <section id="trendy-ux" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">User Experience Blueprint</div>
+          <h2>2. Trendy Design & High-Retention Architecture</h2>
+          <p class="subtitle">Features engineered specifically to maximize dwell time, engagement, and repeat visits</p>
+        </div>
+        <span class="badge badge-secondary">Retention Engine</span>
+      </div>
+
+      <div class="bento-grid">
+        
+        <!-- Bento 1: Deal Stories -->
+        <div class="bento-card bento-span-2">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>📱 1. "Deal Stories" — The Instagram/Shorts Format for Loot Drops</h3>
+            <span class="badge badge-primary">Mobile Viral Hit</span>
+          </div>
+          <p>
+            Users on mobile don't want to read walls of text. Dealstry introduces a horizontal top story row of 15-second vertical card previews showcasing the hottest deals of the hour with animated price drops, sound effects, and 1-tap "Grab Before It Expires" buttons.
+          </p>
+
+          <div class="mock-preview-box">
+            <strong style="color:var(--color-neutral-800); font-size:12px; text-transform:uppercase;">Live Mock Preview — Top Stories Row:</strong>
+            <div class="stories-row">
+              <div class="story-bubble">
+                <div class="story-ring"><div class="story-img">🔥</div></div>
+                <div class="story-label">Loot Drops</div>
+              </div>
+              <div class="story-bubble">
+                <div class="story-ring"><div class="story-img">👟</div></div>
+                <div class="story-label">Sneakers</div>
+              </div>
+              <div class="story-bubble">
+                <div class="story-ring"><div class="story-img">🎧</div></div>
+                <div class="story-label">Headphones</div>
+              </div>
+              <div class="story-bubble">
+                <div class="story-ring"><div class="story-img">⚡</div></div>
+                <div class="story-label">Glitch Deals</div>
+              </div>
+              <div class="story-bubble">
+                <div class="story-ring"><div class="story-img">💄</div></div>
+                <div class="story-label">Beauty 70%</div>
+              </div>
+              <div class="story-bubble">
+                <div class="story-ring"><div class="story-img">🎟</div></div>
+                <div class="story-label">Exclusive</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 2: Steal or Deal Polls -->
+        <div class="bento-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>🗳 2. "Steal or Deal?" Polls</h3>
+            <span class="badge badge-success">Micro-Engagement</span>
+          </div>
+          <p>
+            Every deal card features a 1-click community vote: Is this deal a <strong>Steal 🔥</strong> or <strong>Meh ❄️</strong>? Users get instant dopamine feedback seeing live community sentiment.
+          </p>
+
+          <div class="mock-preview-box">
+            <div style="font-weight:700; color:var(--color-neutral-900);">Sony WH-1000XM5 at ₹22,490</div>
+            <div class="poll-bar">
+              <div class="poll-steal">🔥 STEAL 86%</div>
+              <div class="poll-meh">14%</div>
+            </div>
+            <span style="font-size:11px; color:var(--color-neutral-500);">1,429 Deal Hunters voted</span>
+          </div>
+        </div>
+
+        <!-- Bento 3: Live Loot Radar -->
+        <div class="bento-card">
+          <h3>📡 3. Live Loot Radar (Real-Time Ticker)</h3>
+          <p>
+            A persistent, non-intrusive notification stream showing deals claimed across India in real-time. Creates authentic FOMO and urgency that keeps users refreshing the feed.
+          </p>
+          <div class="mock-preview-box" style="background:#090d16; color:#e2e8f0;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="pulse-dot"></span>
+              <span style="color:#17F989; font-weight:700;">Just Grabbed:</span>
+            </div>
+            <p style="font-size:12px; margin-top:4px; color:#cbd5e1;">Puma Men's Nitro Running Shoes at 72% off on Myntra (Saved ₹6,400)</p>
+          </div>
+        </div>
+
+        <!-- Bento 4: Interactive Price History Scrubber -->
+        <div class="bento-card">
+          <h3>📉 4. Interactive Price History Scrubber</h3>
+          <p>
+            On the deal detail view, users can drag an interactive timeline scrubber across 30, 60, and 90 days showing exact price fluctuations, verified all-time lows, and price anomaly alerts.
+          </p>
+          <div class="mock-preview-box">
+            <div style="display:flex; justify-content:space-between; font-weight:700;">
+              <span>Current: ₹2,499</span>
+              <span style="color:var(--color-success-600);">★ All-Time Low!</span>
+            </div>
+            <div style="height:32px; background:linear-gradient(90deg, #fee2e2 0%, #d1fae5 100%); border-radius:6px; margin:8px 0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#065f46;">
+              MRP: ₹7,999 ➔ Lowest Recorded Price
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 5: 1-Click Comparison Drawer -->
+        <div class="bento-card">
+          <h3>🔍 5. 1-Click Multi-Retailer Compare</h3>
+          <p>
+            Users never have to open 4 browser tabs. A slide-over comparison drawer instantly compares prices between Amazon, Flipkart, Myntra, and Tata Cliq with direct affiliate links.
+          </p>
+          <div class="mock-preview-box">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Myntra</span><strong style="color:var(--color-primary);">₹1,499 (Cheapest)</strong></div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px; color:#64748b;"><span>Amazon</span><span>₹1,899</span></div>
+            <div style="display:flex; justify-content:space-between; color:#64748b;"><span>Flipkart</span><span>₹1,999</span></div>
+          </div>
+        </div>
+
+        <!-- Bento 6: Daily Karma Streaks & Secret Vault -->
+        <div class="bento-card bento-span-2 dark-bento">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>🎁 6. Deal Karma, Hunter Streaks & Curated Secret Vaults</h3>
+            <span class="badge" style="background:#FDD221; color:#000;">Gamified Retention</span>
+          </div>
+          <p>
+            Shoppers earn "Deal Karma" points for daily check-ins, testing and voting on coupons, and sharing loot drops. Accumulated karma unlocks "Secret Vault" deals — invite-only promo codes negotiated directly with brands that are not publicly visible to casual visitors.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: DEALSTRY DESIGN SYSTEM -->
+    <section id="design-system" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Design Foundation</div>
+          <h2>3. Dealstry Enterprise Design System Tokens</h2>
+          <p class="subtitle">Compiled from <code>Design System.html</code> into <code>/design-system/</code> assets</p>
+        </div>
+        <span class="badge badge-primary">42 Components Built</span>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div style="height:60px; background:#FF5F2E; border-radius:var(--radius-sm); margin-bottom:12px;"></div>
+          <h3>Primary Deal Coral</h3>
+          <p><code>#FF5F2E</code> — Represents high-conversion actions, grab deal buttons, loot drops, and flash discounts.</p>
+        </div>
+        <div class="bento-card">
+          <div style="height:60px; background:#3800FF; border-radius:var(--radius-sm); margin-bottom:12px;"></div>
+          <h3>Electric Indigo</h3>
+          <p><code>#3800FF</code> — Used for active navigation tabs, store badges, verified retailer icons, and campaign banners.</p>
+        </div>
+        <div class="bento-card">
+          <div style="height:60px; background:#17F989; border-radius:var(--radius-sm); margin-bottom:12px;"></div>
+          <h3>Neon Mint</h3>
+          <p><code>#17F989</code> — Symbolizes verified working coupons, positive price drops, trust ticks, and live status dots.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-success" style="margin-top:24px;">
+        <strong>Modular Design System Package:</strong> All tokens and components have been extracted into <code>/Users/srikanth/Desktop/Dealstry/design-system/</code> containing <code>tokens.json</code>, <code>dealstry-tokens.css</code>, <code>dealstry-components.css</code>, <code>tailwind.config.ts</code>, <code>index.ts</code>, and <code>DESIGN-SYSTEM.md</code>.
+      </div>
+    </section>
+
+    <!-- SECTION 4: 14 MASTER FEATURE MODULES -->
+    <section id="modules" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Feature Architecture</div>
+          <h2>4. The 14 Core Feature Modules (DealHive Master Spec)</h2>
+          <p class="subtitle">Full scope mapped from DealHive Master Specification into Dealstry</p>
+        </div>
+        <span class="badge badge-dark">14 Modules</span>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Trendy Public UX Feature</th>
+              <th>Admin / Operations Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01. Deal Card System</strong></td>
+              <td>Vertical card, countdown timer, Steal-or-Deal poll, price strike, copy code modal, related deals drawer.</td>
+              <td>Sections A–O creation form, discount calculation rules, expiry engine, trust scoring.</td>
+            </tr>
+            <tr>
+              <td><strong>02. Store Management</strong></td>
+              <td>Store landing page, active coupons list, cashback breakdown, follower button, store search.</td>
+              <td>Store CRUD, logo upload, affiliate network mapping, store health score, 301 merge engine.</td>
+            </tr>
+            <tr>
+              <td><strong>03. Brand Management</strong></td>
+              <td>Dedicated brand hubs, multi-store price comparison, verified official brand tick.</td>
+              <td>Brand directory, aliases, manufacturer URLs, authorized store associations.</td>
+            </tr>
+            <tr>
+              <td><strong>04. Banner Merchandising</strong></td>
+              <td>Trendy animated hero banners, category pill carousels, floating promo bar.</td>
+              <td>Banner builder, scheduling, geo/device targeting, impression/CTR analytics.</td>
+            </tr>
+            <tr>
+              <td><strong>05. Category Hierarchy</strong></td>
+              <td>Multi-tier category hubs, horizontal pill filters, dynamic breadcrumbs.</td>
+              <td>Self-referencing tree in Prisma, display ordering, smart signal assignment.</td>
+            </tr>
+            <tr>
+              <td><strong>06. Tag Management</strong></td>
+              <td>Clickable discovery tags (e.g. #Loot, #BankOffer, #Glitch, #Under499).</td>
+              <td>Dynamic tag rules engine, auto-tag assignment on price drop thresholds.</td>
+            </tr>
+            <tr>
+              <td><strong>07. Campaign Management</strong></td>
+              <td>Mega sale festival hubs (BBD, Great Indian Festival, Republic Day), live countdowns.</td>
+              <td>Campaign calendar, conflict detection, deal eligibility rules, curated sale strips.</td>
+            </tr>
+            <tr>
+              <td><strong>08. Search Management</strong></td>
+              <td>Instant Cmd+K modal, recent searches, trending tags, instant facet filtering.</td>
+              <td>Search query logs, zero-results intelligence, synonym dictionaries, boosting rules.</td>
+            </tr>
+            <tr>
+              <td><strong>09. Moderation Engine</strong></td>
+              <td>Community feedback ("Did this coupon work?"), report broken deal button.</td>
+              <td>Automated risk scoring (1-100), duplicate detection, batch approve/reject queues.</td>
+            </tr>
+            <tr>
+              <td><strong>10. User Management & RBAC</strong></td>
+              <td>User profiles, saved deals (wishlist), followed stores, deal karma streak counters.</td>
+              <td>5 granular roles (Super Admin, Editor, Moderator, Affiliate Mgr, User), audit trails.</td>
+            </tr>
+            <tr>
+              <td><strong>11. Analytics Management</strong></td>
+              <td>Real-time event logging, non-blocking outbound click beacon, saved deal alerts.</td>
+              <td>Admin dashboards: Outbound Clicks, GMV estimates, deal velocity, store CTRs.</td>
+            </tr>
+            <tr>
+              <td><strong>12. Affiliate Management</strong></td>
+              <td>Fast cloaked redirects via <code>/go/[dealId]</code>, transparent affiliate disclosures.</td>
+              <td>Affiliate network adapters (Cuelinks, EarnKaro, vCommission), SubID generation.</td>
+            </tr>
+            <tr>
+              <td><strong>13. Collection Management</strong></td>
+              <td>Trendy curated listicles ("10 Gadgets Under ₹999", "Midnight Secret Loot").</td>
+              <td>Manual drag-and-drop ordering, dynamic rule-based inclusion, SEO metadata.</td>
+            </tr>
+            <tr>
+              <td><strong>14. Media Asset Pipeline</strong></td>
+              <td>Fast WebP/AVIF CDN delivery via Next.js Image, blurred placeholders.</td>
+              <td>Cloudflare R2 object storage, perceptual duplicate image hashing, EXIF stripping.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 20-PHASE ROADMAP (RESTRUCTURED) -->
+    <section id="roadmap" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Strategic Build Sequence</div>
+          <h2>5. 20-Phase Implementation Roadmap</h2>
+          <p class="subtitle">
+            Restructured: Consumer & Trendy UX first, Operations second, <strong>Smart Deal Importer moved to the final automation stage (Phase 18)</strong>
+          </p>
+        </div>
+        <span class="badge badge-primary">20 Strict Phases</span>
+      </div>
+
+      <!-- STAGE 1: FOUNDATION -->
+      <div class="stage-section-title" style="color:var(--color-secondary);">
+        <span>Stage 1: System Foundation & Design System (Phases 00–04)</span>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-1">PHASE 00</span>
+            <span class="phase-title">Architecture, System Contracts & Spec Finalization</span>
+          </div>
+          <span class="badge badge-success">Completed</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Consolidate DealHive 14 modules, Dealstars rebuild plan, and Design System into Dealstry.</li>
+              <li>Reorder roadmap: place Consumer Discovery & Trendy UX first, Importer at Phase 18.</li>
+              <li>Finalize monorepo directory layout, TypeScript strict contracts, and Zod schemas.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Architectural blueprint signed off. All contracts typed. Zero ambiguities.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-1">PHASE 01</span>
+            <span class="phase-title">Repository, Tooling & Application Foundation</span>
+          </div>
+          <span class="badge badge-secondary">Ready for Execution</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Initialize Next.js 15 App Router + Fastify Node 22 backend workspace.</li>
+              <li>Setup TypeScript strict configuration, ESLint, Prettier, and path aliases.</li>
+              <li>Configure environment variables (.env.example, .gitignore, database URL).</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            <code>pnpm build</code>, <code>pnpm test</code>, and <code>pnpm lint</code> pass with zero errors.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-1">PHASE 02</span>
+            <span class="phase-title">Dealstry Design System & 42 UI Primitives</span>
+          </div>
+          <span class="badge badge-success">Tokens Extracted</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Integrate <code>dealstry-tokens.css</code> and <code>dealstry-components.css</code> into root layout.</li>
+              <li>Build accessible React components for Buttons, Inputs, Cards, Modals, and Drawers.</li>
+              <li>Verify responsiveness across 390px, 768px, 1024px, and 1440px breakpoints.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Interactive showcase renders all 42 components with WCAG AAA contrast and active hover/focus states.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-1">PHASE 03</span>
+            <span class="phase-title">PostgreSQL Schema & Prisma Migrations</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Author <code>schema.prisma</code> covering all 14 DealHive catalog models + import models.</li>
+              <li>Apply initial migration <code>0_init</code> on local PostgreSQL instance.</li>
+              <li>Build reproducible seeding script with 25 Indian stores (Myntra, Amazon, Croma) and 100 sample deals.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Migration runs cleanly forward. Seed script populates realistic data with valid foreign keys.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-1">PHASE 04</span>
+            <span class="phase-title">Backend API Foundation & Core Domain Services</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Implement Fastify server with CORS, Helmet, Rate Limiter, and structured JSON logs.</li>
+              <li>Build modular domain services for Stores, Categories, Brands, Deals, and Collections.</li>
+              <li>Enforce strict Zod request/response validation and unified HTTP error envelopes.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Integration tests pass for all CRUD domain endpoints with valid response pagination.
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 2: CONSUMER WEBSITE & TRENDY UX -->
+      <div class="stage-section-title" style="color:var(--color-primary);">
+        <span>Stage 2: Trendy Consumer Experience & Discovery (Phases 05–08)</span>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-2">PHASE 05</span>
+            <span class="phase-title">Public Layout, Shell & Mobile-First Nav Framework</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Desktop top header with instant search input, store category menu, and theme switcher.</li>
+              <li>Mobile-first bottom navigation bar for high-frequency thumb navigation.</li>
+              <li>Footer sitemap with affiliate disclosures, FAQ links, and category directory.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Zero layout shifts (CLS < 0.05). Smooth navigation across mobile, tablet, and desktop.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-2">PHASE 06</span>
+            <span class="phase-title">Trendy Deal Cards, "Deal Stories" & Detail Hubs</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Deal Card variants: Grid card, List card, Hero flash card, and Bento summary.</li>
+              <li><strong>Deal Stories top row:</strong> 15-second vertical card preview format for top loot drops.</li>
+              <li><strong>Steal-or-Deal community poll:</strong> Interactive 1-click voting on deal cards.</li>
+              <li>Deal detail page (<code>/deal/[slug]</code>) with price history graph, coupon reveal, and related deals modal.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Cards render real database records, calculated discount % pills, active voting, and copy-code modal.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-2">PHASE 07</span>
+            <span class="phase-title">Instant Search (Cmd+K), Faceted Filters & Fallbacks</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Instant autocomplete search modal with recent searches, trending keywords, and top stores.</li>
+              <li>Faceted search results page with price range slider, discount % pills, and store checkboxes.</li>
+              <li>Zero-results fallback module recommending trending deals in parent category.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Search responds within 50ms locally. URL query parameters synchronize with active filter state.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-2">PHASE 08</span>
+            <span class="phase-title">Personalization, Saved Deals Wishlist & User Profiles</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Secure auth via HTTP-only session cookies and bcrypt password hashing.</li>
+              <li>User hub: Saved Deals wishlist, Followed Stores, and Price Drop alert preferences.</li>
+              <li>Community deal submission form with client-side image preview and URL validation.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            User can register, login, save deals, and toggle notification preferences with instant UI feedback.
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 3: SOCIAL, RETENTION & GAMIFICATION -->
+      <div class="stage-section-title" style="color:#059669;">
+        <span>Stage 3: Social Engagement, Gamification & Retention (Phases 09–11)</span>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-3">PHASE 09</span>
+            <span class="phase-title">Live Loot Radar & Real-Time Price Drop Ticker</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Top live ticker showing deals claimed and price drops across India in real-time.</li>
+              <li>Active shoppers online counter badge with pulsating mint live indicator.</li>
+              <li>Toast notification popups for sudden flash loot drops ("Glitch Deal live!").</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Live events stream smoothly without blocking page performance or cluttering user viewport.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-3">PHASE 10</span>
+            <span class="phase-title">Curated Loot Vaults, Themed Hubs & Festive Sales</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Themed collection hubs: "Under ₹499", "Price Glitches of the Day", "Secret Coupons".</li>
+              <li>Festival campaign hubs (Big Billion Days, Great Indian Festival) with sale countdowns.</li>
+              <li>1-click multi-retailer comparison drawer (Amazon vs Flipkart vs Myntra).</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Collections update dynamically based on price/discount criteria or manual editorial order.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-3">PHASE 11</span>
+            <span class="phase-title">Deal Karma, Hunter Streaks & Upvote Leaderboards</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Daily check-in streak tracker awarding Deal Karma points.</li>
+              <li>Upvote leaderboards ("Top Deal Hunters of the Week") with gamified badges.</li>
+              <li>Secret Vault unlock mechanism for users with high karma scores.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Streak counter updates daily, karma points accrue accurately, and leaderboards refresh weekly.
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 4: OPERATIONS & CATALOG MANAGEMENT -->
+      <div class="stage-section-title" style="color:#0284c7;">
+        <span>Stage 4: Admin Workspace & Catalog Operations (Phases 12–14)</span>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-4">PHASE 12</span>
+            <span class="phase-title">Admin Shell, RBAC & Real-Time Operational Cockpit</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Admin sidebar icon rail with collapsible submenus and permission guards.</li>
+              <li>KPI operational cockpit: Pending imports, deals awaiting review, active click velocity.</li>
+              <li>Granular RBAC enforcement (SUPER_ADMIN, CATALOG_EDITOR, MODERATOR, AFFILIATE_MGR).</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Unauthorized users blocked. Admin layout loads operations widgets with live database metrics.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-4">PHASE 13</span>
+            <span class="phase-title">Admin Catalog Management (Sections A–O Form)</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Complete Deal Create/Edit form implementing Sections A–O from DealHive master spec.</li>
+              <li>Store, Category, Brand, Banner, and Collection administrative CRUD data tables.</li>
+              <li>Batch operations: bulk expire, bulk publish, bulk category reassignment.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Admin can create, edit, publish, and delete catalog entities with comprehensive audit logging.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-4">PHASE 14</span>
+            <span class="phase-title">Moderation Queue, Spam Detection & Review Flows</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Community submissions review queue with automated risk score (1-100).</li>
+              <li>Duplicate detection alerts and domain blacklisting filters.</li>
+              <li>Structured rejection templates with feedback sent to community contributors.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Moderators can approve, reject, or edit community deal submissions with one click.
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 5: MONETIZATION, ALERTS & ANALYTICS -->
+      <div class="stage-section-title" style="color:#7c3aed;">
+        <span>Stage 5: Monetization, Alerts & Analytics (Phases 15–17)</span>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-5">PHASE 15</span>
+            <span class="phase-title">Monetization Engine, Affiliate Links & Redirects</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Affiliate network adapters (Cuelinks, EarnKaro, vCommission, Direct Associate).</li>
+              <li>Fast redirection route <code>/go/[dealId]</code> generating cloaked tracking links.</li>
+              <li>SubID generation for precise attribution per user and traffic channel.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Clicking 'Grab Deal' records click event, resolves affiliate URL with SubID, and redirects within 80ms.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-5">PHASE 16</span>
+            <span class="phase-title">Instant Alerts Engine (WhatsApp, Telegram & Push)</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Price drop alert dispatcher for saved items (Email, Telegram bot, Browser WebPush).</li>
+              <li>Custom user alert rules ("Alert me if price drops below ₹1,500").</li>
+              <li>Daily morning digest of top trending loot drops.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Price drop triggers automated notification within 60 seconds with 1-click unsubscribe.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-5">PHASE 17</span>
+            <span class="phase-title">Analytics Engine, Click Attribution & Dashboards</span>
+          </div>
+          <span class="badge badge-neutral">Queued</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>Real-time event logging (deal views, saves, shares, outbound clicks).</li>
+              <li>Admin analytics dashboards: Top Stores by CTR, Most Popular Deals, Revenue by Network.</li>
+              <li>Conversion reconciliation reports matching affiliate network postbacks.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Metrics reconcile accurately with zero dropped events in high-concurrency stress tests.
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 6: AUTOMATION & FINAL LAUNCH (IMPORTER AT LAST PHASE) -->
+      <div class="stage-section-title" style="color:#e11d48;">
+        <span>Stage 6: Automation, Smart Deal Importer & Production Launch (Phases 18–19)</span>
+      </div>
+
+      <div class="phase-card highlight-final">
+        <div class="phase-header" style="background:#f0edff;">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-6">PHASE 18</span>
+            <span class="phase-title">★ Smart Deal Importer & Scrapingdog Adapter Pipeline (MOVED TO FINAL PHASE)</span>
+          </div>
+          <span class="badge badge-secondary">Final Automation Expansion</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <p style="font-weight:700; color:var(--color-secondary); margin-bottom:10px;">
+              Implemented as the final automation expansion after the public discovery website, trendy UX, and catalog operations are fully polished.
+            </p>
+            <ul class="phase-checklist">
+              <li>Single-URL input with retailer detection (Myntra POC retailer).</li>
+              <li>Scrapingdog provider client with server-side API key protection and retry timeouts.</li>
+              <li>Normalizer and strict validator (selling price, MRP, image URL, stock status).</li>
+              <li>Duplicate detection engine (canonical URL hash + merchant SKU check).</li>
+              <li>Admin Review & Edit screen with field correction and 'Create Deal Draft' trigger.</li>
+              <li>BullMQ queue with Redis backend for background job scheduling and periodic stock rechecks.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            Pasting a Myntra product URL extracts real data, validates required fields, prevents duplicates, and creates an editable deal draft ready for instant publishing.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card highlight-final">
+        <div class="phase-header" style="background:#f0edff;">
+          <div class="phase-title-wrap">
+            <span class="phase-number stage-6">PHASE 19</span>
+            <span class="phase-title">End-to-End QA, SEO Engine & Production Launch Runbook</span>
+          </div>
+          <span class="badge badge-success">Production Ready</span>
+        </div>
+        <div class="phase-body">
+          <div>
+            <ul class="phase-checklist">
+              <li>JSON-LD structured data (Product, Offer, BreadcrumbList) with 100% Google Rich Results pass.</li>
+              <li>Cloudflare R2 image optimization with automatic WebP/AVIF and responsive sizing.</li>
+              <li>Playwright automated test suite testing full user journey (Search → Deal → Vote → Save → Click).</li>
+              <li>Security audit (SQL injection, XSS, CSRF, rate limits, secret rotation).</li>
+              <li>Deployment runbook, rollback procedures, database backup & disaster recovery rehearsal.</li>
+            </ul>
+          </div>
+          <div class="phase-dod">
+            <h4>Definition of Done</h4>
+            100% Playwright tests passing. LCP &lt; 1.8s. Production deployment rehearsal verified on staging.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION 6: SMART IMPORTER SPECIFICATION (PHASE 18) -->
+    <section id="importer" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Automation Specification (Phase 18)</div>
+          <h2>6. Smart Deal Importer & Scrapingdog Adapter</h2>
+          <p class="subtitle">Detailed architectural breakdown for Phase 18 implementation</p>
+        </div>
+        <span class="badge badge-secondary">Phase 18 Scope</span>
+      </div>
+
+      <div class="callout callout-warning">
+        <strong>Strategic Placement:</strong> As requested, the Smart Deal Importer is scheduled for Phase 18 so the team focuses first on crafting the trendiest consumer experience, engagement loops, and admin catalog operations. When Phase 18 begins, the extracted deals flow seamlessly into an already polished, high-retention platform.
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Pipeline Stage</th>
+              <th>Technical Action</th>
+              <th>Error Code / Fallback</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. URL Validation</strong></td>
+              <td>Validate approved domain (myntra.com), sanitize tracking tokens, extract product path.</td>
+              <td><code>INVALID_URL</code>, <code>UNSUPPORTED_DOMAIN</code></td>
+            </tr>
+            <tr>
+              <td><strong>2. Duplicate Check</strong></td>
+              <td>Compute SHA-256 hash of canonical URL and lookup retailer product SKU in database.</td>
+              <td><code>DUPLICATE_FOUND</code> (allows admin force-override for variants)</td>
+            </tr>
+            <tr>
+              <td><strong>3. Scrapingdog Extraction</strong></td>
+              <td>Server-side API call via <code>ProductExtractionProvider</code> with 15s timeout and 2 retries.</td>
+              <td><code>PROVIDER_TIMEOUT</code>, <code>PROVIDER_RATE_LIMITED</code></td>
+            </tr>
+            <tr>
+              <td><strong>4. Normalization</strong></td>
+              <td>Map raw provider JSON into standardized fields (title, brand, sellingPrice, mrp, images).</td>
+              <td><code>NORMALIZATION_ERROR</code></td>
+            </tr>
+            <tr>
+              <td><strong>5. Field Validation</strong></td>
+              <td>Verify non-negative price, MRP >= sellingPrice, non-empty title, and valid image URLs.</td>
+              <td><code>MISSING_REQUIRED_FIELDS</code>, <code>INVALID_PRICING</code></td>
+            </tr>
+            <tr>
+              <td><strong>6. Admin Review</strong></td>
+              <td>Render editable preview screen with highlighted warnings for manual correction.</td>
+              <td>Status: <code>NEEDS_REVIEW</code></td>
+            </tr>
+            <tr>
+              <td><strong>7. Draft Creation</strong></td>
+              <td>Atomic Prisma transaction: create <code>DealDraft</code> and append to <code>AuditLog</code>.</td>
+              <td>Status: <code>DRAFT_CREATED</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: DATABASE SCHEMA -->
+    <section id="schema" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Data Architecture</div>
+          <h2>7. PostgreSQL & Prisma Schema Highlights</h2>
+          <p class="subtitle">Relational architecture supporting catalog, retention loops, and importer</p>
+        </div>
+        <span class="badge badge-neutral">Prisma ORM</span>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <h3>🛍 Catalog Entities</h3>
+          <p><code>Store</code>, <code>Brand</code>, <code>Category</code>, <code>Product</code>, <code>Deal</code>, <code>Coupon</code>, <code>Banner</code>, <code>Collection</code>.</p>
+        </div>
+        <div class="bento-card">
+          <h3>🔥 Retention Entities</h3>
+          <p><code>DealVote</code> (Steal/Meh), <code>UserKarma</code> (streaks & points), <code>PriceHistory</code> (90-day records), <code>PriceAlert</code>.</p>
+        </div>
+        <div class="bento-card">
+          <h3>⚙ Pipeline Entities</h3>
+          <p><code>ImportJob</code>, <code>RawExtraction</code>, <code>DealDraft</code>, <code>ClickEvent</code>, <code>AuditLog</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: NON-NEGOTIABLE RULES -->
+    <section id="rules" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Engineering Standard</div>
+          <h2>8. Non-Negotiable Engineering Rules</h2>
+          <p class="subtitle">Principles strictly enforced across all 20 build phases</p>
+        </div>
+        <span class="badge badge-primary">Zero Exceptions</span>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <h3>1. No Destructive DB Resets</h3>
+          <p>Never execute <code>prisma migrate reset</code> or drop tables. All database schema evolutions must be strictly additive and versioned through migration files.</p>
+        </div>
+        <div class="bento-card">
+          <h3>2. Zero Fake UI & Fake Metrics</h3>
+          <p>Every single button, poll, streak counter, and dashboard metric must bind to real database records and functional backend endpoints.</p>
+        </div>
+        <div class="bento-card">
+          <h3>3. Zero Silent Failures</h3>
+          <p>Failed imports and validation errors must log explicit error codes and display actionable feedback in the admin review screen.</p>
+        </div>
+        <div class="bento-card">
+          <h3>4. Mocks & Fixtures for Scraping Tests</h3>
+          <p>Never consume live Scrapingdog quota for automated unit and CI tests. Use recorded HTML fixtures and mock provider adapters.</p>
+        </div>
+        <div class="bento-card">
+          <h3>5. Rendered Pixel-Perfect Verification</h3>
+          <p>All pages and components must be visually verified across mobile (390px), tablet (768px), and desktop (1440px) viewports before sign-off.</p>
+        </div>
+        <div class="bento-card">
+          <h3>6. Explicit Git Approvals</h3>
+          <p>Never execute unreviewed automatic Git commits. Provide concise diffs and wait for explicit approval.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-wrap">
+      <div>
+        <strong style="color:#fff; font-size:16px;">Dealstry Master Project Plan (v2.0 Trendy UX Edition)</strong>
+        <p style="margin-top:4px;">The High-Trust, High-Retention Indian Deals Discovery Platform</p>
+      </div>
+      <div>
+        <span>Design System Tokens: <code>#FF5F2E</code> Coral · <code>#3800FF</code> Indigo · <code>#17F989</code> Mint</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

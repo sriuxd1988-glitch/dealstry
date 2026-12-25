@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Design System</title>
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root {
+  --color-primary: #FF5F2E;
+  --color-primary-50: #fff4f0; --color-primary-100: #ffe4dc; --color-primary-200: #ffccbc;
+  --color-primary-300: #ffa58b; --color-primary-400: #ff7d57; --color-primary-500: #ff5f2e;
+  --color-primary-600: #e64a19; --color-primary-700: #d84315; --color-primary-800: #bf360c; --color-primary-900: #8c2605;
+  --color-secondary: #3800FF;
+  --color-secondary-50: #f4f0ff; --color-secondary-100: #e4dcff; --color-secondary-200: #ccbcff;
+  --color-secondary-300: #a58bff; --color-secondary-400: #7d57ff; --color-secondary-500: #3800ff;
+  --color-secondary-600: #2b00cc; --color-secondary-700: #220099; --color-secondary-800: #190073; --color-secondary-900: #10004a;
+  --color-success: #17F989; --color-success-50: #e8fdf3; --color-success-100: #d1fae5;
+  --color-success-200: #a3f5d0; --color-success-500: #17F989; --color-success-600: #12d970;
+  --color-success-700: #0eb957; --color-success-light: #d1fae5; --color-success-dark: #000000;
+  --color-error: #ef4444; --color-error-50: #fef2f2; --color-error-100: #fee2e2;
+  --color-error-500: #ef4444; --color-error-600: #dc2626; --color-error-700: #b91c1c;
+  --color-warning: #C83201; --color-warning-50: #fdf3f0; --color-warning-100: #fbe4dc;
+  --color-warning-500: #C83201; --color-warning-600: #b42d01; --color-warning-700: #962501;
+  --color-info: #3b82f6; --color-info-50: #eff6ff; --color-info-100: #dbeafe;
+  --color-info-700: #1d4ed8;
+  --color-cta: #FDD221; --color-cta-50: #fffde8; --color-cta-100: #fffbd1;
+  --color-cta-600: #ccaa00; --color-cta-light: #fffbd1; --color-cta-dark: #000000;
+  --color-neutral-0: #ffffff; --color-neutral-50: #f9fafb; --color-neutral-100: #f3f4f6;
+  --color-neutral-150: #eef0f3; --color-neutral-200: #e5e7eb; --color-neutral-250: #dfe2e8;
+  --color-neutral-300: #d1d5db; --color-neutral-350: #c9cdd3; --color-neutral-400: #9ca3af;
+  --color-neutral-450: #8e95a0; --color-neutral-500: #6b7280; --color-neutral-550: #5f6679;
+  --color-neutral-600: #4b5563; --color-neutral-650: #414a57; --color-neutral-700: #374151;
+  --color-neutral-750: #2d3849; --color-neutral-800: #1f2937; --color-neutral-850: #1a202d;
+  --color-neutral-900: #111827; --color-neutral-950: #030712;
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-mono: 'Monaco', 'Courier New', monospace;
+  --font-size-xs: 0.75rem; --font-size-sm: 0.875rem; --font-size-base: 1rem;
+  --font-size-lg: 1.125rem; --font-size-xl: 1.25rem; --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem; --font-size-4xl: 2.25rem; --font-size-5xl: 3rem;
+  --font-weight-light: 300; --font-weight-normal: 400; --font-weight-medium: 500;
+  --font-weight-semibold: 600; --font-weight-bold: 700; --font-weight-extrabold: 800;
+  --line-height-tight: 1.2; --line-height-snug: 1.35; --line-height-base: 1.5; --line-height-relaxed: 1.625;
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+  --radius-none: 0; --radius-xs: 0.25rem; --radius-sm: 0.375rem; --radius-md: 0.5rem;
+  --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-2xl: 1.5rem; --radius-full: 9999px;
+  --shadow-xs: 0 1px 2px 0 rgba(0,0,0,.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04);
+  --transition-fast: 150ms cubic-bezier(.4,0,.2,1);
+  --transition-base: 200ms cubic-bezier(.4,0,.2,1);
+  --transition-slow: 300ms cubic-bezier(.4,0,.2,1);
+  --border-color: var(--color-neutral-200);
+  --bg-primary: #ffffff; --bg-secondary: #f9fafb; --bg-tertiary: #f3f4f6;
+  --text-primary: #111827; --text-secondary: #4b5563; --text-muted: #6b7280;
+  --focus-ring-color: #FF5F2E;
+  --button-padding-xs: 0.5rem 0.75rem; --button-padding-sm: 0.5rem 1rem;
+  --button-padding-md: 0.75rem 1.5rem; --button-padding-lg: 1rem 2rem;
+  --button-height-xs: 28px; --button-height-sm: 32px; --button-height-md: 40px;
+  --button-height-lg: 48px; --button-height-xl: 56px;
+  --opacity-disabled: 0.5;
+}
+
+/* ============ RESET & LAYOUT ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: var(--font-family-base); background: #f0f2f5; color: var(--text-primary); line-height: var(--line-height-base); }
+.ds-shell { display: flex; min-height: 100vh; }
+.ds-nav { width: 240px; min-width: 240px; background: var(--color-neutral-900); color: #fff; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; z-index: 100; }
+.ds-nav-brand { padding: 20px 20px 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.ds-nav-brand .logo { font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+.ds-nav-brand .ver { font-size: 0.7rem; color: var(--color-neutral-400); font-weight: 400; margin-top: 2px; }
+.ds-nav-section { padding: 16px 12px 4px; font-size: 0.65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-neutral-500); }
+.ds-nav a { display: flex; align-items: center; gap: 8px; padding: 7px 12px; color: var(--color-neutral-300); text-decoration: none; font-size: 0.875rem; border-radius: 6px; margin: 1px 8px; transition: all var(--transition-fast); }
+.ds-nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.ds-nav a.active { background: var(--color-primary-700); color: #fff; }
+.ds-nav a .nav-icon { width: 16px; text-align: center; opacity: .7; }
+.ds-main { flex: 1; overflow-x: hidden; }
+.ds-topbar { background: #fff; border-bottom: 1px solid var(--color-neutral-200); padding: 0 32px; height: 56px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; box-shadow: var(--shadow-xs); }
+.ds-topbar-title { font-size: 0.875rem; color: var(--text-muted); font-weight: 500; }
+.ds-topbar-badge { background: var(--color-primary-50); color: var(--color-primary-700); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; letter-spacing: .04em; }
+.ds-section { padding: 48px 40px; border-bottom: 1px solid var(--color-neutral-200); background: #fff; scroll-margin-top: 56px; }
+.ds-section:nth-child(even) { background: var(--color-neutral-50); }
+.section-header { margin-bottom: 32px; }
+.section-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 6px; }
+.section-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; line-height: 1.3; }
+.section-desc { font-size: 0.9rem; color: var(--text-muted); max-width: 640px; line-height: 1.6; }
+.comp-block { background: #fff; border: 1px solid var(--color-neutral-200); border-radius: 12px; overflow: hidden; margin-bottom: 24px; box-shadow: var(--shadow-xs); }
+.comp-block-header { padding: 14px 20px; background: var(--color-neutral-50); border-bottom: 1px solid var(--color-neutral-200); display: flex; align-items: center; justify-content: space-between; }
+.comp-block-title { font-size: 0.8rem; font-weight: 700; color: var(--text-primary); letter-spacing: .02em; }
+.comp-block-tag { font-size: 0.65rem; background: var(--color-neutral-200); color: var(--text-muted); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+.comp-preview { padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; background: #fff; min-height: 80px; }
+.comp-preview.vertical { flex-direction: column; align-items: flex-start; }
+.comp-preview.grid-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+/* ============ CSS DRAWER GENERAL ============ */
+.css-drawer { border-top: 1px solid var(--color-neutral-200); }
+.css-drawer-toggle { width: 100%; padding: 10px 20px; background: var(--color-neutral-50); border: none; border-top: 1px solid var(--color-neutral-200); text-align: left; cursor: pointer; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; transition: background var(--transition-fast); }
+.css-drawer-toggle:hover { background: var(--color-neutral-100); color: var(--text-primary); }
+.css-drawer-toggle .arrow { transition: transform var(--transition-fast); font-size: 0.7rem; }
+.css-drawer-toggle.open .arrow { transform: rotate(180deg); }
+.css-drawer-body { display: none; }
+.css-drawer-body.open { display: block; }
+.css-code-wrap { position: relative; }
+.css-code { background: var(--color-neutral-900); color: #e2e8f0; font-family: var(--font-family-mono); font-size: 0.78rem; padding: 20px; overflow-x: auto; max-height: 320px; overflow-y: auto; line-height: 1.6; tab-size: 2; }
+.copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,.15); padding: 5px 12px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: all var(--transition-fast); font-family: var(--font-family-base); }
+.copy-btn:hover { background: rgba(255,255,255,.2); }
+.copy-btn.copied { background: var(--color-success); color: #000; border-color: var(--color-success); }
+.inline-copy-btn { background: var(--color-neutral-100); border: 1px solid var(--color-neutral-300); padding: 2px 8px; font-size: 0.65rem; border-radius: 4px; cursor: pointer; transition: all var(--transition-fast); font-weight: 600; }
+.inline-copy-btn:hover { background: var(--color-neutral-200); }
+
+/* ============ TOKENS LAYOUT UTILS ============ */
+.token-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.token-table th { text-align: left; padding: 8px 12px; background: var(--color-neutral-50); color: var(--text-secondary); font-weight: 600; font-size: 0.72rem; letter-spacing: .04em; text-transform: uppercase; border-bottom: 2px solid var(--color-neutral-200); }
+.token-table td { padding: 9px 12px; border-bottom: 1px solid var(--color-neutral-100); vertical-align: middle; }
+.token-var { font-family: var(--font-family-mono); font-size: 0.75rem; color: var(--text-primary); background: #fff4f0; padding: 2px 6px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; }
+.token-preview-swatch { display: inline-block; width: 20px; height: 20px; border-radius: 4px; border: 1px solid rgba(0,0,0,.08); vertical-align: middle; }
+.token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; width: 100%; }
+.token-swatch { border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-xs); border: 1px solid rgba(0,0,0,.06); background: #fff; }
+.token-swatch-color { height: 52px; position: relative; }
+.token-swatch-info { padding: 8px; background: #fff; }
+.token-swatch-name { font-size: 0.65rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+.token-swatch-hex { font-size: 0.6rem; color: var(--text-muted); font-family: var(--font-family-mono); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.swatch-copy-trigger { border: none; background: transparent; cursor: pointer; font-size: 0.65rem; opacity: 0.5; padding: 2px; }
+.swatch-copy-trigger:hover { opacity: 1; color: var(--color-primary); }
+.typo-row { display: flex; align-items: center; padding: 16px; border-bottom: 1px solid var(--color-neutral-100); width: 100%; gap: 24px; }
+.typo-meta-col { width: 220px; min-width: 220px; font-family: var(--font-family-mono); font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; }
+.typo-render-col { flex: 1; }
+
+/* ============ 1. BUTTONS SYSTEM ============ */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--button-padding-md); font-family: var(--font-family-base); font-size: var(--font-size-base); font-weight: 600; border: 1px solid transparent; border-radius: var(--radius-md); cursor: pointer; transition: all var(--transition-base); outline: none; white-space: nowrap; text-decoration: none; line-height: 1; position: relative; }
+.btn:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; pointer-events: none; }
+.btn:focus-visible { outline: 2px solid var(--focus-ring-color); outline-offset: 2px; }
+.btn--primary { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.btn--primary:hover { background: var(--color-primary-700); border-color: var(--color-primary-700); }
+.btn--secondary { background: var(--color-secondary); color: #fff; border-color: var(--color-secondary); }
+.btn--secondary:hover { background: var(--color-secondary-700); border-color: var(--color-secondary-700); }
+.btn--tertiary { background: var(--color-neutral-100); color: var(--text-primary); border-color: var(--color-neutral-300); }
+.btn--tertiary:hover { background: var(--color-neutral-200); }
+.btn--outline { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+.btn--outline:hover { background: var(--color-primary-50); }
+.btn--ghost { background: transparent; color: var(--color-primary); border-color: transparent; }
+.btn--ghost:hover { background: var(--color-neutral-100); }
+.btn--link { background: transparent; color: var(--color-primary); border-color: transparent; text-decoration: underline; padding: 0; height: auto !important; }
+.btn--link:hover { color: var(--color-primary-700); }
+.btn--success { background: var(--color-success); color: #000; border-color: var(--color-success); }
+.btn--cta { background: var(--color-cta); color: #000; border-color: var(--color-cta); }
+.btn--error { background: var(--color-error); color: #fff; border-color: var(--color-error); }
+.btn--warning { background: var(--color-warning); color: #fff; border-color: var(--color-warning); }
+.btn--neutral { background: var(--color-neutral-800); color: #fff; }
+.btn--xs { padding: var(--button-padding-xs); font-size: var(--font-size-xs); height: var(--button-height-xs); }
+.btn--sm { padding: var(--button-padding-sm); font-size: var(--font-size-sm); height: var(--button-height-sm); }
+.btn--md { padding: var(--button-padding-md); font-size: var(--font-size-base); height: var(--button-height-md); }
+.btn--lg { padding: var(--button-padding-lg); font-size: var(--font-size-lg); height: var(--button-height-lg); }
+.btn--block { width: 100%; }
+.btn-icon-only { padding: 0; width: var(--button-height-md); height: var(--button-height-md); border-radius: var(--radius-md); }
+.btn-icon-only.btn--sm { width: var(--button-height-sm); height: var(--button-height-sm); }
+.btn-icon-only.btn--lg { width: var(--button-height-lg); height: var(--button-height-lg); }
+.btn--fab { width: 56px; height: 56px; border-radius: var(--radius-full); box-shadow: var(--shadow-lg); background: var(--color-primary); color: #fff; position: relative; }
+.btn--fab:hover { background: var(--color-primary-700); }
+.split-btn-group { display: inline-flex; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+.split-btn-group .btn { border-radius: 0; }
+.split-btn-group .btn:first-child { border-right: 1px solid rgba(255,255,255,0.2); }
+.btn--loading::after { content: ""; position: absolute; width: 16px; height: 16px; top: 50%; left: 50%; margin-top: -8px; margin-left: -8px; border: 2px solid transparent; border-top-color: currentColor; border-radius: var(--radius-full); animation: spin 0.7s linear infinite; }
+.btn--loading .btn-text-node { opacity: 0; }
+
+/* ============ 2. INPUTS SYSTEM ============ */
+.form-group { margin-bottom: 16px; width: 100%; position: relative; }
+.form-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+.form-label .required { color: var(--color-error); margin-left: 2px; }
+.form-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+.form-error-msg { font-size: 0.75rem; color: var(--color-error-600); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+.input { width: 100%; padding: 0.65rem 1rem; font-family: var(--font-family-base); font-size: var(--font-size-base); border: 1px solid var(--border-color); border-radius: var(--radius-md); background: #fff; color: var(--text-primary); transition: all var(--transition-base); display: block; }
+.input::placeholder { color: var(--color-neutral-400); }
+.input:hover:not(:disabled) { border-color: var(--color-neutral-400); }
+.input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(255,95,46,.15); }
+.input:disabled { opacity: .5; cursor: not-allowed; background: var(--color-neutral-50); }
+.input[readonly] { background: var(--color-neutral-50); border-color: var(--color-neutral-200); }
+.input--sm { padding: 0.4rem 0.75rem; font-size: var(--font-size-sm); }
+.input--lg { padding: 0.85rem 1.25rem; font-size: var(--font-size-lg); }
+.input--error { border-color: var(--color-error); }
+.input--error:focus { box-shadow: 0 0 0 3px rgba(239,68,68,.15); }
+.input--success { border-color: var(--color-success-700); }
+.input-group { display: flex; width: 100%; }
+.input-addon { padding: 0.65rem 0.85rem; background: var(--color-neutral-100); border: 1px solid var(--border-color); font-size: var(--font-size-sm); color: var(--text-muted); display: flex; align-items: center; white-space: nowrap; }
+.input-addon:first-child { border-right: 0; border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.input-addon:last-child { border-left: 0; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.input-group .input { border-radius: 0; }
+.input-group .input:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.input-group .input:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+/* OTP SEGMENTED */
+.otp-wrapper { display: flex; gap: var(--space-2); }
+.input--otp { width: 48px; height: 48px; text-align: center; font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); padding: 0; }
+
+/* ============ 3. TEXTAREAS ============ */
+.textarea { min-height: 96px; resize: vertical; }
+.textarea--fixed { resize: none; }
+.char-counter { font-size: 0.7rem; color: var(--text-muted); text-align: right; margin-top: 4px; }
+
+/* ============ 4. SELECTS & COMBOBOXES ============ */
+.select-wrap { position: relative; width: 100%; }
+.select-wrap::after { content: '▾'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); font-size: 0.8rem; font-weight: bold; }
+.dropdown-custom-panel { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-md); position: absolute; width: 100%; z-index: 80; margin-top: 4px; max-height: 200px; overflow-y: auto; }
+.dropdown-option { padding: 10px 16px; cursor: pointer; font-size: var(--font-size-sm); display: flex; align-items: center; justify-content: space-between; }
+.dropdown-option:hover { background: var(--color-primary-50); color: var(--color-primary-700); }
+.dropdown-option.selected { background: var(--color-primary-100); color: var(--color-primary-900); font-weight: 600; }
+.dropdown-group-title { padding: 6px 16px; font-size: 0.68rem; font-weight: 700; color: var(--text-muted); background: var(--color-neutral-50); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ============ 5. CHECKBOXES ============ */
+.checkbox-wrap { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; user-select: none; font-size: var(--font-size-sm); position: relative; }
+.checkbox-wrap input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--color-primary); cursor: pointer; flex-shrink: 0; }
+.card-selection { border: 2px solid var(--border-color); padding: 16px; border-radius: var(--radius-lg); width: 100%; transition: all var(--transition-base); background: #fff; display: flex; gap: var(--space-3); align-items: center; }
+.card-selection:hover { border-color: var(--color-neutral-400); background: var(--color-neutral-50); }
+.card-selection.active { border-color: var(--color-primary); background: var(--color-primary-50); }
+
+/* ============ 6. RADIO BUTTONS ============ */
+.radio-wrap { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; user-select: none; font-size: var(--font-size-sm); }
+.radio-wrap input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--color-primary); cursor: pointer; flex-shrink: 0; border-radius: var(--radius-full); }
+.segmented-pill-bar { display: inline-flex; background: var(--color-neutral-100); padding: 4px; border-radius: var(--radius-full); border: 1px solid var(--border-color); }
+.segmented-pill-btn { border: none; background: transparent; padding: 6px 16px; font-size: var(--font-size-sm); font-weight: 600; color: var(--text-secondary); border-radius: var(--radius-full); cursor: pointer; transition: all var(--transition-fast); }
+.segmented-pill-btn.active { background: #fff; color: var(--text-primary); box-shadow: var(--shadow-sm); }
+
+/* ============ 7. SWITCHES & TOGGLES ============ */
+.toggle { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.toggle-track { width: 44px; height: 24px; background: var(--color-neutral-300); border-radius: var(--radius-full); position: relative; transition: background var(--transition-fast); flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; color: #fff; font-size: 0.6rem; font-weight: 700; }
+.toggle-thumb { width: 18px; height: 18px; background: #fff; border-radius: var(--radius-full); position: absolute; top: 3px; left: 3px; transition: transform var(--transition-fast); box-shadow: var(--shadow-xs); display: flex; align-items: center; justify-content: center; font-size: 0.55rem; }
+.toggle input:checked ~ .toggle-track { background: var(--color-primary); }
+.toggle input:checked ~ .toggle-track .toggle-thumb { transform: translateX(20px); }
+.toggle--slim .toggle-track { height: 12px; width: 36px; }
+.toggle--slim .toggle-thumb { width: 16px; height: 16px; top: -2px; left: 0; }
+.toggle--slim input:checked ~ .toggle-track .toggle-thumb { transform: translateX(20px); }
+
+/* ============ 8. SLIDERS & RANGE PICKERS ============ */
+.range-slider-wrap { width: 100%; padding: 12px 0; position: relative; }
+.range-slider { -webkit-appearance: none; width: 100%; height: 6px; border-radius: var(--radius-full); background: var(--color-neutral-200); outline: none; accent-color: var(--color-primary); }
+.range-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: var(--radius-full); background: var(--color-primary); cursor: pointer; border: 2px solid #fff; box-shadow: var(--shadow-sm); transition: transform var(--transition-fast); }
+.range-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.range-slider--stepped { background: linear-gradient(to right, var(--color-neutral-300) 2px, transparent 2px); background-size: 25% 100%; }
+
+/* ============ 9. BADGES SYSTEM ============ */
+.badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 600; background: var(--color-neutral-200); color: var(--color-neutral-900); white-space: nowrap; }
+.badge--primary { background: var(--color-primary-100); color: var(--color-primary-700); }
+.badge--secondary { background: var(--color-secondary-100); color: var(--color-secondary-700); }
+.badge--success { background: var(--color-success-light); color: #000; }
+.badge--cta { background: var(--color-cta-light); color: #000; }
+.badge--error { background: var(--color-error-100); color: var(--color-error-700); }
+.badge--warning { background: var(--color-warning-100); color: var(--color-warning-700); }
+.badge--info { background: var(--color-info-100); color: var(--color-info-700); }
+.badge--solid-primary { background: var(--color-primary); color: #fff; }
+.badge--solid-success { background: var(--color-success); color: #000; }
+.badge--solid-error { background: var(--color-error); color: #fff; }
+.badge--dot { padding: 0; width: 8px; height: 8px; min-width: 8px; border-radius: var(--radius-full); background: var(--color-neutral-400); display: inline-block; }
+.badge--dot-success { background: var(--color-success); }
+.badge--dot-error { background: var(--color-error); }
+.badge-circle-count { width: 20px; height: 20px; border-radius: var(--radius-full); padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 0.65rem; }
+
+/* ============ 10. CHIPS & TAGS ============ */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 500; background: var(--color-neutral-100); color: var(--text-primary); border: 1px solid var(--border-color); transition: all var(--transition-fast); cursor: default; }
+.chip--selectable { cursor: pointer; }
+.chip--selectable:hover { background: var(--color-neutral-200); }
+.chip--selectable.selected { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.chip-remove { cursor: pointer; opacity: .5; font-size: 0.75rem; transition: opacity var(--transition-fast); display: flex; align-items: center; justify-content: center; font-weight: bold; }
+.chip-remove:hover { opacity: 1; }
+.chip--primary { background: var(--color-primary-50); color: var(--color-primary-700); border-color: var(--color-primary-200); }
+.chip--success { background: var(--color-success-light); color: #000; border-color: var(--color-success-700); }
+.chip-avatar-node { width: 18px; height: 18px; border-radius: var(--radius-full); object-fit: cover; margin-left: -6px; }
+
+/* ============ 11. AVATARS & AVATAR GROUPS ============ */
+.avatar { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-full); font-weight: 700; color: #fff; flex-shrink: 0; background: var(--color-neutral-400); position: relative; font-size: var(--font-size-base); text-transform: uppercase; border: 1px solid transparent; }
+.avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.avatar--xs { width: 24px; height: 24px; font-size: 0.6rem; }
+.avatar--sm { width: 32px; height: 32px; font-size: 0.75rem; }
+.avatar--md { width: 40px; height: 40px; font-size: 0.9rem; }
+.avatar--lg { width: 52px; height: 52px; font-size: 1.1rem; }
+.avatar--xl { width: 64px; height: 64px; font-size: 1.4rem; }
+.avatar--square { border-radius: var(--radius-md); }
+.avatar--primary { background: var(--color-primary); }
+.avatar--secondary { background: var(--color-secondary); }
+.avatar-status-dot { position: absolute; bottom: 0; right: 0; width: 25%; height: 25%; min-width: 8px; min-height: 8px; border-radius: var(--radius-full); border: 2px solid #fff; }
+.avatar-status-dot--online { background: var(--color-success); }
+.avatar-status-dot--offline { background: var(--color-neutral-400); }
+.avatar-group { display: flex; align-items: center; }
+.avatar-group .avatar { border: 2px solid #fff; margin-left: -10px; }
+.avatar-group .avatar:first-child { margin-left: 0; }
+
+/* ============ 12. DIVIDERS & SPACERS ============ */
+.divider { border: none; border-top: 1px solid var(--border-color); margin: 16px 0; width: 100%; block-size: 0; }
+.divider--thick { border-top-width: 2px; }
+.divider--dashed { border-style: dashed; }
+.divider--vertical { display: inline-block; width: 1px; min-height: 24px; border-top: none; border-left: 1px solid var(--border-color); margin: 0 16px; vertical-align: middle; }
+.divider-label { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 0.78rem; font-weight: 500; margin: 16px 0; width: 100%; }
+.divider-label::before, .divider-label::after { content: ''; flex: 1; border-top: 1px solid var(--border-color); }
+.divider--inset { width: calc(100% - 32px); margin-left: 16px; }
+
+/* ============ 13. CARDS VARIATIONS ============ */
+.card { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform var(--transition-base), box-shadow var(--transition-base); display: flex; flex-direction: column; position: relative; }
+.card--elevated { box-shadow: var(--shadow-lg); border-color: transparent; }
+.card--clickable { cursor: pointer; text-decoration: none; color: inherit; }
+.card--clickable:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.card--clickable:active { transform: translateY(0); }
+.card-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-secondary); font-weight: 600; font-size: 0.9rem; }
+.card-body { padding: 20px; flex: 1; }
+.card-footer { padding: 12px 20px; border-top: 1px solid var(--border-color); background: var(--bg-secondary); font-size: 0.82rem; color: var(--text-muted); }
+.card--horizontal { flex-direction: row; }
+.card--horizontal .card-media-side { width: 140px; min-width: 140px; object-fit: cover; }
+.card-media-cover { width: 100%; height: 160px; object-fit: cover; display: block; }
+
+/* ============ 14. COUPON CARDS ============ */
+.coupon-card { background: #fff; border: 2px dashed var(--color-primary-300); border-radius: var(--radius-md); padding: 16px; display: flex; justify-content: space-between; align-items: center; position: relative; overflow: hidden; max-width: 320px; width: 100%; }
+.coupon-card::before, .coupon-card::after { content: ''; position: absolute; width: 16px; height: 16px; background: #f0f2f5; border-radius: var(--radius-full); left: -8px; top: 50%; margin-top: -8px; border: 1px solid var(--border-color); }
+.coupon-card::after { left: auto; right: -8px; }
+.coupon-code-badge { font-family: var(--font-family-mono); font-weight: 700; font-size: var(--font-size-sm); background: var(--color-primary-50); color: var(--color-primary-700); padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-primary-200); cursor: pointer; }
+.coupon-card--expired { filter: grayscale(1); opacity: 0.6; }
+
+/* ============ 15. DEAL CARDS ============ */
+.deal-card { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: var(--space-2); position: relative; }
+.deal-banner-tag { position: absolute; top: 12px; left: 12px; background: var(--color-warning); color: #fff; padding: 4px 10px; font-weight: 700; font-size: 0.7rem; border-radius: var(--radius-sm); text-transform: uppercase; z-index: 10; }
+.countdown-clock { font-family: var(--font-family-mono); font-size: var(--font-size-xs); background: var(--color-neutral-900); color: #fff; padding: 4px 8px; border-radius: var(--radius-xs); display: inline-flex; align-items: center; gap: 4px; width: max-content; margin-top: 4px; }
+
+/* ============ 16. STORE CARDS ============ */
+.store-card { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 16px; display: flex; gap: 16px; }
+.store-avatar { width: 64px; height: 64px; border-radius: var(--radius-md); background: var(--color-neutral-100); object-fit: cover; }
+
+/* ============ 17. PRODUCT CARDS ============ */
+.product-card { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; position: relative; display: flex; flex-direction: column; transition: box-shadow var(--transition-base); }
+.product-card:hover { box-shadow: var(--shadow-md); }
+.product-img-wrap { width: 100%; height: 180px; overflow: hidden; background: var(--color-neutral-50); position: relative; }
+.product-img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow); }
+.product-card:hover .product-img { transform: scale(1.06); }
+.out-of-stock-overlay { position: absolute; inset: 0; background: rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--text-secondary); font-size: var(--font-size-base); z-index: 5; text-transform: uppercase; letter-spacing: 0.05em; }
+.product-actions-hover { padding: 12px; border-top: 1px solid var(--border-color); background: #fff; }
+
+/* ============ 18. REVIEW CARDS ============ */
+.review-card { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; gap: var(--space-2); }
+.star-rating-row { color: var(--color-cta); font-size: 1.1rem; display: flex; gap: 2px; }
+
+/* ============ 19. NAVIGATION COMPONENTS ============ */
+.top-nav-bar { width: 100%; height: 64px; background: #fff; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; padding: 0 24px; gap: 32px; }
+.nav-link-item { text-decoration: none; color: var(--text-secondary); font-weight: 600; font-size: var(--font-size-sm); transition: color var(--transition-fast); display: flex; align-items: center; gap: 6px; }
+.nav-link-item:hover { color: var(--color-primary); }
+.nav-link-item.active { color: var(--color-primary); border-bottom: 2px solid var(--color-primary); height: 64px; margin-bottom: -2px; }
+.bottom-mobile-nav { width: 100%; height: 56px; background: #fff; border-top: 1px solid var(--border-color); display: flex; position: relative; justify-content: space-around; align-items: center; }
+.bottom-nav-action { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: var(--text-muted); font-size: 0.65rem; font-weight: 600; }
+.bottom-nav-action.active { color: var(--color-primary); }
+.nav-rail-vertical { width: 72px; height: 100%; background: var(--color-neutral-900); display: flex; flex-direction: column; align-items: center; padding: 24px 0; gap: 24px; }
+.nav-rail-item { width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-neutral-400); text-decoration: none; font-size: 1.2rem; transition: all var(--transition-fast); }
+.nav-rail-item:hover, .nav-rail-item.active { background: rgba(255,255,255,0.1); color: #fff; }
+.nav-rail-item.active { background: var(--color-primary); }
+
+/* ============ 20. BREADCRUMBS ============ */
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; list-style: none; flex-wrap: wrap; }
+.breadcrumb li { display: flex; align-items: center; gap: 6px; }
+.breadcrumb li + li::before { content: '/'; color: var(--color-neutral-400); font-weight: normal; }
+.breadcrumb--arrow li + li::before { content: '›'; font-size: 1.1rem; margin-top: -2px; }
+.breadcrumb a { color: var(--color-primary); text-decoration: none; font-weight: 500; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb li:last-child { color: var(--text-muted); pointer-events: none; }
+
+/* ============ 21. TABS SYSTEM ============ */
+.tabs { border-bottom: 2px solid var(--color-neutral-200); display: flex; gap: 0; width: 100%; }
+.tab-btn { padding: 12px 20px; font-size: 0.875rem; font-weight: 600; border: none; background: none; color: var(--text-muted); cursor: pointer; position: relative; transition: color var(--transition-fast); border-bottom: 2px solid transparent; margin-bottom: -2px; display: inline-flex; align-items: center; gap: 8px; }
+.tab-btn:hover:not(:disabled) { color: var(--text-primary); }
+.tab-btn.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.tab-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.tab-content-pane { display: none; padding: 16px 0; width: 100%; }
+.tab-content-pane.active { display: block; }
+.tabs--pills { border-bottom: none; gap: 4px; background: var(--color-neutral-100); padding: 4px; border-radius: var(--radius-lg); display: inline-flex; width: max-content; }
+.tabs--pills .tab-btn { border-radius: var(--radius-md); border-bottom: none; padding: 7px 16px; margin-bottom: 0; }
+.tabs--pills .tab-btn.active { background: #fff; color: var(--text-primary); box-shadow: var(--shadow-sm); }
+.tabs--full-width { display: flex; width: 100%; background: var(--color-neutral-100); padding: 4px; border-radius: var(--radius-md); }
+.tabs--full-width .tab-btn { flex: 1; justify-content: center; border-bottom: none; margin-bottom: 0; border-radius: var(--radius-sm); padding: 8px; }
+.tabs--full-width .tab-btn.active { background: #fff; box-shadow: var(--shadow-sm); color: var(--text-primary); }
+
+/* ============ 22. ACCORDIONS ============ */
+.accordion-group { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.accordion-item { border: 1px solid var(--border-color); border-radius: var(--radius-md); background: #fff; overflow: hidden; width: 100%; }
+.accordion-trigger { width: 100%; padding: 16px 20px; background: #fff; border: none; text-align: left; font-weight: 600; font-size: var(--font-size-sm); color: var(--text-primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.accordion-trigger:hover { background: var(--color-neutral-50); }
+.accordion-panel { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height var(--transition-base) ease-out, padding var(--transition-base) ease-out; font-size: var(--font-size-sm); color: var(--text-secondary); line-height: 1.6; }
+.accordion-item.open .accordion-panel { max-height: 1000px; padding: 0 20px 20px 20px; border-top: 1px solid var(--color-neutral-100); }
+.accordion-trigger::after { content: '＋'; font-size: 0.85rem; font-weight: bold; color: var(--text-muted); }
+.accordion-item.open .accordion-trigger::after { content: '－'; }
+
+/* ============ 23. TABLES & DATA GRIDS ============ */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border-color); width: 100%; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.875rem; background: #fff; }
+.table thead { background: var(--color-neutral-50); }
+.table th { padding: 12px 16px; text-align: left; font-weight: 700; font-size: 0.75rem; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); border-bottom: 2px solid var(--border-color); white-space: nowrap; user-select: none; }
+.table th.sort-active { color: var(--color-primary); position: relative; }
+.table th.sort-active::after { content: ' ↑'; font-size: 0.7rem; }
+.table td { padding: 12px 16px; border-bottom: 1px solid var(--color-neutral-100); color: var(--text-primary); vertical-align: middle; }
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody tr:hover td { background: var(--color-primary-50); }
+.table--striped tbody tr:nth-child(even) td { background: var(--color-neutral-50); }
+.table tbody tr.row-selected td { background: var(--color-primary-100) !important; }
+
+/* ============ 24. MODALS & DIALOGS ============ */
+.modal-backdrop { background: rgba(0,0,0,.5); padding: 24px; display: flex; align-items: center; justify-content: center; min-height: 240px; border-radius: var(--radius-xl); width: 100%; }
+.modal-box { background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-2xl); width: 100%; max-width: 440px; overflow: hidden; animation: zoomIn var(--transition-fast) ease-out; }
+.modal-header { padding: 18px 24px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: var(--color-neutral-50); }
+.modal-title { font-weight: 700; font-size: 1rem; color: var(--text-primary); }
+.modal-close { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1.1rem; padding: 4px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; }
+.modal-close:hover { background: var(--color-neutral-200); color: var(--text-primary); }
+.modal-body { padding: 24px; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; }
+.modal-footer { padding: 14px 24px; border-top: 1px solid var(--border-color); display: flex; gap: 8px; justify-content: flex-end; background: var(--color-neutral-50); }
+
+/* ============ 25. DRAWERS ============ */
+.drawer-sandbox { border: 1px solid var(--border-color); height: 260px; background: var(--color-neutral-100); border-radius: var(--radius-xl); position: relative; overflow: hidden; width: 100%; }
+.drawer-mock { position: absolute; top: 0; bottom: 0; width: 200px; background: #fff; box-shadow: var(--shadow-lg); padding: 20px; z-index: 40; display: flex; flex-direction: column; gap: var(--space-3); }
+.drawer-mock--right { right: 0; border-left: 1px solid var(--border-color); }
+.drawer-mock--left { left: 0; border-right: 1px solid var(--border-color); }
+.drawer-mock--bottom { bottom: 0; top: auto; width: 100%; height: 140px; border-top: 1px solid var(--border-color); }
+
+/* ============ 26. TOOLTIPS ============ */
+.tooltip-demo { position: relative; display: inline-block; }
+.tooltip-box { position: absolute; background: var(--color-neutral-900); color: #fff; font-size: 0.75rem; font-weight: 500; padding: 6px 12px; border-radius: var(--radius-sm); white-space: nowrap; pointer-events: none; opacity: 0; z-index: 90; transition: opacity var(--transition-fast); box-shadow: var(--shadow-md); }
+.tooltip-box::after { content: ''; position: absolute; border: 5px solid transparent; }
+.tooltip-demo:hover .tooltip-box { opacity: 1; }
+/* Tooltip positions */
+.tooltip--top { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.tooltip--top::after { top: 100%; left: 50%; transform: translateX(-50%); border-top-color: var(--color-neutral-900); }
+.tooltip--bottom { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.tooltip--bottom::after { bottom: 100%; left: 50%; transform: translateX(-50%); border-bottom-color: var(--color-neutral-900); }
+.tooltip--right { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+.tooltip--right::after { right: 100%; top: 50%; transform: translateY(-50%); border-right-color: var(--color-neutral-900); }
+.tooltip--light { background: #fff; color: var(--text-primary); border: 1px solid var(--border-color); }
+.tooltip--light.tooltip--top::after { border-top-color: #fff; }
+
+/* ============ 27. POPOVERS & CONTEXT MENUS ============ */
+.popover-container { position: relative; display: inline-block; }
+.popover-menu { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); width: 180px; position: absolute; top: calc(100% + 6px); left: 0; z-index: 70; padding: 4px 0; list-style: none; }
+.popover-item { padding: 8px 16px; font-size: var(--font-size-sm); color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.popover-item:hover { background: var(--color-neutral-50); color: var(--color-primary); }
+
+/* ============ 28. ALERTS & BANNERS ============ */
+.alert { padding: 14px 20px; border-radius: var(--radius-lg); border-left: 4px solid; margin-bottom: var(--space-4); display: flex; align-items: flex-start; gap: 12px; width: 100%; }
+.alert-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.alert-content { flex: 1; }
+.alert-title { font-weight: 700; font-size: 0.875rem; margin-bottom: 2px; }
+.alert-desc { font-size: 0.82rem; opacity: .85; line-height: 1.5; }
+.alert--success { background: var(--color-success-50); border-color: var(--color-success-700); color: var(--color-success-700); }
+.alert--info { background: var(--color-info-50); border-color: var(--color-info); color: var(--color-info-700); }
+.alert--warning { background: var(--color-warning-50); border-color: var(--color-warning); color: var(--color-warning-700); }
+.alert--error { background: var(--color-error-50); border-color: var(--color-error); color: var(--color-error-700); }
+.global-banner { width: 100%; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: var(--font-size-sm); background: var(--color-secondary); color: #fff; }
+
+/* ============ 29. TOASTS ============ */
+.toast-panel-mock { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 320px; }
+.toast { display: flex; align-items: flex-start; gap: 12px; background: var(--color-neutral-800); color: #fff; padding: 12px 16px; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); font-size: 0.875rem; width: 100%; }
+.toast--success { background: var(--color-success); color: #000; }
+.toast-close { margin-left: auto; cursor: pointer; opacity: 0.6; }
+.toast-close:hover { opacity: 1; }
+
+/* ============ 30. PAGINATION SYSTEM ============ */
+.pagination-wrap { display: flex; align-items: center; gap: 6px; list-style: none; user-select: none; }
+.pagination-item { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: #fff; cursor: pointer; font-size: var(--font-size-sm); font-weight: 600; color: var(--text-secondary); transition: all var(--transition-fast); }
+.pagination-item:hover:not(.disabled):not(.active) { border-color: var(--color-primary); color: var(--color-primary); }
+.pagination-item.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.pagination-item.disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ============ 31. STEPPERS & PROGRESS TRACKS ============ */
+.stepper-horizontal { display: flex; width: 100%; align-items: center; justify-content: space-between; position: relative; }
+.stepper-step { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 5; flex: 1; }
+.step-circle { width: 32px; height: 32px; border-radius: var(--radius-full); background: #fff; border: 2px solid var(--color-neutral-300); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--font-size-sm); color: var(--text-muted); transition: all var(--transition-base); }
+.stepper-step.completed .step-circle { background: var(--color-success); border-color: var(--color-success-700); color: #000; }
+.stepper-step.active .step-circle { border-color: var(--color-primary); color: var(--color-primary); font-size: var(--font-size-base); }
+.step-label { font-size: 0.72rem; font-weight: 600; margin-top: 6px; color: var(--text-muted); text-align: center; }
+.stepper-step.active .step-label { color: var(--color-primary); }
+.stepper-connector { flex: 1; height: 2px; background: var(--color-neutral-200); position: absolute; top: 16px; left: 0; right: 0; z-index: 1; display: none; }
+
+/* ============ 32. SEARCH VARIATIONS ============ */
+.dropdown-search-panel { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-md); z-index: 60; margin-top: 4px; overflow: hidden; }
+.search-result-item { padding: 10px 16px; cursor: pointer; font-size: var(--font-size-sm); border-bottom: 1px solid var(--color-neutral-100); }
+.search-result-item:hover { background: var(--color-neutral-50); }
+
+/* ============ 33. FILTERS SYSTEM ============ */
+.tag-cloud-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ============ 34. FORMS LAYOUT VARIATIONS ============ */
+.form-grid-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; }
+@media(max-width: 576px){ .form-grid-2col { grid-template-columns: 1fr; } }
+
+/* ============ 35. FILE UPLOADERS ============ */
+.upload-dropzone { border: 2px dashed var(--border-color); border-radius: var(--radius-xl); padding: 32px; text-align: center; background: var(--color-neutral-50); cursor: pointer; transition: all var(--transition-base); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+.upload-dropzone:hover { border-color: var(--color-primary); background: var(--color-primary-50); }
+.upload-queue-list { width: 100%; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.upload-queue-item { background: #fff; border: 1px solid var(--border-color); padding: 8px 12px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; font-size: var(--font-size-sm); }
+
+/* ============ 36. EMPTY STATES ============ */
+.empty-state-view { text-align: center; padding: 40px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 400px; margin: 0 auto; }
+.empty-state-icon { font-size: 3rem; color: var(--color-neutral-300); }
+
+/* ============ 37. LOADING STATES & SKELETONS ============ */
+.skeleton { background: linear-gradient(90deg, var(--color-neutral-200) 25%, var(--color-neutral-100) 50%, var(--color-neutral-200) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-md); width: 100%; height: 14px; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.skeleton-avatar { width: 48px; height: 48px; border-radius: var(--radius-full); }
+.skeleton-title { height: 20px; width: 60%; }
+
+/* ============ 38. PROGRESS BARS & RINGS ============ */
+.radial-progress { width: 48px; height: 48px; border-radius: var(--radius-full); background: conic-gradient(var(--color-primary) var(--progress, 70%), var(--color-neutral-200) 0); display: flex; align-items: center; justify-content: center; position: relative; }
+.radial-progress::before { content: attr(data-value); position: absolute; inset: 4px; background: #fff; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--text-primary); }
+
+/* ============ 39. KPI & STAT BLOCKS ============ */
+.stat-card { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-xs); width: 100%; display: flex; flex-direction: column; }
+.stat-card-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 6px; }
+.stat-card-value { font-size: 2rem; font-weight: 800; letter-spacing: -.04em; color: var(--text-primary); line-height: 1; }
+.stat-card-delta { font-size: 0.75rem; font-weight: 600; margin-top: 8px; width: max-content; }
+.stat-card-delta.up { color: #000; background: var(--color-success); padding: 2px 8px; border-radius: var(--radius-full); }
+.stat-card-delta.down { color: var(--color-error-700); background: var(--color-error-50); padding: 2px 8px; border-radius: var(--radius-full); }
+
+/* ============ 40. HERO SECTIONS ============ */
+.hero-split { display: flex; align-items: center; gap: 40px; padding: 48px 0; width: 100%; }
+.hero-content { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.hero-mock-img { flex: 1; height: 240px; background: var(--color-neutral-200); border-radius: var(--radius-xl); object-fit: cover; }
+@media(max-width: 768px){ .hero-split { flex-direction: column; text-align: center; } }
+
+/* ============ 41. FOOTER COMPONENTS ============ */
+.footer-compact { width: 100%; padding: 24px; border-top: 1px solid var(--border-color); background: #fff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: var(--font-size-sm); color: var(--text-muted); }
+
+/* ============ 42. SIDEBAR CONTEXT ============ */
+.sidebar-slim-rail { width: 64px; background: var(--color-neutral-900); display: flex; flex-direction: column; align-items: center; padding: 16px 0; gap: 16px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="ds-shell">
+  <nav class="ds-nav" id="dsNav">
+    <div class="ds-nav-brand">
+      <div class="logo">⬡ Enterprise DS</div>
+      <div class="ver">v1.2.0 · June 2026</div>
+      <div style="margin-top:12px;" class="ds-search-wrap">
+        <span class="ds-search-icon">🔍</span>
+        <input class="ds-search" type="text" id="navSearch" placeholder="Find system asset…" oninput="filterNav(this.value)">
+      </div>
+    </div>
+
+    <div class="ds-nav-section">Foundations</div>
+    <a href="#tokens" class="nav-link"><span class="nav-icon">🎨</span> Design Tokens Matrix</a>
+    <a href="#colors" class="nav-link"><span class="nav-icon">🖌</span> Color Architecture</a>
+    <a href="#typography" class="nav-link"><span class="nav-icon">Aa</span> Typographic Matrix</a>
+
+    <div class="ds-nav-section">UI Components (1-12)</div>
+    <a href="#buttons-sec" class="nav-link"><span class="nav-icon">⊙</span> 1. Buttons System</a>
+    <a href="#inputs-sec" class="nav-link"><span class="nav-icon">✏</span> 2. Inputs Registry</a>
+    <a href="#textareas-sec" class="nav-link"><span class="nav-icon">🗒</span> 3. Textareas Matrix</a>
+    <a href="#selects-sec" class="nav-link"><span class="nav-icon">▾</span> 4. Selects & Combos</a>
+    <a href="#checkboxes-sec" class="nav-link"><span class="nav-icon">☑</span> 5. Checkboxes</a>
+    <a href="#radios-sec" class="nav-link"><span class="nav-icon">🔘</span> 6. Radio Selection</a>
+    <a href="#switches-sec" class="nav-link"><span class="nav-icon">🎛</span> 7. Switches & Toggles</a>
+    <a href="#sliders-sec" class="nav-link"><span class="nav-icon">🎚</span> 8. Sliders & Ranges</a>
+    <a href="#badges-sec" class="nav-link"><span class="nav-icon">◉</span> 9. Badges & Dots</a>
+    <a href="#chips-sec" class="nav-link"><span class="nav-icon">⊕</span> 10. Chips & Tags</a>
+    <a href="#avatars-sec" class="nav-link"><span class="nav-icon">👤</span> 11. Avatars Profile</a>
+    <a href="#dividers-sec" class="nav-link"><span class="nav-icon">—</span> 12. Dividers/Spacers</a>
+
+    <div class="ds-nav-section">Structural Decks (13-18)</div>
+    <a href="#cards-sec" class="nav-link"><span class="nav-icon">▭</span> 13. Functional Cards</a>
+    <a href="#coupons-sec" class="nav-link"><span class="nav-icon">🎟</span> 14. Coupon Vouchers</a>
+    <a href="#deals-sec" class="nav-link"><span class="nav-icon">⚡</span> 15. Deal Flash Sales</a>
+    <a href="#stores-sec" class="nav-link"><span class="nav-icon">🏪</span> 16. Store Grid Cards</a>
+    <a href="#products-sec" class="nav-link"><span class="nav-icon">📦</span> 17. Product Overlays</a>
+    <a href="#reviews-sec" class="nav-link"><span class="nav-icon">⭐</span> 18. Review Star grids</a>
+
+    <div class="ds-nav-section">Navigation Layers (19-23)</div>
+    <a href="#navigation-sec" class="nav-link"><span class="nav-icon">🧭</span> 19. Menu Bar Frameworks</a>
+    <a href="#breadcrumbs-sec" class="nav-link"><span class="nav-icon">›</span> 20. Breadcrumb Tracks</a>
+    <a href="#tabs-sec" class="nav-link"><span class="nav-icon">⊟</span> 21. Tabs & Segmented</a>
+    <a href="#accordions-sec" class="nav-link"><span class="nav-icon">▽</span> 22. Accordions Group</a>
+    <a href="#tables-sec" class="nav-link"><span class="nav-icon">⊞</span> 23. Tables Data Grid</a>
+
+    <div class="ds-nav-section">Overlays & Alerts (24-30)</div>
+    <a href="#modals-sec" class="nav-link"><span class="nav-icon">⬡</span> 24. Modals & Dialogs</a>
+    <a href="#drawers-sec" class="nav-link"><span class="nav-icon">📂</span> 25. Drawers Side Sheets</a>
+    <a href="#tooltips-sec" class="nav-link"><span class="nav-icon">💬</span> 26. Tooltip Alignments</a>
+    <a href="#popovers-sec" class="nav-link"><span class="nav-icon">📋</span> 27. Popovers Context Menu</a>
+    <a href="#alerts-sec" class="nav-link"><span class="nav-icon">⚠</span> 28. Alerts Global Banner</a>
+    <a href="#toasts-sec" class="nav-link"><span class="nav-icon">🔔</span> 29. Toast Slide-ins</a>
+    <a href="#pagination-sec" class="nav-link"><span class="nav-icon">🔢</span> 30. Pagination Infinite</a>
+
+    <div class="ds-nav-section">Workspaces & Utilities (31-42)</div>
+    <a href="#steppers-sec" class="nav-link"><span class="nav-icon">📈</span> 31. Steppers Linear Track</a>
+    <a href="#search-sec" class="nav-link"><span class="nav-icon">🔍</span> 32. Search Instant Panels</a>
+    <a href="#filters-sec" class="nav-link"><span class="nav-icon">⚦</span> 33. Filter Cloud Arrays</a>
+    <a href="#forms-sec" class="nav-link"><span class="nav-icon">📄</span> 34. Grid Forms Framework</a>
+    <a href="#uploads-sec" class="nav-link"><span class="nav-icon">📤</span> 35. File Drag Drop Zones</a>
+    <a href="#empty-sec" class="nav-link"><span class="nav-icon">📭</span> 36. Empty State Views</a>
+    <a href="#skeletons-sec" class="nav-link"><span class="nav-icon">⬜</span> 37. Skeleton Shimmering</a>
+    <a href="#progress-sec" class="nav-link"><span class="nav-icon">▬</span> 38. Progress Bars Rings</a>
+    <a href="#kpis-sec" class="nav-link"><span class="nav-icon">📊</span> 39. KPI Comparative Stat</a>
+    <a href="#hero-sec" class="nav-link"><span class="nav-icon">🌄</span> 40. Hero Section Split</a>
+    <a href="#footers-sec" class="nav-link"><span class="nav-icon">👣</span> 41. Footer Sitemap Legal</a>
+    <a href="#sidebars-sec" class="nav-link"><span class="nav-icon">🪵</span> 42. Sidebar Icon Rails</a>
+
+    <div class="ds-nav-section" style="background: rgba(23,249,137,0.15);">Production Output</div>
+    <a href="#complete-css-section" class="nav-link" style="color:var(--color-success); font-weight:bold;"><span class="nav-icon">⚡</span> Complete CSS Export</a>
+  </nav>
+
+  <main class="ds-main">
+    <div class="ds-topbar">
+      <span class="ds-topbar-title">Enterprise UI Engine Workspace v1.2</span>
+      <span class="ds-topbar-badge">WCAG 2.2 AA Contrast Core Mapping</span>
+    </div>
+
+    <div class="ds-content">
+
+      <section class="ds-section" id="tokens">
+        <div class="section-header">
+          <div class="section-eyebrow">Foundations</div>
+          <div class="section-title">Design Tokens Compilation</div>
+          <div class="section-desc">Active system properties tracking interface layout variables. Individual property keys feature dedicated string extraction hooks.</div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">CSS Custom Property Compilations</span><span class="comp-block-tag">:root Registry</span></div>
+          <div class="comp-preview vertical">
+            <table class="token-table">
+              <thead><tr><th>Token Base Assignment</th><th>Variable Property Key</th><th>Computed Hex Value</th><th>Action</th><th>Visual Identity</th></tr></thead>
+              <tbody id="tokenTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="colors">
+        <div class="section-header">
+          <div class="section-eyebrow">Foundations</div>
+          <div class="section-title">Color Palette Architectural Breakdown</div>
+          <div class="section-desc">System functional scales tracking user interface color matrices. Individual swatches include variable reference mapping and discrete key copy triggers.</div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Primary — Portland Orange Scale Mapping</span><span class="comp-block-tag">--color-primary</span></div>
+          <div class="comp-preview">
+            <div class="token-grid" id="portlandOrangeGrid"></div>
+          </div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Secondary — Persian Indigo Scale Mapping</span><span class="comp-block-tag">--color-secondary</span></div>
+          <div class="comp-preview">
+            <div class="token-grid" id="persianIndigoGrid"></div>
+          </div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Semantic Operational Spaces</span><span class="comp-block-tag">Semantic Roots</span></div>
+          <div class="comp-preview">
+            <div class="token-grid" id="semanticSpacesGrid"></div>
+          </div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Neutral Grayscale Ramp Profile</span><span class="comp-block-tag">Grayscale Architecture</span></div>
+          <div class="comp-preview">
+            <div class="token-grid" id="neutralGrayscaleGrid"></div>
+          </div>
+        </div>
+
+        <div class="css-drawer">
+          <button class="css-drawer-toggle" onclick="toggleDrawer(this)">View Color Palette System CSS <span class="arrow">▼</span></button>
+          <div class="css-drawer-body">
+            <div class="css-code-wrap">
+              <button class="copy-btn" onclick="copyCSS(this)">Copy Color Palette CSS</button>
+              <pre class="css-code">/* Color System Core Allocation Sets */
+:root {
+  --color-primary: #FF5F2E;
+  --color-secondary: #3800FF;
+  --color-success: #17F989;
+  --color-warning: #C83201;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+  --color-cta: #FDD221;
+}
+/* Rule Engine: Success or CTA backdrops MUST map dark text foreground components */
+.badge--success, .btn--success, .alert--success, .badge--cta, .btn--cta {
+  color: #000000 !important;
+}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="typography">
+        <div class="section-header">
+          <div class="section-eyebrow">Foundations</div>
+          <div class="section-title">Type Scale Workspace System</div>
+          <div class="section-desc">Proportional typography assignment tracking clear editorial content scales from Display nodes down to micro indicators.</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Interactive Typographic Matrix</span><span class="comp-block-tag">v1.2 Render Ramps</span></div>
+          <div class="comp-preview vertical" style="padding:0; gap:0;">
+            <div class="typo-row"><div class="typo-meta-col"><strong>Display H1</strong><br>3rem / Extrabold</div><div class="typo-render-col"><h1 class="typo-h1">Display H1 Blueprint</h1></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Heading H2</strong><br>2.25rem / Bold</div><div class="typo-render-col"><h2 class="typo-h2">Heading H2 Layout</h2></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Heading H3</strong><br>1.875rem / Bold</div><div class="typo-render-col"><h3 class="typo-h3">Heading H3 Sub-System</h3></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Heading H4</strong><br>1.5rem / Semibold</div><div class="typo-render-col"><h4 class="typo-h4">Heading H4 System Content</h4></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Heading H5</strong><br>1.25rem / Semibold</div><div class="typo-render-col"><h5 class="typo-h5">Heading H5 Element Level</h5></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Heading H6</strong><br>1.125rem / Semibold</div><div class="typo-render-col"><h6 class="typo-h6">Heading H6 Structural Micro</h6></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Body Prose</strong><br>1rem / Regular</div><div class="typo-render-col"><p class="typo-body">Responsive content blocks supporting clear typographic layout tracking across viewports.</p></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Small Caption</strong><br>0.875rem / Regular</div><div class="typo-render-col"><span class="typo-small">Microcopy track detail metric notes.</span></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Micro XS</strong><br>0.75rem / Regular</div><div class="typo-render-col"><span class="typo-xs">SYSTEM_BUILD_LOG_VAR_AA</span></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Monospace Display</strong><br>Monaco Snippet Block</div><div class="typo-render-col"><span class="typo-mono">const engine = true;</span></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Overline Label</strong><br>0.72rem / Bold / Upper</div><div class="typo-render-col"><div class="typo-label">FOUNDATIONAL TYPE COMPILATION</div></div></div>
+            <div class="typo-row"><div class="typo-meta-col"><strong>Interactive Hyperlink</strong><br>Primary Underline Track</div><div class="typo-render-col"><a class="typo-link">Request framework logging matrix access</a></div></div>
+          </div>
+          <div class="css-drawer">
+            <button class="css-drawer-toggle" onclick="toggleDrawer(this)">View Reconstructed Typography CSS <span class="arrow">▼</span></button>
+            <div class="css-drawer-body">
+              <div class="css-code-wrap">
+                <button class="copy-btn" onclick="copyCSS(this)">Copy Typographic Ramps CSS</button>
+                <pre class="css-code">.typo-h1 { font-size: var(--font-size-5xl); font-weight: var(--font-weight-extrabold); line-height: var(--line-height-tight); letter-spacing: -0.04em; color: var(--text-primary); }
+.typo-h2 { font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); line-height: var(--line-height-snug); letter-spacing: -0.03em; color: var(--text-primary); }
+.typo-h3 { font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); line-height: 1.25; letter-spacing: -0.02em; color: var(--text-primary); }
+.typo-h4 { font-size: var(--font-size-2xl); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+.typo-h5 { font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+.typo-h6 { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+.typo-body { font-size: var(--font-size-base); line-height: var(--line-height-relaxed); color: var(--text-primary); }
+.typo-small { font-size: var(--font-size-sm); color: var(--text-secondary); }
+.typo-xs { font-size: var(--font-size-xs); color: var(--text-muted); }
+.typo-mono { font-family: var(--font-family-mono); font-size: var(--font-size-sm); background: var(--color-neutral-100); padding: var(--space-1) var(--space-2); border-radius: var(--radius-xs); }
+.typo-label { font-size: 0.72rem; font-weight: var(--font-weight-bold); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.typo-link { color: var(--color-primary); text-decoration: underline; cursor: pointer; }
+.typo-link:hover { color: var(--color-primary-700); }</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="buttons-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">1. Buttons Configuration Engine</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Variations, Sizes & Operational States</span></div>
+          <div class="comp-preview">
+            <button class="btn btn--primary">Primary</button>
+            <button class="btn btn--secondary">Secondary</button>
+            <button class="btn btn--tertiary">Tertiary</button>
+            <button class="btn btn--outline">Outline</button>
+            <button class="btn btn--ghost">Ghost text</button>
+            <button class="btn btn--link">Link Style</button>
+            <button class="btn btn--primary btn-icon-only" title="Icon Only">⚙</button>
+            <button class="btn btn--primary"><span>Left Icon</span> ➡️</button>
+            <div class="split-btn-group">
+              <button class="btn btn--primary">Main Split Option</button>
+              <button class="btn btn--primary" style="padding:0 8px;">▼</button>
+            </div>
+            <button class="btn btn--primary btn--sm">Small</button>
+            <button class="btn btn--primary btn--md">Medium</button>
+            <button class="btn btn--primary btn--lg">Large</button>
+            <button class="btn btn--primary" disabled>Disabled State</button>
+            <button class="btn btn--primary btn--loading"><span class="btn-text-node">Action</span></button>
+            <button class="btn btn--fab" title="Floating Action Button">➕</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="inputs-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">2. Inputs Framework Set</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Operational Variations, Sizes & System States</span></div>
+          <div class="comp-preview vertical" style="max-width: 520px; width:100%;">
+            <div class="form-group"><label class="form-label">Text Field Field <span class="required">*</span></label><input class="input" type="text" placeholder="Standard placeholder tracking..."></div>
+            <div class="form-group"><label class="form-label">Password Variant Input</label><input class="input" type="password" value="secretvalue"></div>
+            <div class="form-group"><label class="form-label">Email Validating Input</label><input class="input input--success" type="email" value="developer@enterprise.io"></div>
+            <div class="form-group"><label class="form-label">Error State Catch Input</label><input class="input input--error" type="text" value="broken metadata cluster"><div class="form-error-msg">✕ Field content does not conform to strict parameters.</div></div>
+            <div class="form-group"><label class="form-label">Read Only Layout Element</label><input class="input" type="text" value="System locked parameter payload" readonly></div>
+            <div class="form-group"><label class="form-label">Disabled State Layout</label><input class="input" type="text" placeholder="Field operational trace offline..." disabled></div>
+            <div class="form-group">
+              <label class="form-label">Prefix/Suffix Layout Integration</label>
+              <div class="input-group"><div class="input-addon">https://</div><input class="input" type="text" placeholder="domain-node-trace"><div class="input-addon">.com</div></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">OTP Segmented Validation Fields Array</label>
+              <div class="otp-wrapper"><input class="input input--otp" type="text" maxlength="1" value="8"><input class="input input--otp" type="text" maxlength="1" value="2"><input class="input input--otp" type="text" maxlength="1" value="0"><input class="input input--otp" type="text" maxlength="1" value="6"]></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="textareas-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">3. Textareas Field Controls Matrix</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Variations & Validation Bounds</span></div>
+          <div class="comp-preview vertical" style="max-width: 520px; width:100%;">
+            <div class="form-group"><label class="form-label">Resizable Textarea Container</label><textarea class="input textarea" placeholder="Vertical scaling context trace active..."></textarea></div>
+            <div class="form-group"><label class="form-label">Fixed Boundary Block Layout</label><textarea class="input textarea textarea--fixed" placeholder="Boundary scale transformations disabled..."></textarea><div class="char-counter">0 / 250 characters validated</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="selects-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">4. Select Control Arrays & Combobox Elements</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Dropdown Variations, Groups & Expanded Mockups</span></div>
+          <div class="comp-preview vertical" style="max-width: 480px; width:100%;">
+            <div class="form-group">
+              <label class="form-label">Native Select Component Element</label>
+              <div class="select-wrap"><select class="input"><option>Choose primary operational vector...</option><option>Data compilation loop</option><option>Structural layout parse</option></select></div>
+            </div>
+            <div class="form-group" style="position:relative;">
+              <label class="form-label">Custom Dropdown System Component Menu (Expanded View Mock)</label>
+              <input class="input" type="text" value="Selected Options Anchor Track" readonly>
+              <div class="dropdown-custom-panel">
+                <div class="dropdown-group-title">Primary Operational Cluster Groups</div>
+                <div class="dropdown-option selected">Selected Vector Element Node <span>✓</span></div>
+                <div class="dropdown-option">Alternative Secondary Stack Option</div>
+                <div class="dropdown-group-title">External Subcopy Fallbacks</div>
+                <div class="dropdown-option">Terminal Maintenance Engine Run</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="checkboxes-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">5. Checkboxes Selection Controls</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Variations & Structural Layout Decks</span></div>
+          <div class="comp-preview vertical">
+            <label class="checkbox-wrap"><input type="checkbox" checked> <span>Standard Checkbox Active Checked State</span></label>
+            <label class="checkbox-wrap"><input type="checkbox" id="indeterminateCheckboxMock"> <span>Indeterminate Partial Selection State Node</span></label>
+            <div class="card-selection active" style="max-width: 420px;"><input type="checkbox" checked> <div><strong>Selection Card Component Module</strong><p style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">Integrated toggle container with padding blocks.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="radios-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">6. Radio Buttons Selection Engines</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Variations & Structural Groupings</span></div>
+          <div class="comp-preview vertical">
+            <label class="radio-wrap"><input type="radio" name="mock_r" checked> <span>Standard Circle Selection Active Node</span></label>
+            <div class="segmented-pill-bar">
+              <button class="segmented-pill-btn active">Option R1</button>
+              <button class="segmented-pill-btn">Option R2</button>
+              <button class="segmented-pill-btn">Option R3</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="switches-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">7. Switches & Binary Toggle Track Controls</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Standard Variations, Label Overrides & Profiles</span></div>
+          <div class="comp-preview">
+            <label class="toggle"><input type="checkbox"><div class="toggle-track"><div class="toggle-thumb"></div></div><span>Default Binary Switch (Off)</span></label>
+            <label class="toggle"><input type="checkbox" checked><div class="toggle-track"><div class="toggle-thumb"></div></div><span>Active Binary Switch (On)</span></label>
+            <label class="toggle toggle--slim"><input type="checkbox" checked><div class="toggle-track"><div class="toggle-thumb"></div></div><span>Slim Footprint Variant Switch</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="sliders-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">8. Sliders & Range Picker Channels</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Linear Value Modifiers</span></div>
+          <div class="comp-preview vertical" style="max-width: 440px; width:100%;">
+            <div class="range-slider-wrap"><label class="form-label">Single Value Scale Control (70%)</label><input type="range" class="range-slider" min="0" max="100" value="70"></div>
+            <div class="range-slider-wrap"><label class="form-label">Stepped Calibration Slider (Tick Track Interface)</label><input type="range" class="range-slider range-slider--stepped" min="0" max="100" step="25" value="50"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="badges-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">9. Badges & System Status Circles</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Operational Context Badge Displays</span></div>
+          <div class="comp-preview">
+            <span class="badge badge--solid-primary">Solid Alpha Notification Badge</span>
+            <span class="badge badge-circle-count badge--solid-error">9</span>
+            <span class="badge badge--success">Spring Green Text Alignment Verified</span>
+            <span class="badge badge--cta">Bright Sun Context Checked</span>
+            <span class="badge badge--warning">Mahogany Core Track Warning</span>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.875rem;"><span class="badge--dot badge--dot-success"></span> Online Activity Node Trace</div>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.875rem;"><span class="badge--dot badge--dot-error"></span> Terminal Maintenance Fault</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="chips-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">10. Chips & Metadata Tag Arrays</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Static, Selectable & Dismissible Chip Variations</span></div>
+          <div class="comp-preview">
+            <span class="chip">Static System Meta Categorization Tag</span>
+            <span class="chip chip--primary">Dismissible Variant Tag <span class="chip-remove" onclick="this.parentElement.remove()">✕</span></span>
+            <span class="chip chip--selectable selected">Active Highlight Selection Chip Node</span>
+            <span class="chip"><div class="avatar avatar--xs chip-avatar-node">U</div> Identity Chip Profile Module</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="avatars-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">11. Avatars Identity Display Modules & Groups</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Geometry Scales, Initial Nodes & Overflows</span></div>
+          <div class="comp-preview">
+            <div class="avatar avatar--md avatar--primary">DS</div>
+            <div class="avatar avatar--lg avatar--secondary">DS<span class="avatar-status-dot avatar-status-dot--online"></span></div>
+            <div class="avatar avatar--xl avatar--square"><span style="font-size:1.6rem;">⚙️</span></div>
+            <div class="avatar-group">
+              <div class="avatar avatar--md avatar--primary">A</div>
+              <div class="avatar avatar--md avatar--secondary">B</div>
+              <div class="avatar avatar--md avatar--neutral">+12</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="dividers-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Component Registry</div>
+          <div class="section-title">12. Dividers & Inline Structural Spacers</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Horizontal, Vertical, Label Arrays & Inset Variations</span></div>
+          <div class="comp-preview vertical" style="width:100%;">
+            <div style="font-size:0.82rem; color:var(--text-muted);">Content Node Boundary Block Initial Alpha</div>
+            <hr class="divider">
+            <div style="font-size:0.82rem; color:var(--text-muted);">Thick Metric Separator Baseline Segment</div>
+            <hr class="divider divider--thick">
+            <div class="divider-label">COMPILATION DECK NEST LIMIT</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">Vertical structural split tracking: Inline Span Alpha <span class="divider--vertical"></span> Inline Span Beta</div>
+            <hr class="divider divider--dashed divider--inset">
+            <div style="font-size:0.82rem; color:var(--text-muted);">Inset dashed modifier trace active...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="cards-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Structural Decks</div>
+          <div class="section-title">13. Structural Container Modules & Content Cards</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Elevation Profiles, Cover Media & Layout Orientations</span></div>
+          <div class="comp-preview grid-preview">
+            <div class="card card--clickable">
+              <div class="card-header">Interactive Clickable/Link Structure Node</div>
+              <div class="card-body"><p style="font-size:var(--font-size-sm); color:var(--text-secondary);">Hover module box element to confirm height scale delta transformations and shadows.</p></div>
+            </div>
+            <div class="card card--elevated">
+              <div class="card-body">
+                <div style="font-weight:700; margin-bottom:6px;">High Shadow Elevation Cover Module</div>
+                <p style="font-size:var(--font-size-sm); color:var(--text-secondary);">Structural overlay variant isolating container borders completely.</p>
+              </div>
+            </div>
+            <div class="card card--horizontal" style="grid-column: span 2;">
+              <div style="background:var(--color-primary-200); width:140px;" class="card-media-side"></div>
+              <div style="flex:1; padding:20px;">
+                <div style="font-weight:700; font-size:var(--font-size-lg);">Horizontal Row Structural Block Layout Card</div>
+                <p style="font-size:var(--font-size-sm); color:var(--text-secondary); margin-top:6px;">Optimized tracking configuration profiles supporting inline side media maps.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="coupons-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Structural Decks</div>
+          <div class="section-title">14. Coupon Cards & Ticket Vouchers</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Scalloped Geometry Edge Blocks & Action Fields</span></div>
+          <div class="comp-preview">
+            <div class="coupon-card">
+              <div><div style="font-weight:700; font-size:var(--font-size-sm);">PRO_UPGRADE_MATRIX</div><p style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">Claim 25% discount computation allocation.</p></div>
+              <div class="coupon-code-badge" onclick="alert('Code copied!')">PORTLAND25</div>
+            </div>
+            <div class="coupon-card coupon-card--expired">
+              <div><div style="font-weight:700; font-size:var(--font-size-sm);">LEGACY_STACK_FALLBACK</div><p style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">Voucher trace confirmation lifetime terminated.</p></div>
+              <div class="coupon-code-badge">VOID_HASH</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="deals-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Structural Decks</div>
+          <div class="section-title">15. Deal Cards & Flash Sale Trackers</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Countdown Clocks & Promotion Percentage Banners</span></div>
+          <div class="comp-preview grid-preview">
+            <div class="deal-card">
+              <span class="deal-banner-tag">Flash Sale Core Node</span>
+              <div style="height:100px; background:var(--color-neutral-100); border-radius:6px; margin-bottom:8px;"></div>
+              <div style="font-weight:700;">Enterprise Cluster Allocation Package Max</div>
+              <div class="countdown-clock">⏱ 02h : 14m : 56s active runtime remaining</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="stores-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Structural Decks</div>
+          <div class="section-title">16. Store Cards & Grid Profile Enclaves</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Minimalist Profile Snippets & Operating Indicators</span></div>
+          <div class="comp-preview grid-preview">
+            <div class="store-card">
+              <div class="store-avatar"></div>
+              <div>
+                <div style="font-weight:700; font-size:var(--font-size-base);">Hyderabad Main Data Node Distribution Hub</div>
+                <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Zone coordinate routing identifier active.</p>
+                <span class="badge badge--success" style="margin-top:8px;">Operational Gateway Open</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="products-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Structural Decks</div>
+          <div class="section-title">17. Product Cards & Inventory State Overlays</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Grid Layout Framework Variants & Availability Boundaries</span></div>
+          <div class="comp-preview grid-preview">
+            <div class="product-card" style="max-width: 260px;">
+              <div class="product-img-wrap"><div style="background:var(--color-neutral-200); width:100%; height:100%;"></div></div>
+              <div style="padding:16px; flex:1; display:flex; flex-direction:column; gap:6px;">
+                <div style="font-weight:600; font-size:var(--font-size-sm);">Standard Framework Cluster License Node Alpha</div>
+                <div style="font-weight:800; color:var(--color-primary); font-size:var(--font-size-base); margin-top:auto;">$599.00 / terminal</div>
+              </div>
+              <div class="product-actions-hover"><button class="btn btn--primary btn--sm btn--block">Commit Node Allocation</button></div>
+            </div>
+            <div class="product-card" style="max-width: 260px;">
+              <div class="product-img-wrap"><div class="out-of-stock-overlay">Allocation Depleted</div><div style="background:var(--color-neutral-200); width:100%; height:100%;"></div></div>
+              <div style="padding:16px; flex:1; display:flex; flex-direction:column; gap:6px;">
+                <div style="font-weight:600; font-size:var(--font-size-sm); opacity:0.5;">Legacy System Sandbox Environment Archive</div>
+                <div style="font-weight:800; color:var(--text-muted); font-size:var(--font-size-base); margin-top:auto;">Unavailable</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="reviews-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Structural Decks</div>
+          <div class="section-title">18. Review Cards & Star Metrics Blocks</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Verified Badges & Interaction Feedback Controls</span></div>
+          <div class="comp-preview grid-preview">
+            <div class="review-card">
+              <div class="star-rating-row">★★★★★</div>
+              <div style="font-weight:700; font-size:var(--font-size-sm); margin-top:4px;">Architecture compilation reliability outstanding.</div>
+              <p style="font-size:0.82rem; color:var(--text-secondary);">Foundational custom color property hooks process exactly across viewports without trace exceptions.</p>
+              <div style="margin-top:8px; display:flex; align-items:center; gap:12px;"><span class="badge badge--primary">Verified Integration Client</span><button class="btn btn--tertiary btn--xs" onclick="this.textContent='✓ Marked Helpful'">Helpful Vote (14)</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="navigation-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Navigation Layers</div>
+          <div class="section-title">19. Header Navigation Bars & Mobile Action rails</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Horizontal Layout Headers, Mobile Bottom Trays & Rails</span></div>
+          <div class="comp-preview vertical" style="padding:0; gap:20px; width:100%; align-items:stretch; background:var(--color-neutral-50);">
+            <div class="top-nav-bar">
+              <div style="font-weight:800; color:var(--color-primary);">⬡ APP_CORE_LOGO</div>
+              <a class="nav-link-item active">Operational Console Workspace</a><a class="nav-link-item">Analytics Pipelines</a><a class="nav-link-item">Cluster Configurations</a>
+            </div>
+            <div style="display:flex; height:200px; width:100%; border:1px solid var(--border-color); background:#fff;">
+              <div class="nav-rail-vertical">
+                <a class="nav-rail-item active" title="Console">🖥️</a><a class="nav-rail-item" title="Metrics">📊</a><a class="nav-rail-item" title="Settings">⚙️</a>
+              </div>
+              <div style="flex:1; padding:20px; font-size:var(--font-size-sm); color:var(--text-secondary);">Vertical Navigation Rail Workspace Layout Grid</div>
+            </div>
+            <div class="bottom-mobile-nav">
+              <a class="bottom-nav-action active"><span>🏠</span><span>Gateway</span></a><a class="bottom-nav-action"><span>📈</span><span>Activity</span></a><a class="bottom-nav-action"><span>👤</span><span>Profile</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="breadcrumbs-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Navigation Layers</div>
+          <div class="section-title">20. Breadcrumb Navigation Separation Tracks</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Slash Separators & Arrow Typography Variations</span></div>
+          <div class="comp-preview vertical" style="gap:12px;">
+            <ol class="breadcrumb"><li><a href="#">Server Root Terminal</a></li><li><a href="#">Cluster Deployments</a></li><li>Active Environment Nodes Deck</li></ol>
+            <ol class="breadcrumb breadcrumb--arrow"><li><a href="#">Gateway Dashboard</a></li><li><a href="#">System Repositories</a></li><li>Core Component Library Compilation</li></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="tabs-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Navigation Layers</div>
+          <div class="section-title">21. Tabs, Pills Navigation Modifier Sets & Segmented Tracks</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Underline Icons Variations, Pill Modifiers & Equalized Structural Blocks</span></div>
+          <div class="comp-preview vertical" style="width:100%; gap:24px;">
+            <div class="tabs" id="tabsRegistrySystem">
+              <button class="tab-btn active" onclick="switchTab('tabsRegistrySystem', 0, this)">📊 Cluster Metric Stream Overview</button>
+              <button class="tab-btn" onclick="switchTab('tabsRegistrySystem', 1, this)">📋 Structural Architecture Log Validation</button>
+              <button class="tab-btn" disabled>🔒 Immutable Security Matrix Fallback (Disabled)</button>
+            </div>
+            <div class="tabs--pills">
+              <button class="tab-btn active">Render Global View</button>
+              <button class="tab-btn">Active Node List</button>
+              <button class="tab-btn">Archived State Sandbox</button>
+            </div>
+            <div class="tabs--full-width" style="max-width: 500px; width:100%;">
+              <button class="tab-btn active">Unified Column A</button>
+              <button class="tab-btn">Unified Column B</button>
+              <button class="tab-btn">Unified Column C</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="accordions-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Navigation Layers</div>
+          <div class="section-title">22. Accordions & Collapsible Information Panels</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Bordered Expandable Structural Blocks</span></div>
+          <div class="comp-preview vertical" style="max-width:600px; width:100%;">
+            <div class="accordion-group">
+              <div class="accordion-item" id="accItemAlpha">
+                <button class="accordion-trigger" onclick="toggleAccordion('accItemAlpha')">Primary Infrastructure Segment Parameters Array</button>
+                <div class="accordion-panel"><p style="padding-top:12px;">Cascading property trees process foundational mapping matrices automatically without triggering viewport runtime validation halts.</p></div>
+              </div>
+              <div class="accordion-item" id="accItemBeta">
+                <button class="accordion-trigger" onclick="toggleAccordion('accItemBeta')">Secondary Variable Allocation Boundaries Framework</button>
+                <div class="accordion-panel"><p style="padding-top:12px;">Dynamic allocation parameters register framework runtime properties instantly upon layout generation confirmation cycles.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="tables-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Navigation Layers</div>
+          <div class="section-title">23. Tables & Data Visualization Grids</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Striped Grid Variations, Active Row Selections & Header States</span></div>
+          <div class="comp-preview vertical" style="width:100%;">
+            <div class="table-wrap">
+              <table class="table table--striped">
+                <thead><tr><th>Target Process Hash</th><th>Deployment Vector</th><th>Validation Tracking Status</th><th>Active Selection Row Test</th></tr></thead>
+                <tbody>
+                  <tr class="row-selected"><td><code>0x8F7A9B</code></td><td>Portland Orange Anchor</td><td><span class="badge badge--success">Gateway Valid</span></td><td>Selected Workspace Node</td></tr>
+                  <tr><td><code>0x3C2E4D</code></td><td>Persian Indigo Engine</td><td><span class="badge badge--warning">Standby Latency</span></td><td>Idle Pipeline Trace</td></tr>
+                  <tr><td><code>0x5A1F6E</code></td><td>Mahogany Warning Block</td><td><span class="badge badge-circle-count badge--solid-error">✕</span></td><td>Idle Pipeline Trace</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="modals-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Overlays & Alerts</div>
+          <div class="section-title">24. Modals & Destructive Action Prompts</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Alert Prompts & Confirmation Action Cards Anatomy</span></div>
+          <div class="comp-preview vertical" style="width:100%; background:var(--color-neutral-100); padding:32px;">
+            <div class="modal-box" style="box-shadow:var(--shadow-md); margin:0 auto;">
+              <div class="modal-header"><span class="modal-title">Confirm Core Destructive Operations</span><button class="modal-close">✕</button></div>
+              <div class="modal-body"><p>Are you completely confident you want to flush all custom color architecture metrics from the active workspace layer? This action forces hard asset fallback configurations.</p></div>
+              <div class="modal-footer"><button class="btn btn--tertiary btn--sm">Abort Sync</button><button class="btn btn--error btn--sm">Purge Workspace Parameters</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="drawers-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Overlays & Alerts</div>
+          <div class="section-title">25. Drawers & Off-Canvas Side Sheets</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Left Navigation, Right Sheet & Bottom Mobile Trays Mockups</span></div>
+          <div class="comp-preview grid-preview">
+            <div class="drawer-sandbox"><div class="drawer-mock drawer-mock--left"><div style="font-weight:700; font-size:0.8rem;">Left Nav Rail Sheet</div><hr class="divider"><div style="height:12px; background:var(--color-neutral-100); border-radius:4px;"></div></div></div>
+            <div class="drawer-sandbox"><div class="drawer-mock drawer-mock--right"><div style="font-weight:700; font-size:0.8rem;">Right Inspector Panel</div><hr class="divider"><div style="height:12px; background:var(--color-neutral-100); border-radius:4px;"></div></div></div>
+            <div class="drawer-sandbox" style="grid-column: span 2;"><div class="drawer-mock drawer-mock--bottom"><div style="font-weight:700; font-size:0.8rem;">Bottom Mobile System Overlay Sheet</div><div style="height:12px; background:var(--color-neutral-100); border-radius:4px; margin-top:8px;"></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="tooltips-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Overlays & Alerts</div>
+          <div class="section-title">26. Tooltips & Micro Context Directional Indicators</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Arrow Vector Positions & Theme Layout Profiles</span></div>
+          <div class="comp-preview" style="gap:48px; padding:48px;">
+            <div class="tooltip-demo"><button class="btn btn--outline btn--sm">Top Trigger Anchor</button><div class="tooltip-box tooltip--top">Top Alignment Tracker Arrow</div></div>
+            <div class="tooltip-demo"><button class="btn btn--outline btn--sm">Bottom Vector Node</button><div class="tooltip-box tooltip--bottom">Bottom Axis Target Context</div></div>
+            <div class="tooltip-demo"><button class="btn btn--outline btn--sm">Right Inverted Frame</button><div class="tooltip-box tooltip--right tooltip--light">Light Theme Right Vector</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="popovers-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Overlays & Alerts</div>
+          <div class="section-title">27. Popovers, Menu Dropdowns & Context Action Lists</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Action Menu Dropdowns Mock View</span></div>
+          <div class="comp-preview" style="min-height:160px; align-items:flex-start;">
+            <div class="popover-container">
+              <button class="btn btn--secondary btn--sm">Active Popover Cluster Trigger</button>
+              <ul class="popover-menu">
+                <li class="popover-item">✏️ Modify Row Attributes</li>
+                <li class="popover-item">🔄 Sync Layout Compilation</li>
+                <hr class="divider" style="margin:4px 0;">
+                <li class="popover-item" style="color:var(--color-error);">🗑️ Terminate Node Instance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="alerts-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Overlays & Alerts</div>
+          <div class="section-title">28. Alerts, Feedback Containers & Global Banners</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Full Width System Headers & Inline Context Blocks</span></div>
+          <div class="comp-preview vertical" style="padding:0; gap:16px; width:100%; align-items:stretch;">
+            <div class="global-banner"><span>🚨 Server Architecture Context Status Notification: Hard Core Sync Ongoing</span><button class="btn btn--neutral btn--xs">Acknowledge</button></div>
+            <div style="padding:20px; display:flex; flex-direction:column; gap:8px;">
+              <div class="alert alert--info"><div class="alert-icon">ℹ️</div><div class="alert-content"><div class="alert-title">Framework Context Log Meta</div><div class="alert-desc">Cascading variable matrices track asset property targets instantly.</div></div></div>
+              <div class="alert alert--warning"><div class="alert-icon">⚠️</div><div class="alert-content"><div class="alert-title">Mahogany Warning Threshold Registered</div><div class="alert-desc">Cluster tracking approaching memory capacity allocations.</div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="toasts-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Overlays & Alerts</div>
+          <div class="section-title">29. Toasts Notification Containers</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Actionable Slide-in Notifications Layout Anatomy</span></div>
+          <div class="comp-preview">
+            <div class="toast-panel-mock">
+              <div class="toast"><span style="color:var(--color-success);">✓</span> <span>Asset compilation payload pushed successfully.</span><span class="toast-close">✕</span></div>
+              <div class="toast toast--success"><span>🔔 Configuration Node Altered.</span><span class="toast-close" style="font-weight:700;">UNDO</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="pagination-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Overlays & Alerts</div>
+          <div class="section-title">30. Pagination Engines & Scroll Load Triggers</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Numbered Navigation Steps & Incremental Load More Action States</span></div>
+          <div class="comp-preview vertical" style="gap:16px;">
+            <ul class="pagination-wrap">
+              <li class="pagination-item disabled">‹</li>
+              <li class="pagination-item active">1</li>
+              <li class="pagination-item">2</li>
+              <li class="pagination-item">3</li>
+              <li class="pagination-item">›</li>
+            </ul>
+            <button class="btn btn--outline btn--sm" style="max-width:200px;">Load Incremental Resource Clusters</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="steppers-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">31. Steppers & Multi-Stage Progress Tracks</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Horizontal Structural State Flows</span></div>
+          <div class="comp-preview" style="width:100%; padding:32px 24px;">
+            <div class="stepper-horizontal">
+              <div class="stepper-step completed"><div class="step-circle">✓</div><div class="step-label">Identify Foundation Matrix</div></div>
+              <div class="stepper-step active"><div class="step-circle">2</div><div class="step-label">Configure Color Assets</div></div>
+              <div class="stepper-step"><div class="step-circle">3</div><div class="step-label">Push UI Execution</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="search-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">32. Search Inputs & Dropdown Instant Panels</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Inline Input Transformations & Asynchronous Result Dropdowns</span></div>
+          <div class="comp-preview vertical" style="max-width:440px; width:100%; min-height:160px;">
+            <div class="form-group" style="position:relative;">
+              <label class="form-label">Asynchronous Instant Match Search Input (Typing State Mock)</label>
+              <input class="input" type="text" value="portland">
+              <div class="dropdown-search-panel">
+                <div class="search-result-item">🎨 <strong>--color-primary-500</strong> (Core Portland Orange Match)</div>
+                <div class="search-result-item">🎨 <strong>--color-primary-700</strong> (Context Shadow Shift Hex)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="filters-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">33. Filter Bars & Tag Cloud Activators</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Tag Cloud Toggle Arrays</span></div>
+          <div class="comp-preview">
+            <div class="tag-cloud-filter">
+              <span class="chip chip--selectable selected">Active Primary Vector Filter (Checked)</span>
+              <span class="chip chip--selectable">Secondary Engine Flag</span>
+              <span class="chip chip--selectable">Grayscale Token Matrix</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="forms-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">34. Forms Structures & Multi-Column Grid Layouts</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Pristine State Multi-Column Forms Composition</span></div>
+          <div class="comp-preview vertical" style="width:100%;">
+            <form class="form-grid-2col" onsubmit="return false;">
+              <div class="form-group"><label class="form-label">First Name Parameter Anchor</label><input class="input" type="text" placeholder="Input alpha value..."></div>
+              <div class="form-group"><label class="form-label">Last Name Parameter Anchor</label><input class="input" type="text" placeholder="Input beta value..."></div>
+              <div class="form-group" style="grid-column: span 2;"><label class="form-label">Complete Consolidated Destination Gateway Path</label><input class="input" type="text" placeholder="Global structural routing string target configuration..."></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="uploads-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">35. File Uploaders & Drag-Over Target Zones</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Drag Drop Area Containers & Uploading Multi-File Queues</span></div>
+          <div class="comp-preview vertical" style="max-width:500px; width:100%;">
+            <div class="upload-dropzone">
+              <div style="font-size:2rem; opacity:0.5;">📁</div>
+              <div><strong>Drag asset definitions here</strong> or <span style="color:var(--color-primary); text-decoration:underline;">browse system directories</span></div>
+              <div style="font-size:0.7rem; color:var(--text-muted);">Supports raw styling text or minified production format assets.</div>
+            </div>
+            <div class="upload-queue-list">
+              <div class="upload-queue-item"><span>enterprise-tokens-v1.json</span> <span style="color:var(--color-success-700); font-weight:700;">✓ Ready</span></div>
+              <div class="upload-queue-item"><span>component-overrides-backup.css</span> <span style="color:var(--text-muted);">In Stream (42%)</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="empty-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">36. Empty State Explanatory Layouts</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">No Search Results & Disconnected Sandbox Environments Archetypes</span></div>
+          <div class="comp-preview" style="width:100%;">
+            <div class="empty-state-view">
+              <div class="empty-state-icon">🔍</div>
+              <div style="font-weight:700; font-size:var(--font-size-lg);">No Matching Architecture Nodes Located</div>
+              <p style="font-size:var(--font-size-sm); color:var(--text-secondary);">Your current parameter lookup queries do not map to custom property tags registered in the active design token spreadsheet.</p>
+              <button class="btn btn--primary btn--sm" style="margin-top:8px;">Reset Parameter Lookup Queries</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="skeletons-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">37. Skeleton Loading Layout Mockups</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Shimmering Card Patterns & Line Segment Skeletons</span></div>
+          <div class="comp-preview grid-preview">
+            <div class="skeleton-card">
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+                <div class="skeleton skeleton-avatar"></div>
+                <div style="flex:1; display:flex; flex-direction:column; gap:8px;"><div class="skeleton skeleton-title"></div><div class="skeleton" style="width:40%;"></div></div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton" style="width:60%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="progress-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">38. Progress Indicators: Linear Bars & Radial Rings</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Determinate Linear Streams & Conic Radial Progress Paths</span></div>
+          <div class="comp-preview vertical" style="width:100%; gap:20px;">
+            <div class="progress-wrap" style="width:100%; margin:0;"><div class="progress-header"><span>Active Pipeline Synchronization</span><span>70% Complete</span></div><div class="progress-track"><div class="progress-bar" style="width:70%;"></div></div></div>
+            <div style="display:flex; align-items:center; gap:16px;"><div class="radial-progress" data-value="70%" style="--progress: 70%;"></div><div style="font-size:var(--font-size-sm); font-weight:600; color:var(--text-secondary);">Radial Allocation Tracking Monitor Gauge</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="kpis-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">39. KPI Indicators & Comparative Data Blocks</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Single Big Number Nodes & Trend Line Flags</span></div>
+          <div class="comp-preview grid-preview">
+            <div class="stat-card"><span class="stat-card-label">Global Target Render Velocity</span><span class="stat-card-value">1,482 ms</span><span class="stat-card-delta up">↑ 24.8% delta improvement</span></div>
+            <div class="stat-card"><span class="stat-card-label">Asset Pipeline Trace Fault Exceptions</span><span class="stat-card-value">12 Nodes</span><span class="stat-card-delta down">↓ 4.2% failure drop</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="hero-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">40. Hero Section Component Templates</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Split Structural Content Layout Mocks</span></div>
+          <div class="comp-preview" style="width:100%;">
+            <div class="hero-split">
+              <div class="hero-content">
+                <h2 class="typo-h2" style="color:var(--color-primary-900);">Engineered to deploy custom property sets instantly.</h2>
+                <p class="typo-body" style="color:var(--text-secondary);">Consolidate foundational system components, typography scales and verification badges seamlessly inside unified application workspaces layout containers.</p>
+                <div style="display:flex; gap:8px; margin-top:8px;"><button class="btn btn--primary">Initialize Hub Node</button><button class="btn btn--outline">Inspect Architecture Logs</button></div>
+              </div>
+              <div class="hero-mock-img" style="background:var(--color-primary-100); display:flex; align-items:center; justify-content:center; color:var(--color-primary-600); font-size:4rem; font-weight:bold;">⬡</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="footers-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">41. Footer Core Containers & Corporate Legal Strips</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Compact System Sitemap Layout Strings</span></div>
+          <div class="comp-preview" style="padding:0; width:100%;">
+            <footer class="footer-compact">
+              <span>© 2026 Enterprise Design Systems Core Engine Module Laboratory. All rights reserved.</span>
+              <div style="display:flex; gap:16px;"><a href="#" class="typo-link" style="font-size:0.82rem;">Privacy Parameters Trace</a><a href="#" class="typo-link" style="font-size:0.82rem;">Architecture End User Terms</a></div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="sidebars-sec">
+        <div class="section-header">
+          <div class="section-eyebrow">Workspaces & Utilities</div>
+          <div class="section-title">42. Sidebars, Slim Navigation Rails & Expanded System Decks</div>
+        </div>
+        <div class="comp-block">
+          <div class="comp-block-header"><span class="comp-block-title">Collapsible Slim Icon Rail Components Track Profile</span></div>
+          <div class="comp-preview" style="background:var(--color-neutral-100); width:100%;">
+            <div class="sidebar-slim-rail" style="border-radius:8px;">
+              <div style="font-size:1.2rem; color:var(--color-primary);">⬡</div>
+              <hr class="divider" style="margin:4px 0; border-color:var(--color-neutral-700);">
+              <div style="cursor:pointer; font-size:1.1rem; color:#fff;">📁</div>
+              <div style="cursor:pointer; font-size:1.1rem; opacity:0.5; color:#fff;">🔍</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="complete-css-section" style="background:#fafbfe; border:3px solid var(--color-neutral-800); border-radius:24px; margin:40px;">
+        <div class="section-header">
+          <div class="section-eyebrow" style="color:var(--color-secondary); font-weight:bold;">Production Asset Pipeline</div>
+          <div class="section-title">Complete Applications Framework Unified Stylesheet</div>
+          <div class="section-desc">This high-capacity code terminal aggregates the entire design system's technical infrastructure—bundling all responsive color variables, layout modules, and states into a single string for distribution into cross-platform styling documents.</div>
+        </div>
+
+        <div class="comp-block" style="border:2px solid var(--color-neutral-900);">
+          <div class="comp-block-header" style="background:var(--color-neutral-900); color:#fff; padding:16px 20px;">
+            <span class="comp-block-title" style="color:#fff; font-family:var(--font-family-mono); font-size:0.85rem;">integrated-production-framework-bundle.css</span>
+            <span class="comp-block-tag" style="background:var(--color-success); color:#000; font-weight:bold;">DISTRIBUTION COMPILATION COMPLETE</span>
+          </div>
+          <div style="padding:20px; background:var(--color-neutral-100); border-bottom:1px solid var(--color-neutral-200);">
+            <button class="btn btn--neutral btn--lg btn--block" onclick="copyEntireApplicationCSS(this)" style="font-size:1.1rem; box-shadow:var(--shadow-md); letter-spacing:0.02em;">
+              ⚡ Extract Unified Style & Core Tokens Pipeline Code
+            </button>
+          </div>
+          <div class="css-code-wrap">
+            <pre class="css-code" id="globalProductionCSSContainer" style="max-height:560px; border-radius:0; font-size:0.75rem; line-height:1.55; font-weight:500;"></pre>
+          </div>
+        </div>
+      </section>
+
+    </div></main>
+</div><script>
+// ===== NAV BOUNDS INTERSECTION DETECTOR WORKSPACE =====
+const sections = document.querySelectorAll('.ds-section');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+    }
+  });
+}, { threshold: 0.1, rootMargin: '-56px 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+
+// ===== DRAWER ACTIONS TOGGLE RULES =====
+function toggleDrawer(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+// ===== CODE EXTRACTOR CONSOLE HANDLER =====
+function copyCSS(btn) {
+  const code = btn.nextElementSibling.querySelector('pre').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    const oldText = btn.textContent;
+    btn.textContent = '✓ Styling Extracted!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = oldText; btn.classList.remove('copied'); }, 1800);
+  });
+}
+
+// ===== INLINE ROW AND SPECIFIC CELL STRING CAPTURE ACTIONS =====
+function copyInlineValue(str, btn) {
+  navigator.clipboard.writeText(str).then(() => {
+    const oldText = btn.textContent;
+    btn.textContent = '✓';
+    setTimeout(() => { btn.textContent = oldText; }, 1000);
+  });
+}
+
+// ===== GLOBAL CORE UNIFIED PIPELINE EXTRACTION RULES =====
+function copyEntireApplicationCSS(btn) {
+  const wholeStyleBlock = document.getElementsByTagName("style")[0].innerHTML;
+  navigator.clipboard.writeText(wholeStyleBlock).then(() => {
+    const originalContent = btn.textContent;
+    btn.textContent = '✓ Integrated Core Framework Copied to Distribution Clipboard!';
+    btn.style.background = 'var(--color-success)';
+    btn.style.color = '#000000';
+    setTimeout(() => { 
+      btn.textContent = originalContent; 
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3500);
+  });
+}
+
+// ===== TAB CONTENT PANE TRANSITION LOGIC SWITCHER =====
+function switchTab(groupId, idx, btn) {
+  const tabGroup = document.getElementById(groupId);
+  tabGroup.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  const panes = document.querySelectorAll(`.tab-content-pane[data-tab="${groupId}"]`);
+  panes.forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+
+// ===== ACCORDION TOGGLE MECHANICS ACTIONS =====
+function toggleAccordion(itemId) {
+  const item = document.getElementById(itemId);
+  item.classList.toggle('open');
+}
+
+// ===== NAVIGATION ASYNC LOOKUP SEARCH ENGINE FILTERS =====
+function filterNav(val) {
+  const q = val.toLowerCase();
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.style.display = a.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+// ===== INITIALIZE ACCESSIBLE COMPILATION DICTIONARIES =====
+const tokens = [
+  ['Primary Default Core (Portland)', '--color-primary', '#FF5F2E'],
+  ['Primary Minimal Tint 50', '--color-primary-50', '#fff4f0'],
+  ['Primary Structural Layer 100', '--color-primary-100', '#ffe4dc'],
+  ['Primary Mid Shadow Shift 200', '--color-primary-200', '#ffccbc'],
+  ['Primary Context Tone 300', '--color-primary-300', '#ffa58b'],
+  ['Primary High Contrast Edge 400', '--color-primary-400', '#ff7d57'],
+  ['Primary Baseline Boundary 600', '--color-primary-600', '#e64a19'],
+  ['Primary Active Target Shift 700', '--color-primary-700', '#d84315'],
+  ['Primary Deep Canvas Cover 800', '--color-primary-800', '#bf360c'],
+  ['Primary Dark Shadow Fallback 900', '--color-primary-900', '#8c2605'],
+  ['Secondary Core Base (Persian Indigo)', '--color-secondary', '#3800FF'],
+  ['Secondary Minimal Tint 50', '--color-secondary-50', '#f4f0ff'],
+  ['Secondary Structural Layer 100', '--color-secondary-100', '#e4dcff'],
+  ['Secondary Mid Shadow Shift 200', '--color-secondary-200', '#ccbcff'],
+  ['Secondary Context Tone 300', '--color-secondary-300', '#a58bff'],
+  ['Secondary High Contrast Edge 400', '--color-secondary-400', '#7d57ff'],
+  ['Secondary Baseline Boundary 600', '--color-secondary-600', '#2b00cc'],
+  ['Secondary Active Target Shift 700', '--color-secondary-700', '#220099'],
+  ['Secondary Deep Canvas Cover 800', '--color-secondary-800', '#190073'],
+  ['Secondary Dark Shadow Fallback 900', '--color-secondary-900', '#10004a'],
+  ['Success System State (Spring Green)', '--color-success', '#17F989'],
+  ['Success Minimal Tint 50', '--color-success-50', '#e8fdf3'],
+  ['Success Structural Layer 100', '--color-success-100', '#d1fae5'],
+  ['Success Mid Shadow Shift 200', '--color-success-200', '#a3f5d0'],
+  ['Success Baseline Boundary 600', '--color-success-600', '#12d970'],
+  ['Success Active Target Shift 700', '--color-success-700', '#0eb957'],
+  ['CTA Primary Layout Target (Bright Sun)', '--color-cta', '#FDD221'],
+  ['CTA Minimal Tint 50', '--color-cta-50', '#fffde8'],
+  ['CTA Structural Layer 100', '--color-cta-100', '#fffbd1'],
+  ['CTA Baseline Boundary 600', '--color-cta-600', '#ccaa00'],
+  ['Warning Operational Root (Mahogany)', '--color-warning', '#C83201'],
+  ['Warning Minimal Tint 50', '--color-warning-50', '#fdf3f0'],
+  ['Warning Structural Layer 100', '--color-warning-100', '#fbe4dc'],
+  ['Warning Baseline Boundary 600', '--color-warning-600', '#b42d01'],
+  ['Warning Active Target Shift 700', '--color-warning-700', '#962501'],
+  ['Error Boundary Core Anchor', '--color-error', '#ef4444'],
+  ['Error Minimal Tint 50', '--color-error-50', '#fef2f2'],
+  ['Error Structural Layer 100', '--color-error-100', '#fee2e2'],
+  ['Error Baseline Boundary 600', '--color-error-600', '#dc2626'],
+  ['Error Active Target Shift 700', '--color-error-700', '#b91c1c'],
+  ['Informational Semantic Alert Run', '--color-info', '#3b82f6'],
+  ['Informational Minimal Tint 50', '--color-info-50', '#eff6ff'],
+  ['Informational Structural Layer 100', '--color-info-100', '#dbeafe'],
+  ['Informational Active Target Shift 700', '--color-info-700', '#1d4ed8'],
+  ['Neutral Zero Standard White Grid', '--color-neutral-0', '#ffffff'],
+  ['Neutral 50 System Background Node', '--color-neutral-50', '#f9fafb'],
+  ['Neutral 100 Component Inactive Deck', '--color-neutral-100', '#f3f4f6'],
+  ['Neutral 150 Core Separation Line', '--color-neutral-150', '#eef0f3'],
+  ['Neutral 200 Baseline App Container Border', '--color-neutral-200', '#e5e7eb'],
+  ['Neutral 250 Structural Inset Track', '--color-neutral-250', '#dfe2e8'],
+  ['Neutral 300 Interactive Control Rule', '--color-neutral-300', '#d1d5db'],
+  ['Neutral 350 Subcopy Meta Separator', '--color-neutral-350', '#c9cdd3'],
+  ['Neutral 400 Disabled Element Border Layout', '--color-neutral-400', '#9ca3af'],
+  ['Neutral 450 Mid-tone Speculative Key', '--color-neutral-450', '#8e95a0'],
+  ['Neutral 500 Subcopy Core Matrix Anchor', '--color-neutral-500', '#6b7280'],
+  ['Neutral 550 Secondary Text Trace Focus', '--color-neutral-550', '#5f6679'],
+  ['Neutral 600 Content Descriptive Element', '--color-neutral-600', '#4b5563'],
+  ['Neutral 650 Core Panel Grid Boundary', '--color-neutral-650', '#414a57'],
+  ['Neutral 700 Canvas Interior Content Ground', '--color-neutral-700', '#374151'],
+  ['Neutral 750 Inverted Component Canvas Edge', '--color-neutral-750', '#2d3849'],
+  ['Neutral 800 Dominant Typography Interface', '--color-neutral-800', '#1f2937'],
+  ['Neutral 850 Deep Inverted Container Base', '--color-neutral-850', '#1a202d'],
+  ['Neutral 900 Shell Navigation Backdrop Panel', '--color-neutral-900', '#111827'],
+  ['Neutral 950 Deep Terminal Canvas Layer', '--color-neutral-950', '#030712'],
+  ['Text Primary Dominant Color Ramps', '--text-primary', '#111827'],
+  ['Text Secondary Subcopy Baseline Ramps', '--text-secondary', '#4b5563'],
+  ['Text Muted Inline Metadata Tokens', '--text-muted', '#6b7280'],
+  ['Background Base Workspace Ground Layer', '--bg-primary', '#ffffff'],
+  ['Background Subcopy Functional Accent Layer', '--bg-secondary', '#f9fafb'],
+  ['Background Tertiary Component Core Stack', '--bg-tertiary', '#f3f4f6'],
+  ['Baseline Border Layout Verification Element', '--border-color', '#e5e7eb'],
+  ['Keyboard Target Focused Track Outlines', '--focus-ring-color', '#FF5F2E'],
+];
+
+const tbody = document.getElementById('tokenTableBody');
+tokens.forEach(([name, varName, val]) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><strong>${name}</strong></td>
+    <td><span class="token-var" style="cursor:pointer;" onclick="copyInlineValue('${varName}', this)">${varName} 📋</span></td>
+    <td style="font-family:var(--font-family-mono); font-size:0.75rem; font-weight:700; color:var(--color-neutral-800);">${val}</td>
+    <td><button class="inline-copy-btn" onclick="copyInlineValue('${val}', this)">Copy Hash</button></td>
+    <td><span class="token-preview-swatch" style="background:${val};"></span></td>
+  `;
+  tbody.appendChild(tr);
+});
+
+// ===== PROGRAMMATIC PALETTE BREAKDOWN GENERATOR MATRIX =====
+function buildVisualColorPaletteGrid(targetElementId, scalePrefix, indices, labelsOverride = null) {
+  const container = document.getElementById(targetElementId);
+  indices.forEach((index, i) => {
+    const computedVarName = `--${scalePrefix}-${index}`;
+    const swatchValue = getComputedStyle(document.documentElement).getPropertyValue(computedVarName).trim();
+    const displayName = labelsOverride ? labelsOverride[i] : index;
+    
+    const block = document.createElement('div');
+    block.className = 'token-swatch';
+    block.innerHTML = `
+      <div class="token-swatch-color" style="background:var(${computedVarName});"></div>
+      <div class="token-swatch-info">
+        <div class="token-swatch-name">${displayName}</div>
+        <div class="token-swatch-hex">
+          <code>${swatchValue}</code>
+          <button class="swatch-copy-trigger" onclick="copyInlineValue('var(${computedVarName})', this)" title="Copy CSS custom property string">📋</button>
+        </div>
+      </div>
+    `;
+    container.appendChild(block);
+  });
+}
+
+// Execute core programmatic grid generator runs
+buildVisualColorPaletteGrid('portlandOrangeGrid', 'color-primary', ['50','100','200','300','400','500','600','700','800','900'], ['50 Tint','100 Tint','200 Step','300 Step','400 Step','500 Core','600 Core ★','700 Active','800 Deep','900 Shadow']);
+buildVisualColorPaletteGrid('persianIndigoGrid', 'color-secondary', ['50','100','200','300','400','500','600','700','800','900'], ['50 Tint','100 Tint','200 Step','300 Step','400 Step','500 Core','600 Core','700 Accent ★','800 Shadow','900 Terminal']);
+buildVisualColorPaletteGrid('semanticSpacesGrid', 'color', ['success','cta','error','warning','info'], ['Spring Green','Bright Sun (CTA)','Error Base','Mahogany (Warning)','Info Blue']);
+buildVisualColorPaletteGrid('neutralGrayscaleGrid', 'color-neutral', ['0','50','100','150','200','250','300','350','400','450','500','550','600','650','700','750','800','850','900','950']);
+
+// ===== PROGRAMMATIC SPACING METRICS DISPLAY RAMP INITIALIZER =====
+const spacingScaleArray = [[1,'4px'],[2,'8px'],[3,'12px'],[4,'16px'],[5,'20px'],[6,'24px'],[8,'32px'],[10,'40px'],[12,'48px'],[16,'64px']];
+const spacerDemoContainer = document.getElementById('spacerDemo');
+spacingScaleArray.forEach(([n, px]) => {
+  const node = document.createElement('div');
+  node.style.textAlign = 'center';
+  const calculatedHeight = Math.max(8, parseInt(px));
+  node.innerHTML = `<div class="spacer-block" style="height:${calculatedHeight}px; background:var(--color-primary-300)"></div><div class="spacer-label"><strong>-${n}</strong><br>${px}</div>`;
+  spacerDemoContainer.appendChild(node);
+});
+
+// ===== COMPILE RADIAL SELECTION INDETERMINATE EXCEPTION MOCK STATE =====
+document.getElementById('indeterminateCheckboxMock').indeterminate = true;
+
+// ===== DUMP STATIC SYSTEM SOURCE BUFFER FOR GLOBAL EXPORT AREA =====
+document.getElementById('globalProductionCSSContainer').textContent = document.getElementsByTagName("style")[0].innerHTML.trim();
+</script>
+</body>
+</html>
